@@ -9,6 +9,12 @@
     </button>
     <span class="cal-time">{{moment.timeText}}</span>
     {{#if canControl}}
+      <button type="button" class="cal-icon cal-play {{#if realtime.ticking}}ticking{{else if realtime.running}}waiting{{/if}}" data-action="toggleRealtime"
+        data-tooltip="{{#if realtime.running}}CALENDRY.PauseRealtime{{else}}CALENDRY.StartRealtime{{/if}}"><i class="fa-solid {{#if realtime.running}}fa-pause{{else}}fa-play{{/if}}"></i></button>
+    {{else if realtime.ticking}}
+      <span class="cal-icon cal-play ticking" data-tooltip="CALENDRY.RealtimeOn"><i class="fa-solid fa-forward"></i></span>
+    {{/if}}
+    {{#if canControl}}
       <button type="button" class="cal-icon {{#if more}}on{{/if}}" data-action="toggleMore" data-tooltip="CALENDRY.TimeControls"><i class="fa-solid fa-clock"></i></button>
     {{/if}}
   </div>
@@ -30,6 +36,12 @@
         </select>
         <button type="button" data-action="advanceCustom" data-sign="1" data-tooltip="CALENDRY.Forward">+</button>
         <button type="button" class="cal-wide" data-action="setDate"><i class="fa-solid fa-calendar-pen"></i> {{localize "CALENDRY.SetDate"}}</button>
+      </div>
+      <div class="cal-rate">
+        <span class="dim"><i class="fa-solid fa-gauge-high"></i> {{localize "CALENDRY.RealtimeSpeed"}}</span>
+        <select name="rate">
+          {{#each realtime.rates}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
       </div>
     </div>
   {{/if}}{{/if}}

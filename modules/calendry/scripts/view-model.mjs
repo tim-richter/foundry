@@ -47,8 +47,10 @@ export function describeMoment(cal, c, localize = s => s) {
  *   shows the nearest regular month before it.
  * @param {{year:number, month:number, dayOfMonth:number}|null} today
  * @param {(s:string)=>string} [localize]
+ * @param {{markers?: Map<string, {color:string, name:string}[]>, selected?: {year:number, month:number, dayOfMonth:number}|null}} [opts]
+ *   `markers` maps "month:dayOfMonth" (both 0-based) to the events on that day; `selected` is the day being looked at.
  */
-export function buildMonthView(math, cal, at, today, localize = s => s) {
+export function buildMonthView(math, cal, at, today, localize = s => s, opts = {}) {
   const ms = cal.months.values;
   const inter = new Set(cal.calendry?.intercalary ?? []);
   const isFest = i => inter.has(ms[i].ordinal);
@@ -56,6 +58,14 @@ export function buildMonthView(math, cal, at, today, localize = s => s) {
   // Headers use the abbreviation when the calendar gives one, falling back to the full name.
   const weekdays = cal.days.values.map(d => ({ name: localize(d.name), abbr: localize(d.abbreviation || d.name) }));
   const n = weekdays.length;
+
+  const { markers = new Map(), selected = null } = opts;
+  /** Dots for a day: the first three distinct colours, and how many events there are in all. */
+  const marks = (year, month, dom) => {
+    const list = markers.get(`${month}:${dom}`) ?? [];
+    return { markers: [...new Set(list.map(m => m.color))].slice(0, 3), count: list.length };
+  };
+  const isSel = (year, month, dom) => !!selected && selected.year === year && selected.month === month && selected.dayOfMonth === dom;
 
   const festivals = (year, from, to) => {
     const out = [];
@@ -65,7 +75,9 @@ export function buildMonthView(math, cal, at, today, localize = s => s) {
       out.push({
         monthIndex: i, name: localize(ms[i].name),
         days: Array.from({ length: len }, (_, d) => ({
-          day: d + 1, isToday: !!today && today.year === year && today.month === i && today.dayOfMonth === d
+          day: d + 1, year, month: i, isSelected: isSel(year, i, d),
+          isToday: !!today && today.year === year && today.month === i && today.dayOfMonth === d,
+          ...marks(year, i, d)
         }))
       });
     }
@@ -88,7 +100,7 @@ export function buildMonthView(math, cal, at, today, localize = s => s) {
   const cells = [
     ...Array(lead).fill(null),
     ...Array.from({ length: len }, (_, d) => ({
-      day: d + 1, weekday: (lead + d) % n, year, month: idx,
+      day: d + 1, weekday: (lead + d) % n, year, month: idx, isSelected: isSel(year, idx, d), ...marks(year, idx, d),
       isToday: !!today && today.year === year && today.month === idx && today.dayOfMonth === d
     }))
   ];

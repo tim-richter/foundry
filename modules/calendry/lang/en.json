@@ -34,6 +34,70 @@
       "Calendar": "Calendar",
       "DateBar": "Date bar"
     },
-    "Time": "Time"
+    "Time": "Time",
+    "StartRealtime": "Run time in real time",
+    "PauseRealtime": "Stop real-time",
+    "RealtimeOn": "Time is passing",
+    "RealtimeSpeed": "Real-time speed",
+    "Rate": {
+      "1": "1× (real time)",
+      "10": "10×",
+      "60": "1 min / sec",
+      "600": "10 min / sec",
+      "3600": "1 hour / sec"
+    },
+    "Repeat": {
+      "none": "Doesn't repeat",
+      "days": "Daily",
+      "weeks": "Weekly",
+      "months": "Monthly",
+      "years": "Yearly"
+    },
+    "RepeatText": {
+      "days": "day",
+      "daysMany": "days",
+      "weeks": "week",
+      "weeksMany": "weeks",
+      "months": "month",
+      "monthsMany": "months",
+      "years": "year",
+      "yearsMany": "years"
+    },
+    "Ends": {
+      "never": "Never",
+      "count": "After a number of times",
+      "until": "On a date"
+    },
+    "Event": {
+      "Title": "Title",
+      "AllDay": "All day",
+      "Colour": "Colour",
+      "Repeat": "Repeat",
+      "Every": "Every",
+      "Ends": "Ends",
+      "Times": "Times",
+      "Until": "Ends on",
+      "Visible": "Visible to",
+      "GMOnly": "GM only",
+      "Everyone": "Everyone",
+      "Announce": "Announce when it happens",
+      "Notes": "Notes",
+      "NotesLocked": "This event's text has formatting. Edit it in the journal page (Open).",
+      "Add": "Add event",
+      "Edit": "Edit event",
+      "Delete": "Delete",
+      "Open": "Open journal page",
+      "JumpHere": "Jump to this day",
+      "None": "Nothing planned.",
+      "Upcoming": "Coming up",
+      "Occurs": "{name}",
+      "Summary": "{count} events passed.",
+      "LongJump": "A long stretch of time passed; events in between were not announced.",
+      "OtherCalendar": "{count} recurring events belong to another calendar.",
+      "Save": "Save",
+      "DeleteConfirm": "Delete this event? Its journal page is deleted too.",
+      "GMOnlyBadge": "GM only",
+      "Today": "Today"
+    }
   }
 }

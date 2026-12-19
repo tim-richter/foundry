@@ -3,6 +3,8 @@ import { MODULE_ID, getSetting, setSetting, events } from "./settings.mjs";
 import { describeMoment } from "./view-model.mjs";
 import { advance, canControlTime, promptSetDate } from "./time-controls.mjs";
 import { CalendarApp } from "./calendar-app.mjs";
+import { RATES } from "./ticker.mjs";
+import { isRunning, setRunning, setRate } from "./realtime.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -27,6 +29,7 @@ export class HudApp extends HandlebarsApplicationMixin(ApplicationV2) {
         if (Number.isFinite(amount) && amount > 0) return advance(amount * Number(t.dataset.sign), unit);
       },
       setDate: function () { return promptSetDate(); },
+      toggleRealtime: function () { return setRunning(); },
       toggleMore: function () { this.#more = !this.#more; return this.render(); }
     }
   };
@@ -47,7 +50,15 @@ export class HudApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       moment, locked: getSetting("hudLocked"), canControl: canControlTime(), more: this.#more,
       calendarName: game.i18n.localize(cal.name),
-      units: ["minute", "hour", "day"]
+      units: ["minute", "hour", "day"],
+      realtime: {
+        running: isRunning(),
+        // Running but the game is paused: shown dimmed, since time is not actually moving.
+        ticking: isRunning() && !game.paused,
+        rates: RATES.map(value => ({
+          value, label: game.i18n.localize(`CALENDRY.Rate.${value}`), selected: value === getSetting("realtimeRate")
+        }))
+      }
     };
   }
 
@@ -67,6 +78,7 @@ export class HudApp extends HandlebarsApplicationMixin(ApplicationV2) {
   _onRender(context, options) {
     super._onRender?.(context, options);
     this.#wireDrag();
+    this.element.querySelector("[name=rate]")?.addEventListener("change", e => setRate(Number(/** @type {HTMLSelectElement} */ (e.target).value)));
     if (!this.#wired) {
       this.#wired = true;
       events.addEventListener("layout", () => this.rendered && this.render());

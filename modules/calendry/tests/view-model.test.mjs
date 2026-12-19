@@ -63,6 +63,28 @@ describe("buildMonthView", () => {
   });
 });
 
+describe("buildMonthView markers and selection", () => {
+  it("puts up to three distinct colours on a day and counts them all", () => {
+    const { cal, math } = setup("gregorian");
+    const markers = new Map([["1:28", [{ color: "red" }, { color: "red" }, { color: "blue" }, { color: "green" }, { color: "pink" }]]]);
+    const v = buildMonthView(math, cal, { year: 2024, month: 1 }, null, s => s, { markers });
+    const cell = flat(v).find(c => c?.day === 29);
+    expect(cell.markers).toEqual(["red", "blue", "green"]);
+    expect(cell.count).toBe(5);
+    expect(flat(v).find(c => c?.day === 1).markers).toEqual([]);
+  });
+  it("flags the selected day, and markers reach festival days too", () => {
+    const { cal, math } = setup("harptos");
+    const idx = n => cal.months.values.findIndex(m => m.name === n);
+    const markers = new Map([[`${idx("Midwinter")}:0`, [{ color: "amber" }]]]);
+    const v = buildMonthView(math, cal, { year: 1492, month: 0 }, null, s => s,
+      { markers, selected: { year: 1492, month: idx("Midwinter"), dayOfMonth: 0 } });
+    expect(v.after[0].days[0]).toEqual({ day: 1, year: 1492, month: idx("Midwinter"), isSelected: true, isToday: false, markers: ["amber"], count: 1 });
+    const sel = buildMonthView(math, cal, { year: 1492, month: 0 }, null, s => s, { selected: { year: 1492, month: 0, dayOfMonth: 4 } });
+    expect(flat(sel).filter(c => c?.isSelected).map(c => c.day)).toEqual([5]);
+  });
+});
+
 describe("describeMoment", () => {
   const { cal } = setup("harptos");
   const c = (month, dom, extra = {}) => ({ year: 1492, month, dayOfMonth: dom, dayOfWeek: 2, hour: 7, minute: 5, ...extra });

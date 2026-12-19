@@ -1,11 +1,14 @@
 // @ts-check
 import { MODULE_ID } from "./settings.mjs";
-import { buildMonthView, describeMoment } from "./view-model.mjs";
+import { state } from "./state.mjs";
+import { buildCalendarContext } from "./calendar-context.mjs";
 import { canControlTime, setToDate } from "./time-controls.mjs";
+import { listEvents } from "./event-store.mjs";
+import { promptEvent, confirmDelete } from "./event-dialog.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
-/** Month grid. Read-only for players; a GM can click a day to jump to it. */
+/** Month grid with events. Everyone can look; a GM can add, edit, delete and jump. */
 export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static #instance;
   static get instance() { return (this.#instance ??= new this()); }
@@ -17,20 +20,25 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "calendry-calendar",
     classes: ["calendry"],
-    position: { width: 380, height: "auto" },
+    position: { width: 400, height: "auto" },
     window: { title: "CALENDRY.Calendar", icon: "fa-solid fa-calendar-days" },
     actions: {
       prev: function () { this.#go(this.#view.prev); },
       next: function () { this.#go(this.#view.next); },
-      today: function () { this.#at = null; return this.render(); },
-      pickDay: function (_e, t) {
-        if (!canControlTime()) return;
-        const c = game.time.components;
-        return setToDate({
-          year: Number(t.dataset.year), month: Number(t.dataset.month), day: Number(t.dataset.day),
-          hour: c.hour, minute: c.minute
-        });
-      }
+      today: function () { this.#at = null; this.#selected = null; return this.render(); },
+      selectDay: function (_e, t) {
+        this.#selected = { year: Number(t.dataset.year), month: Number(t.dataset.month), dayOfMonth: Number(t.dataset.day) - 1 };
+        return this.render();
+      },
+      jumpHere: function () {
+        const s = this.#selected, c = game.time.components;
+        if (!s || !canControlTime()) return;
+        return setToDate({ year: s.year, month: s.month, day: s.dayOfMonth + 1, hour: c.hour, minute: c.minute });
+      },
+      addEvent: function () { return promptEvent({ at: this.#selected ?? undefined }); },
+      editEvent: function (_e, t) { const s = this.#stored(t); if (s) return promptEvent({ stored: s }); },
+      deleteEvent: function (_e, t) { const s = this.#stored(t); if (s) return confirmDelete(s); },
+      openEvent: function (_e, t) { return this.#stored(t)?.page.sheet.render({ force: true }); }
     }
   };
 
@@ -43,24 +51,21 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Month being viewed; null follows today. @type {{year:number, month:number}|null} */
   #at = null;
+  /** Day being looked at; null means today. @type {{year:number, month:number, dayOfMonth:number}|null} */
+  #selected = null;
   #view;
 
   #go(to) { if (to) { this.#at = to; this.render(); } }
+  #stored(target) { const id = target.closest("[data-id]")?.dataset.id; return listEvents().find(e => e.id === id); }
 
   async _prepareContext() {
     const cal = game.time.calendar;
-    const localize = s => game.i18n.localize(s);
-    const c = game.time.components;
-    const today = { year: c.year, month: c.month, dayOfMonth: c.dayOfMonth };
-    const at = this.#at ?? { year: c.year, month: c.month };
-    const view = this.#view = buildMonthView(cal.math, cal, at, today, localize);
-    const todayText = describeMoment(cal, c, localize);
-    const viewingToday = view.year === c.year && (view.monthIndex === c.month || view.after.concat(view.before).some(f => f.monthIndex === c.month));
-    const pick = canControlTime();
-    return {
-      view, todayText, pick, viewingToday,
-      calendarName: localize(cal.name),
-      hasGrid: view.monthIndex !== null
-    };
+    const ctx = buildCalendarContext({
+      cal, calendarId: state.id ?? "", worldTime: game.time.worldTime, now: game.time.components,
+      stored: listEvents(), at: this.#at, selected: this.#selected, canEdit: canControlTime(),
+      localize: s => game.i18n.localize(s), format: (k, d) => game.i18n.format(k, d)
+    });
+    this.#view = ctx.view;
+    return ctx;
   }
 }

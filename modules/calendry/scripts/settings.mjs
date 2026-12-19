@@ -9,6 +9,9 @@ export function registerSettings() {
     name: "CALENDRY.Settings.ShowToPlayers", hint: "CALENDRY.Settings.ShowToPlayersHint",
     scope: "world", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("visibility"))
   });
+  // Real-time advancement. World-scoped so every client shows the same state; only the active GM ticks.
+  reg("realtimeRunning", { scope: "world", config: false, type: Boolean, default: false, onChange: () => events.dispatchEvent(new Event("layout")) });
+  reg("realtimeRate", { scope: "world", config: false, type: Number, default: 1, onChange: () => events.dispatchEvent(new Event("layout")) });
   // Per device (localStorage): each person decides how their own screen looks.
   reg("hudVisible", {
     name: "CALENDRY.Settings.HudVisible", hint: "CALENDRY.Settings.HudVisibleHint",

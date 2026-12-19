@@ -146,16 +146,25 @@ export function createMath(def) {
   /** Length of a month (by index) in a given year. */
   const monthLength = (year, month) => (isLeapYear(year) ? lenLeap(months[month]) : lenStd(months[month]));
 
-  /** Weekday index (0-based) for an absolute day, or null on an intercalary day. */
-  function weekdayOfDay(totalDay) {
+  /**
+   * How many weekday-cycle days (non-intercalary days) precede this day, or null on an intercalary day.
+   * Counting only these days is what makes "every N weeks" mean N full weeks, festivals excluded.
+   */
+  function weekIndexOfDay(totalDay) {
     const { year, month, dayOfMonth, leapYear } = locateDay(totalDay);
     if (months[month]?.intercalary) return null;
     let count = year <= 0 ? year * weekStd : year * weekStd + leapYearsBefore(year) * (weekLeap - weekStd);
     for (let i = 0; i < month; i++) {
       if (!months[i].intercalary) count += leapYear ? lenLeap(months[i]) : lenStd(months[i]);
     }
-    return mod(count + dayOfMonth + firstWeekday, weekdays);
+    return count + dayOfMonth;
   }
 
-  return { dayOfYear, monthLength, isLeapYear, leapYearsBefore, daysInYear, daysBeforeYear, yearFromDay, locateDay, weekdayOfDay, stdDays, leapDays };
+  /** Weekday index (0-based) for an absolute day, or null on an intercalary day. */
+  function weekdayOfDay(totalDay) {
+    const idx = weekIndexOfDay(totalDay);
+    return idx === null ? null : mod(idx + firstWeekday, weekdays);
+  }
+
+  return { weekIndexOfDay, dayOfYear, monthLength, isLeapYear, leapYearsBefore, daysInYear, daysBeforeYear, yearFromDay, locateDay, weekdayOfDay, stdDays, leapDays };
 }

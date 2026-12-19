@@ -5,6 +5,10 @@ import { makeCheck, loadBundled, loadUserFiles, collectFromModules } from "./loa
 import { registerSettings, getSetting, setSetting, events } from "./settings.mjs";
 import { HudApp } from "./hud-app.mjs";
 import { CalendarApp } from "./calendar-app.mjs";
+import { startRealtime, status as realtimeStatus } from "./realtime.mjs";
+import { state } from "./state.mjs";
+import { ensureStore, listEvents, saveEvent, removeEvent } from "./event-store.mjs";
+import { handleTimeChange } from "./event-trigger.mjs";
 
 const ID = "calendry";
 const SETTING = "activeCalendar";
@@ -14,8 +18,6 @@ let registry;
 /** Resolves once the active calendar has been applied (or loading failed and core's default stays). */
 let resolveReady;
 const ready = new Promise(r => { resolveReady = r; });
-/** Info about the calendar currently applied. */
-const state = { id: null, fellBack: false, reason: undefined };
 
 Hooks.once("init", () => {
   const CalendarClass = createCalendarClass();
@@ -28,7 +30,8 @@ Hooks.once("init", () => {
   registerSettings();
 
   /** @type {any} */ (game.modules.get(ID)).api = {
-    registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp,
+    registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, realtimeStatus,
+    events: { list: listEvents, save: saveEvent, remove: removeEvent },
     whenReady: () => ready,
     get active() { return { ...state }; }
   };
@@ -55,7 +58,15 @@ const redraw = () => {
 Hooks.once("ready", async () => {
   await ready;
   await refreshHud();
+  startRealtime();
+  await ensureStore();
+  Hooks.on("pauseGame", redraw);
   Hooks.on("updateWorldTime", redraw);
+  Hooks.on("updateWorldTime", handleTimeChange);
+  // Events are journal pages: redraw when any are made, changed or removed (including permission changes).
+  for (const hook of ["createJournalEntry", "createJournalEntryPage", "updateJournalEntryPage", "deleteJournalEntryPage", "updateJournalEntry"]) {
+    Hooks.on(hook, () => redraw());
+  }
   Hooks.on("calendry.calendarReady", redraw);
   events.addEventListener("visibility", refreshHud);
 });
