@@ -1,0 +1,124 @@
+{
+  "name": "Eberron (Galifar Calendar)",
+  "description": "The calendar of the Five Nations: twelve months of 28 days (336 days), a seven-day week, so every month starts on Sul. Years are YK (years since the founding of Galifar). No leap years. The moons of Eberron are not included.",
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0,
+    "leapYear": null
+  },
+  "months": {
+    "values": [
+      {
+        "name": "Zarantyr",
+        "ordinal": 1,
+        "days": 28
+      },
+      {
+        "name": "Olarune",
+        "ordinal": 2,
+        "days": 28
+      },
+      {
+        "name": "Therendor",
+        "ordinal": 3,
+        "days": 28
+      },
+      {
+        "name": "Eyre",
+        "ordinal": 4,
+        "days": 28
+      },
+      {
+        "name": "Dravago",
+        "ordinal": 5,
+        "days": 28
+      },
+      {
+        "name": "Nymm",
+        "ordinal": 6,
+        "days": 28
+      },
+      {
+        "name": "Lharvion",
+        "ordinal": 7,
+        "days": 28
+      },
+      {
+        "name": "Barrakas",
+        "ordinal": 8,
+        "days": 28
+      },
+      {
+        "name": "Rhaan",
+        "ordinal": 9,
+        "days": 28
+      },
+      {
+        "name": "Sypheros",
+        "ordinal": 10,
+        "days": 28
+      },
+      {
+        "name": "Aryth",
+        "ordinal": 11,
+        "days": 28
+      },
+      {
+        "name": "Vult",
+        "ordinal": 12,
+        "days": 28
+      }
+    ]
+  },
+  "days": {
+    "values": [
+      {
+        "name": "Sul",
+        "abbreviation": "Sul",
+        "ordinal": 1
+      },
+      {
+        "name": "Mol",
+        "abbreviation": "Mol",
+        "ordinal": 2
+      },
+      {
+        "name": "Zol",
+        "abbreviation": "Zol",
+        "ordinal": 3
+      },
+      {
+        "name": "Wir",
+        "abbreviation": "Wir",
+        "ordinal": 4
+      },
+      {
+        "name": "Zor",
+        "abbreviation": "Zor",
+        "ordinal": 5
+      },
+      {
+        "name": "Far",
+        "abbreviation": "Far",
+        "ordinal": 6
+      },
+      {
+        "name": "Sar",
+        "abbreviation": "Sar",
+        "ordinal": 7
+      }
+    ],
+    "daysPerYear": 336,
+    "hoursPerDay": 24,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": []
+  },
+  "calendry": {
+    "schemaVersion": 1,
+    "intercalary": [],
+    "moons": []
+  }
+}

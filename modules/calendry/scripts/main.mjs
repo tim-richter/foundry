@@ -7,6 +7,7 @@ import { HudApp } from "./hud-app.mjs";
 import { CalendarApp } from "./calendar-app.mjs";
 import { CalendarManagerApp } from "./manager-app.mjs";
 import { CalendarEditorApp } from "./editor-app.mjs";
+import { TemplatePickerApp } from "./template-app.mjs";
 import { startRealtime, status as realtimeStatus } from "./realtime.mjs";
 import { state } from "./state.mjs";
 import { ensureStore, listEvents, saveEvent, removeEvent } from "./event-store.mjs";
@@ -33,7 +34,7 @@ Hooks.once("init", () => {
   registerSettings();
 
   /** @type {any} */ (game.modules.get(ID)).api = {
-    registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, CalendarManagerApp, CalendarEditorApp, realtimeStatus,
+    registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, CalendarManagerApp, CalendarEditorApp, TemplatePickerApp, realtimeStatus,
     events: { list: listEvents, save: saveEvent, remove: removeEvent },
     calendars: {
       save: (config, id) => saveCalendar(registry, config, id),

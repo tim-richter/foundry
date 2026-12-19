@@ -15,7 +15,20 @@ Calendry is written from scratch. It was inspired by [Seasons & Stars](https://g
 - **Moons.** Any number per calendar, with any (fractional) cycle length. New and full moons are marked on the month grid.
 - **Calendar editor.** GM-only. Build or change a calendar with a live preview. See below.
 
-Three calendars are built in: **Gregorian** (with the real Moon), **Calendar of Harptos** (with festival days and Selûne), and **Ember Reach**, a made-up example with 20-hour days, an 8-day week, a festival and two moons.
+Eight calendars are built in:
+
+| Calendar | Notes |
+|---|---|
+| **Gregorian** | With the real Moon |
+| **Barovia (Curse of Strahd)** | Twelve 28-day months (Yinvar to Dekavr), the mists' two-week Moon; no weekday names are published, so they are numbered |
+| **Calendar of Harptos** | Forgotten Realms: festival days, Selûne |
+| **Golarion (Absalom Reckoning)** | Pathfinder: leap day at the end of Calistril every four years |
+| **Eberron (Galifar Calendar)** | Twelve 28-day months |
+| **Greyhawk (Common Year)** | Four festival weeks and twelve months, with Luna and Celene |
+| **Exandria** | Critical Role: eleven months, 328 days |
+| **Ember Reach** | A made-up example: 20-hour days, an 8-day week, a festival and two moons |
+
+These follow published or wiki sources; each calendar's description says what is approximated or unknown (for example, Barovia has no published weekday names, Exandria's starting weekday is not published, and Eberron and Exandria have no moons yet). Use *Copy* in the Calendars window to adjust one for your table.
 
 ## Using it
 

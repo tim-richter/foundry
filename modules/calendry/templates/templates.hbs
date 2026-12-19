@@ -1,0 +1,18 @@
+<div class="cal-templates">
+  <p class="dim cal-templates-intro">{{localize "CALENDRY.Template.Intro"}}</p>
+  <ul class="cal-template-list">
+    {{#each cards}}
+      <li class="cal-template {{#if active}}active{{/if}}" data-id="{{id}}">
+        <div class="cal-template-main">
+          <div class="cal-template-title"><strong>{{name}}</strong>{{#if active}}<span class="cal-kind current">{{localize "CALENDRY.Manager.Current"}}</span>{{/if}}</div>
+          {{#if summary}}<p class="cal-template-summary">{{summary}}</p>{{/if}}
+          <p class="cal-template-facts">{{#each facts}}<span>{{this}}</span>{{/each}}</p>
+        </div>
+        <div class="cal-template-actions">
+          <button type="button" class="primary" data-action="copyTemplate"><i class="fa-solid fa-pen"></i> {{localize "CALENDRY.Template.Customize"}}</button>
+          {{#unless active}}<button type="button" data-action="useTemplate"><i class="fa-solid fa-circle-check"></i> {{localize "CALENDRY.Template.Use"}}</button>{{/unless}}
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+</div>

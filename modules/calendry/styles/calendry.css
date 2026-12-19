@@ -321,3 +321,22 @@
 .calendry .cal-editor-buttons button, .calendry .cal-manager-head button { white-space: nowrap; }
 .calendry .cal-manager-head > .dim { min-width: 0; }
 .calendry .cal-editor-problems li i { margin-top: 2px; }
+
+/* ---- template picker ---- */
+.calendry-templates .window-content { background: var(--cal-bg); padding: 12px; display: flex; flex-direction: column; }
+.calendry .cal-templates { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.calendry .cal-templates-intro { margin: 0; font-size: .78rem; }
+.calendry .cal-template-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.calendry .cal-template { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 10px; }
+.calendry .cal-template.active { border-color: var(--cal-accent); }
+.calendry .cal-template-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.calendry .cal-template-title { display: flex; align-items: center; gap: 8px; }
+.calendry .cal-template-summary { margin: 0; font-size: .8rem; color: var(--cal-text); }
+.calendry .cal-template-facts { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.calendry .cal-template-facts span { font-size: .68rem; padding: 1px 7px; border-radius: 8px; background: rgba(255,255,255,.08); color: var(--cal-dim); }
+.calendry .cal-template-actions { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.calendry .cal-template-actions button { height: 28px; padding: 0 12px; white-space: nowrap; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px; color: var(--cal-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.calendry .cal-template-actions button:hover { border-color: var(--cal-accent); }
+.calendry .cal-template-actions button.primary { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; color: #fff; font-weight: 600; }
+.calendry .cal-manager-head { flex-direction: column; align-items: stretch; }
+.calendry .cal-manager-head .cal-editor-buttons { justify-content: flex-end; }

@@ -1,0 +1,178 @@
+{
+  "name": "Greyhawk (Common Year)",
+  "description": "The Common Year of Oerth: twelve months of 28 days and four festival weeks of 7 days (364 days, exactly 52 weeks). Needfest opens the year. Every month and festival begins on Starday. Luna's cycle is 28 days; Celene's is 91 days and is full on the 4th day of each festival week. Years are CY. No leap years.",
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0,
+    "leapYear": null
+  },
+  "months": {
+    "values": [
+      {
+        "name": "Needfest",
+        "ordinal": 1,
+        "days": 7
+      },
+      {
+        "name": "Fireseek",
+        "ordinal": 2,
+        "days": 28
+      },
+      {
+        "name": "Readying",
+        "ordinal": 3,
+        "days": 28
+      },
+      {
+        "name": "Coldeven",
+        "ordinal": 4,
+        "days": 28
+      },
+      {
+        "name": "Growfest",
+        "ordinal": 5,
+        "days": 7
+      },
+      {
+        "name": "Planting",
+        "ordinal": 6,
+        "days": 28
+      },
+      {
+        "name": "Flocktime",
+        "ordinal": 7,
+        "days": 28
+      },
+      {
+        "name": "Wealsun",
+        "ordinal": 8,
+        "days": 28
+      },
+      {
+        "name": "Richfest",
+        "ordinal": 9,
+        "days": 7
+      },
+      {
+        "name": "Reaping",
+        "ordinal": 10,
+        "days": 28
+      },
+      {
+        "name": "Goodmonth",
+        "ordinal": 11,
+        "days": 28
+      },
+      {
+        "name": "Harvester",
+        "ordinal": 12,
+        "days": 28
+      },
+      {
+        "name": "Brewfest",
+        "ordinal": 13,
+        "days": 7
+      },
+      {
+        "name": "Patchwall",
+        "ordinal": 14,
+        "days": 28
+      },
+      {
+        "name": "Ready'reat",
+        "ordinal": 15,
+        "days": 28
+      },
+      {
+        "name": "Suns'ebb",
+        "ordinal": 16,
+        "days": 28
+      }
+    ]
+  },
+  "days": {
+    "values": [
+      {
+        "name": "Starday",
+        "abbreviation": "Sta",
+        "ordinal": 1
+      },
+      {
+        "name": "Sunday",
+        "abbreviation": "Sun",
+        "ordinal": 2
+      },
+      {
+        "name": "Moonday",
+        "abbreviation": "Moo",
+        "ordinal": 3
+      },
+      {
+        "name": "Godsday",
+        "abbreviation": "God",
+        "ordinal": 4
+      },
+      {
+        "name": "Waterday",
+        "abbreviation": "Wat",
+        "ordinal": 5
+      },
+      {
+        "name": "Earthday",
+        "abbreviation": "Ear",
+        "ordinal": 6
+      },
+      {
+        "name": "Freeday",
+        "abbreviation": "Fre",
+        "ordinal": 7
+      }
+    ],
+    "daysPerYear": 364,
+    "hoursPerDay": 24,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": [
+      {
+        "name": "Spring",
+        "monthStart": 5,
+        "monthEnd": 8
+      },
+      {
+        "name": "Summer",
+        "monthStart": 9,
+        "monthEnd": 12
+      },
+      {
+        "name": "Autumn",
+        "monthStart": 13,
+        "monthEnd": 16
+      },
+      {
+        "name": "Winter",
+        "monthStart": 1,
+        "monthEnd": 4
+      }
+    ]
+  },
+  "calendry": {
+    "schemaVersion": 1,
+    "intercalary": [],
+    "moons": [
+      {
+        "name": "Luna",
+        "cycleDays": 28,
+        "offsetDays": 3.5,
+        "color": "#e5e7eb"
+      },
+      {
+        "name": "Celene",
+        "cycleDays": 91,
+        "offsetDays": 49,
+        "color": "#a5f3fc"
+      }
+    ]
+  }
+}

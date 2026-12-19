@@ -5,6 +5,7 @@ import { state } from "./state.mjs";
 import { calendarRows } from "./editor-view.mjs";
 import { exportJson, parseImport } from "./editor-model.mjs";
 import { CalendarEditorApp } from "./editor-app.mjs";
+import { TemplatePickerApp } from "./template-app.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const api = () => /** @type {any} */ (game.modules.get(MODULE_ID)).api;
@@ -22,6 +23,7 @@ export class CalendarManagerApp extends HandlebarsApplicationMixin(ApplicationV2
     window: { title: "CALENDRY.Manager.Title", icon: "fa-solid fa-pen-ruler", resizable: true },
     actions: {
       create: function () { return CalendarEditorApp.open(); },
+      fromTemplate: function () { return TemplatePickerApp.open(); },
       edit: function (_e, el) {
         const entry = api().registry.all().find(e => e.id === this.#id(el));
         if (entry) return CalendarEditorApp.open({ id: entry.id, config: entry.config });

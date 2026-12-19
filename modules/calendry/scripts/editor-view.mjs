@@ -105,13 +105,14 @@ export function kindOf(entry) {
 
 /**
  * Rows for the manager window. Your own calendars first, then the rest; invalid ones last, with their problems.
+ * Built-in calendars are left out (they are offered as templates) unless one is in use, or it failed to load.
  * @param {{id:string, name:string, source:string, issues:string[]}[]} entries  Everything in the registry.
  * @param {string|null} activeId
  * @param {(key:string)=>string} [localize]
  */
 export function calendarRows(entries, activeId, localize = k => k) {
   const order = { world: 0, bundled: 1, module: 2, file: 3 };
-  const rows = entries.map(e => {
+  const rows = entries.filter(e => kindOf(e) !== "bundled" || e.id === activeId || e.issues.length > 0).map(e => {
     const kind = kindOf(e);
     return {
       id: e.id, name: localize(e.name), kind, kindLabel: localize(`CALENDRY.Manager.Kind.${kind}`),
@@ -122,6 +123,33 @@ export function calendarRows(entries, activeId, localize = k => k) {
   });
   rows.sort((a, b) => Number(a.invalid) - Number(b.invalid) || order[a.kind] - order[b.kind] || a.name.localeCompare(b.name));
   return rows;
+}
+
+// --- templates (the built-in calendars, offered as starting points) ------------------------------------------
+const fill = (text, n) => text.replace("{n}", String(n));
+
+/**
+ * Cards for the template picker: name, a short description and the key facts of each built-in calendar.
+ * @param {{id:string, name:string, source:string, config:any, issues:string[]}[]} entries  Built-in, usable ones.
+ * @param {string|null} activeId
+ * @param {(key:string)=>string} [localize]
+ */
+export function templateCards(entries, activeId, localize = k => k) {
+  return entries.filter(e => kindOf(e) === "bundled" && !e.issues.length).map(e => {
+    const c = e.config, key = `CALENDRY.Template.Summary.${e.id}`;
+    const said = localize(key);
+    const total = c.months?.values?.length ?? 0, festivals = c.calendry?.intercalary?.length ?? 0;
+    const moons = c.calendry?.moons?.length ?? 0, hours = c.days?.hoursPerDay ?? 24, week = c.days?.values?.length ?? 0;
+    const facts = [
+      fill(localize("CALENDRY.Template.Months"), total - festivals),
+      ...(festivals ? [fill(localize(festivals === 1 ? "CALENDRY.Template.Festival" : "CALENDRY.Template.Festivals"), festivals)] : []),
+      fill(localize("CALENDRY.Template.Days"), c.days?.daysPerYear ?? 0),
+      fill(localize("CALENDRY.Template.Week"), week),
+      ...(hours !== 24 ? [fill(localize("CALENDRY.Template.Hours"), hours)] : []),
+      ...(moons ? [fill(localize(moons === 1 ? "CALENDRY.Template.Moon" : "CALENDRY.Template.Moons"), moons)] : [])
+    ];
+    return { id: e.id, name: localize(e.name), summary: said === key ? "" : said, facts, active: e.id === activeId };
+  }).sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export { WORLD_PREFIX };

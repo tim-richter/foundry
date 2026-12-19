@@ -120,8 +120,8 @@
     },
     "Manager": {
       "Title": "Calendars",
-      "Intro": "Every calendar this world can use. Your own can be edited; the rest can be copied.",
-      "New": "New calendar",
+      "Intro": "The calendars of this world. Start a new one from a template (Gregorian, Harptos, Golarion and more) or from a blank page.",
+      "New": "Blank calendar",
       "Import": "Import JSON",
       "Current": "In use",
       "Use": "Use this calendar (after a reload)",
@@ -136,7 +136,8 @@
         "bundled": "Built in",
         "file": "File",
         "module": "Module"
-      }
+      },
+      "FromTemplate": "From template…"
     },
     "Editor": {
       "Title": "Calendar editor",
@@ -197,6 +198,30 @@
         "seasons": "Seasons",
         "moons": "Moons"
       }
+    },
+    "Template": {
+      "Title": "New calendar from a template",
+      "Intro": "Pick a calendar to use as it is, or customize a copy. Customizing opens the editor; nothing is saved until you press Save.",
+      "Customize": "Customize a copy",
+      "Use": "Use as is",
+      "Months": "{n} months",
+      "Days": "{n} days a year",
+      "Week": "{n}-day week",
+      "Hours": "{n}-hour days",
+      "Moon": "{n} moon",
+      "Moons": "{n} moons",
+      "Summary": {
+        "gregorian": "Our own calendar: twelve months, leap years, and the real Moon.",
+        "harptos": "Forgotten Realms: twelve 30-day months, five festival days and a leap festival, in ten-day weeks.",
+        "golarion": "Pathfinder's Inner Sea: familiar month lengths, a leap day in Calistril, and the days Moonday to Sunday.",
+        "eberron": "Twelve 28-day months of the Galifar calendar; every month starts on Sul.",
+        "greyhawk": "Oerth's Common Year: twelve months plus four festival weeks, with the moons Luna and Celene.",
+        "exandria": "Critical Role's calendar: eleven months of uneven length and a 328-day year.",
+        "barovia": "Curse of Strahd: twelve 28-day months, and a Moon that is full every two weeks.",
+        "ember-reach": "A made-up example: 20-hour days, an eight-day week, a festival and two moons."
+      },
+      "Festival": "{n} festival",
+      "Festivals": "{n} festivals"
     }
   }
 }

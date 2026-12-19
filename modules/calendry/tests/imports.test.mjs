@@ -52,3 +52,14 @@ describe("action names", () => {
     }
   });
 });
+
+describe("template summaries", () => {
+  it("every built-in calendar has a short description for the template picker", () => {
+    const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
+    const ids = JSON.parse(readFileSync(new URL("../calendars/index.json", import.meta.url), "utf8"));
+    for (const id of ids) {
+      const text = lang.CALENDRY.Template.Summary[id];
+      expect(typeof text === "string" && text.length > 10 && text.length < 140, `summary for ${id}`).toBe(true);
+    }
+  });
+});

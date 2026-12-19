@@ -1,0 +1,140 @@
+{
+  "name": "Exandria",
+  "description": "The calendar of Critical Role's Exandria: eleven months (328 days), a seven-day week. Years are PD (Post-Divergence). No leap years. Which weekday the year starts on is not published, so Miresen is day 1 of year 0 here; set the date to match your table. Seasons are approximated to whole months (spring begins mid-Dualahei, summer mid-Unndilar, autumn early Fessuran, winter early Duscar). Moons are not included.",
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0,
+    "leapYear": null
+  },
+  "months": {
+    "values": [
+      {
+        "name": "Horisal",
+        "ordinal": 1,
+        "days": 29
+      },
+      {
+        "name": "Misuthar",
+        "ordinal": 2,
+        "days": 30
+      },
+      {
+        "name": "Dualahei",
+        "ordinal": 3,
+        "days": 30
+      },
+      {
+        "name": "Thunsheer",
+        "ordinal": 4,
+        "days": 31
+      },
+      {
+        "name": "Unndilar",
+        "ordinal": 5,
+        "days": 28
+      },
+      {
+        "name": "Brussendar",
+        "ordinal": 6,
+        "days": 31
+      },
+      {
+        "name": "Sydenstar",
+        "ordinal": 7,
+        "days": 32
+      },
+      {
+        "name": "Fessuran",
+        "ordinal": 8,
+        "days": 29
+      },
+      {
+        "name": "Quen'pillar",
+        "ordinal": 9,
+        "days": 27
+      },
+      {
+        "name": "Cuersaar",
+        "ordinal": 10,
+        "days": 29
+      },
+      {
+        "name": "Duscar",
+        "ordinal": 11,
+        "days": 32
+      }
+    ]
+  },
+  "days": {
+    "values": [
+      {
+        "name": "Miresen",
+        "abbreviation": "Mir",
+        "ordinal": 1
+      },
+      {
+        "name": "Grissen",
+        "abbreviation": "Gri",
+        "ordinal": 2
+      },
+      {
+        "name": "Whelsen",
+        "abbreviation": "Whe",
+        "ordinal": 3
+      },
+      {
+        "name": "Conthsen",
+        "abbreviation": "Con",
+        "ordinal": 4
+      },
+      {
+        "name": "Folsen",
+        "abbreviation": "Fol",
+        "ordinal": 5
+      },
+      {
+        "name": "Yulisen",
+        "abbreviation": "Yul",
+        "ordinal": 6
+      },
+      {
+        "name": "Da'leysen",
+        "abbreviation": "Da'",
+        "ordinal": 7
+      }
+    ],
+    "daysPerYear": 328,
+    "hoursPerDay": 24,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": [
+      {
+        "name": "Spring",
+        "monthStart": 3,
+        "monthEnd": 4
+      },
+      {
+        "name": "Summer",
+        "monthStart": 5,
+        "monthEnd": 7
+      },
+      {
+        "name": "Autumn",
+        "monthStart": 8,
+        "monthEnd": 10
+      },
+      {
+        "name": "Winter",
+        "monthStart": 11,
+        "monthEnd": 2
+      }
+    ]
+  },
+  "calendry": {
+    "schemaVersion": 1,
+    "intercalary": [],
+    "moons": []
+  }
+}

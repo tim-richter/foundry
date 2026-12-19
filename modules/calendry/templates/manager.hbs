@@ -4,7 +4,8 @@
     {{#if isGM}}
     <span class="cal-editor-buttons">
       <button type="button" data-action="importJson"><i class="fa-solid fa-file-import"></i> {{localize "CALENDRY.Manager.Import"}}</button>
-      <button type="button" class="primary" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Manager.New"}}</button>
+      <button type="button" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Manager.New"}}</button>
+      <button type="button" class="primary" data-action="fromTemplate"><i class="fa-solid fa-swatchbook"></i> {{localize "CALENDRY.Manager.FromTemplate"}}</button>
     </span>
     <input type="file" accept=".json,application/json" hidden>
     {{/if}}

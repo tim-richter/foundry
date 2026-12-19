@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import { readFileSync } from "node:fs";
 import { expect } from "./expect.mjs";
 import { blankDraft, toDraft, validateDraft, setField } from "../scripts/editor-model.mjs";
-import { editorView, tabOf, calendarRows, kindOf, TABS } from "../scripts/editor-view.mjs";
+import { editorView, tabOf, calendarRows, kindOf, templateCards, TABS } from "../scripts/editor-view.mjs";
 
 const load = n => JSON.parse(readFileSync(new URL(`../calendars/${n}.json`, import.meta.url)));
 const view = (d, opts) => editorView(d, validateDraft(d), opts);
@@ -101,13 +101,50 @@ describe("calendarRows", () => {
   it("classifies the source", () => {
     expect(entries.map(kindOf)).toEqual(["bundled", "world", "file", "module", "world"]);
   });
-  it("lists your own first and invalid ones last", () => {
+  it("lists your own first and invalid ones last, with the built-in calendar that is in use", () => {
     expect(calendarRows(entries, "gregorian").map(r => r.id)).toEqual(["world:mine", "gregorian", "pack.dark-sun", "file:x", "world:broken"]);
+  });
+  it("leaves out built-in calendars that aren't in use, unless they failed to load", () => {
+    expect(calendarRows(entries, "world:mine").map(r => r.id)).toEqual(["world:mine", "pack.dark-sun", "file:x", "world:broken"]);
+    const broken = [...entries, { id: "harptos", name: "Harptos", source: "bundled", issues: ["could not load: HTTP 404"] }];
+    expect(calendarRows(broken, "world:mine").some(r => r.id === "harptos")).toBe(true);
   });
   it("only your own calendars are editable, and the active one can't be deleted or re-used", () => {
     const rows = Object.fromEntries(calendarRows(entries, "world:mine").map(r => [r.id, r]));
     expect([rows["world:mine"].editable, rows["world:mine"].canDelete, rows["world:mine"].canUse, rows["world:mine"].active]).toEqual([true, false, false, true]);
-    expect([rows.gregorian.editable, rows.gregorian.canDelete, rows.gregorian.canUse, rows.gregorian.canDuplicate]).toEqual([false, false, true, true]);
     expect([rows["world:broken"].canUse, rows["world:broken"].canDuplicate, rows["world:broken"].canDelete, rows["world:broken"].issues]).toEqual([false, false, true, "days must be a whole number"]);
+  });
+  it("a built-in calendar in use can be copied but not edited or deleted", () => {
+    const g = calendarRows(entries, "gregorian").find(r => r.id === "gregorian");
+    expect([g.editable, g.canDelete, g.canUse, g.canDuplicate, g.active]).toEqual([false, false, false, true, true]);
+  });
+});
+
+describe("templateCards", () => {
+  const cfg = (o = {}) => ({ months: { values: new Array(12).fill({}) }, days: { values: new Array(7).fill({}), daysPerYear: 365, hoursPerDay: 24 }, calendry: { moons: [] }, ...o });
+  const T = { "CALENDRY.Template.Months": "{n} months", "CALENDRY.Template.Days": "{n} days", "CALENDRY.Template.Week": "{n}-day week", "CALENDRY.Template.Hours": "{n}-hour days", "CALENDRY.Template.Moon": "{n} moon", "CALENDRY.Template.Festival": "{n} festival", "CALENDRY.Template.Festivals": "{n} festivals", "CALENDRY.Template.Moons": "{n} moons", "CALENDRY.Template.Summary.gregorian": "Our own calendar." };
+  const loc = k => T[k] ?? k;
+  const entry = (id, config = cfg(), over = {}) => ({ id, name: id[0].toUpperCase() + id.slice(1), source: "bundled", issues: [], config, ...over });
+
+  it("describes each built-in calendar with its key facts", () => {
+    const [c] = templateCards([entry("gregorian")], null, loc);
+    expect(c).toEqual({ id: "gregorian", name: "Gregorian", summary: "Our own calendar.", facts: ["12 months", "365 days", "7-day week"], active: false });
+  });
+  it("mentions unusual days and moons, with the right singular and plural", () => {
+    const odd = cfg({ days: { values: new Array(8).fill({}), daysPerYear: 360, hoursPerDay: 20 }, calendry: { moons: [{}, {}] } });
+    expect(templateCards([entry("odd", odd)], null, loc)[0].facts).toEqual(["12 months", "360 days", "8-day week", "20-hour days", "2 moons"]);
+    expect(templateCards([entry("one", cfg({ calendry: { moons: [{}] } }))], null, loc)[0].facts.at(-1)).toBe("1 moon");
+  });
+  it("festival days aren't counted as months", () => {
+    const harptos = cfg({ months: { values: new Array(18).fill({}) }, calendry: { moons: [], intercalary: [2, 6, 10, 11, 14, 17] } });
+    expect(templateCards([entry("h", harptos)], null, loc)[0].facts.slice(0, 2)).toEqual(["12 months", "6 festivals"]);
+    expect(templateCards([entry("e", cfg({ months: { values: new Array(11).fill({}) }, calendry: { moons: [], intercalary: [11] } }))], null, loc)[0].facts.slice(0, 2)).toEqual(["10 months", "1 festival"]);
+  });
+  it("a calendar with no written summary gets an empty one, not a raw key", () => {
+    expect(templateCards([entry("harptos")], null, loc)[0].summary).toBe("");
+  });
+  it("lists only usable built-in calendars, by name, and marks the one in use", () => {
+    const cards = templateCards([entry("zed"), entry("alpha"), entry("mine", cfg(), { source: "world" }), entry("bad", cfg(), { issues: ["x"] })], "alpha", loc);
+    expect(cards.map(c => [c.id, c.active])).toEqual([["alpha", true], ["zed", false]]);
   });
 });

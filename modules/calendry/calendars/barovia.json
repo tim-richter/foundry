@@ -1,0 +1,131 @@
+{
+  "name": "Barovia (Curse of Strahd)",
+  "description": "The Barovian Calendar as used in the Curse of Strahd: Reloaded guide: twelve months of 28 days (336 days), with names mirroring Gregorian ones (Yinvar is January ... Dekavr is December). The year is 735 BC in the story; set the date to the year of your campaign. The sources give no weekday names, so the days of a seven-day week are just numbered; rename them with Copy if your table has names. In Barovia the mists speed up the Moon: it is full once every two weeks. The guide's one dated full moon is 8 Neyavr, so the moon here is full on the 8th and 22nd of every month and new on the 1st and 15th. That anchor is from that campaign guide, not a rule of the book. No leap years.",
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0,
+    "leapYear": null
+  },
+  "months": {
+    "values": [
+      {
+        "name": "Yinvar",
+        "ordinal": 1,
+        "days": 28
+      },
+      {
+        "name": "Fivral",
+        "ordinal": 2,
+        "days": 28
+      },
+      {
+        "name": "Mart",
+        "ordinal": 3,
+        "days": 28
+      },
+      {
+        "name": "Apryl",
+        "ordinal": 4,
+        "days": 28
+      },
+      {
+        "name": "Mai",
+        "ordinal": 5,
+        "days": 28
+      },
+      {
+        "name": "Eyune",
+        "ordinal": 6,
+        "days": 28
+      },
+      {
+        "name": "Eyule",
+        "ordinal": 7,
+        "days": 28
+      },
+      {
+        "name": "Avgust",
+        "ordinal": 8,
+        "days": 28
+      },
+      {
+        "name": "Sintyavr",
+        "ordinal": 9,
+        "days": 28
+      },
+      {
+        "name": "Octyavr",
+        "ordinal": 10,
+        "days": 28
+      },
+      {
+        "name": "Neyavr",
+        "ordinal": 11,
+        "days": 28
+      },
+      {
+        "name": "Dekavr",
+        "ordinal": 12,
+        "days": 28
+      }
+    ]
+  },
+  "days": {
+    "values": [
+      {
+        "name": "First Day",
+        "abbreviation": "D1",
+        "ordinal": 1
+      },
+      {
+        "name": "Second Day",
+        "abbreviation": "D2",
+        "ordinal": 2
+      },
+      {
+        "name": "Third Day",
+        "abbreviation": "D3",
+        "ordinal": 3
+      },
+      {
+        "name": "Fourth Day",
+        "abbreviation": "D4",
+        "ordinal": 4
+      },
+      {
+        "name": "Fifth Day",
+        "abbreviation": "D5",
+        "ordinal": 5
+      },
+      {
+        "name": "Sixth Day",
+        "abbreviation": "D6",
+        "ordinal": 6
+      },
+      {
+        "name": "Seventh Day",
+        "abbreviation": "D7",
+        "ordinal": 7
+      }
+    ],
+    "daysPerYear": 336,
+    "hoursPerDay": 24,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": []
+  },
+  "calendry": {
+    "schemaVersion": 1,
+    "intercalary": [],
+    "moons": [
+      {
+        "name": "Moon",
+        "cycleDays": 14,
+        "offsetDays": 0.5,
+        "color": "#e5e7eb"
+      }
+    ]
+  }
+}
