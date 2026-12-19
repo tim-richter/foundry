@@ -39,3 +39,16 @@ describe("module imports", () => {
     expect(exportsOf(read("event-form.mjs")).has("draftFromFormData")).toBe(true);
   });
 });
+
+// Core claims a few data-action names for itself and never calls our handler for them (found the hard way: "tab").
+describe("action names", () => {
+  const RESERVED = ["close", "tab", "toggleControls"];
+  it("no template uses an action name that core reserves", () => {
+    const tplDir = new URL("../templates/", import.meta.url);
+    for (const f of readdirSync(tplDir)) {
+      for (const m of readFileSync(new URL(f, tplDir), "utf8").matchAll(/data-action="([^"{]+)"/g)) {
+        expect(RESERVED.includes(m[1]), `${f} uses reserved data-action="${m[1]}"`).toBe(false);
+      }
+    }
+  });
+});

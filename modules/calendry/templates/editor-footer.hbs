@@ -1,0 +1,7 @@
+<footer class="cal-editor-footer">
+  <span class="dim">{{#if hasErrors}}{{localize "CALENDRY.Editor.FixFirst"}}{{else}}{{localize "CALENDRY.Editor.LooksGood"}}{{/if}}</span>
+  <span class="cal-editor-buttons">
+    <button type="button" data-action="cancel">{{localize "CALENDRY.Editor.Cancel"}}</button>
+    <button type="button" class="primary" data-action="save" {{#unless canSave}}disabled{{/unless}}><i class="fa-solid fa-floppy-disk"></i> {{localize "CALENDRY.Editor.Save"}}</button>
+  </span>
+</footer>

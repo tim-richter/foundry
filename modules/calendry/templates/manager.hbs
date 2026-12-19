@@ -1,0 +1,33 @@
+<div class="cal-manager">
+  <header class="cal-manager-head">
+    <span class="dim">{{localize "CALENDRY.Manager.Intro"}}</span>
+    {{#if isGM}}
+    <span class="cal-editor-buttons">
+      <button type="button" data-action="importJson"><i class="fa-solid fa-file-import"></i> {{localize "CALENDRY.Manager.Import"}}</button>
+      <button type="button" class="primary" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Manager.New"}}</button>
+    </span>
+    <input type="file" accept=".json,application/json" hidden>
+    {{/if}}
+  </header>
+  <ul class="cal-manager-list">
+    {{#each rows}}
+      <li class="cal-manager-row {{#if active}}active{{/if}} {{#if invalid}}invalid{{/if}}" data-id="{{id}}">
+        <div class="cal-manager-main">
+          <strong>{{name}}</strong>
+          <span class="cal-kind">{{kindLabel}}</span>
+          {{#if active}}<span class="cal-kind current">{{localize "CALENDRY.Manager.Current"}}</span>{{/if}}
+          {{#if invalid}}<div class="cal-problem" data-tooltip="{{issues}}"><i class="fa-solid fa-circle-exclamation"></i> {{issues}}</div>{{/if}}
+        </div>
+        <div class="cal-manager-actions">
+          {{#if @root.isGM}}
+            {{#if canUse}}<button type="button" class="cal-icon" data-action="use" data-tooltip="{{localize 'CALENDRY.Manager.Use'}}"><i class="fa-solid fa-circle-check"></i></button>{{/if}}
+            {{#if editable}}<button type="button" class="cal-icon" data-action="edit" data-tooltip="{{localize 'CALENDRY.Manager.Edit'}}"><i class="fa-solid fa-pen"></i></button>{{/if}}
+            {{#if canDuplicate}}<button type="button" class="cal-icon" data-action="duplicate" data-tooltip="{{localize 'CALENDRY.Manager.Duplicate'}}"><i class="fa-solid fa-clone"></i></button>{{/if}}
+          {{/if}}
+          {{#unless invalid}}<button type="button" class="cal-icon" data-action="exportJson" data-tooltip="{{localize 'CALENDRY.Manager.Export'}}"><i class="fa-solid fa-file-export"></i></button>{{/unless}}
+          {{#if @root.isGM}}{{#if canDelete}}<button type="button" class="cal-icon" data-action="remove" data-tooltip="{{localize 'CALENDRY.Manager.Delete'}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}
+        </div>
+      </li>
+    {{/each}}
+  </ul>
+</div>

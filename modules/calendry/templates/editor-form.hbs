@@ -1,0 +1,109 @@
+<div class="cal-editor-scroll">
+
+{{#if isTab.general}}
+  <label class="cal-field"><span>{{localize "CALENDRY.Editor.Name"}}</span><input type="text" name="name" value="{{general.name}}" class="{{general.flag.name}}"></label>
+  <label class="cal-field"><span>{{localize "CALENDRY.Editor.Description"}}</span><textarea name="description" rows="3">{{general.description}}</textarea></label>
+  <fieldset>
+    <legend>{{localize "CALENDRY.Editor.Clock"}}</legend>
+    <div class="cal-row3">
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.Hours"}}</span><input type="number" min="1" step="1" name="clock.hours" class="{{general.flag.hours}}" value="{{general.clock.hours}}"></label>
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.Minutes"}}</span><input type="number" min="1" step="1" name="clock.minutes" class="{{general.flag.minutes}}" value="{{general.clock.minutes}}"></label>
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.Seconds"}}</span><input type="number" min="1" step="1" name="clock.seconds" class="{{general.flag.seconds}}" value="{{general.clock.seconds}}"></label>
+    </div>
+    <p class="dim hint">{{localize "CALENDRY.Editor.ClockHint"}}</p>
+  </fieldset>
+{{/if}}
+
+{{#if isTab.months}}
+  <p class="dim hint">{{localize "CALENDRY.Editor.MonthsHint"}}</p>
+  <div class="cal-list">
+    <div class="cal-list-head cal-months"><span>#</span><span>{{localize "CALENDRY.Editor.Name"}}</span><span>{{localize "CALENDRY.Editor.Abbr"}}</span><span>{{localize "CALENDRY.Editor.Days"}}</span><span data-tooltip="{{localize 'CALENDRY.Editor.LeapDaysHint'}}">{{localize "CALENDRY.Editor.LeapDays"}}</span><span data-tooltip="{{localize 'CALENDRY.Editor.FestivalHint'}}">{{localize "CALENDRY.Editor.Festival"}}</span><span></span></div>
+    {{#each months}}
+      <div class="cal-list-row cal-months">
+        <span class="dim">{{n}}</span>
+        <input type="text" name="months.{{i}}.name" class="{{flagName}}" value="{{name}}">
+        <input type="text" name="months.{{i}}.abbreviation" value="{{abbreviation}}">
+        <input type="number" min="0" step="1" name="months.{{i}}.days" class="{{flagDays}}" value="{{days}}">
+        <input type="number" min="0" step="1" name="months.{{i}}.leapDays" class="{{flagLeap}}" value="{{leapDays}}" placeholder="–">
+        <label class="cal-check"><input type="checkbox" name="months.{{i}}.intercalary" {{#if intercalary}}checked{{/if}}></label>
+        {{> "modules/calendry/templates/row-buttons.hbs" this list="months"}}
+      </div>
+    {{/each}}
+  </div>
+  <button type="button" class="cal-add" data-action="addRow" data-list="months"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Editor.AddMonth"}}</button>
+  <p class="dim">{{localize "CALENDRY.Editor.YearLength"}}: <strong data-live="yearSummary">{{summaryText}}</strong></p>
+{{/if}}
+
+{{#if isTab.week}}
+  <div class="cal-list">
+    <div class="cal-list-head cal-weekdays"><span>#</span><span>{{localize "CALENDRY.Editor.Name"}}</span><span>{{localize "CALENDRY.Editor.Abbr"}}</span><span></span></div>
+    {{#each weekdays}}
+      <div class="cal-list-row cal-weekdays">
+        <span class="dim">{{n}}</span>
+        <input type="text" name="weekdays.{{i}}.name" class="{{flagName}}" value="{{name}}">
+        <input type="text" name="weekdays.{{i}}.abbreviation" value="{{abbreviation}}">
+        {{> "modules/calendry/templates/row-buttons.hbs" this list="weekdays"}}
+      </div>
+    {{/each}}
+  </div>
+  <button type="button" class="cal-add" data-action="addRow" data-list="weekdays"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Editor.AddWeekday"}}</button>
+  <label class="cal-field"><span>{{localize "CALENDRY.Editor.FirstWeekday"}}</span>
+    <select name="firstWeekday" class="{{firstWeekday.flag}}">{{#each firstWeekday.options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </label>
+  <p class="dim hint">{{localize "CALENDRY.Editor.FirstWeekdayHint"}}</p>
+{{/if}}
+
+{{#if isTab.leap}}
+  <label class="cal-check-row"><input type="checkbox" name="leap.enabled" {{#if leap.enabled}}checked{{/if}}> <span>{{localize "CALENDRY.Editor.LeapOn"}}</span></label>
+  {{#if leap.enabled}}
+    <label class="cal-field"><span>{{localize "CALENDRY.Editor.LeapStart"}}</span><input type="number" step="1" name="leap.start" class="{{leap.flagStart}}" value="{{leap.start}}"></label>
+    <p class="dim hint">{{localize "CALENDRY.Editor.LeapStartHint"}}</p>
+    <div class="cal-list">
+      {{#each leap.rules}}
+        <div class="cal-list-row cal-rules">
+          <input type="number" min="1" step="1" name="leap.rules.{{i}}" class="{{flag}}" value="{{value}}">
+          <span class="dim" data-live="meaning.{{i}}">{{meaning}}</span>
+          {{#if canRemove}}<button type="button" class="cal-icon" data-action="removeRow" data-list="leap.rules" data-index="{{i}}"><i class="fa-solid fa-xmark"></i></button>{{else}}<span></span>{{/if}}
+        </div>
+      {{/each}}
+    </div>
+    <button type="button" class="cal-add" data-action="addRow" data-list="leap.rules"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Editor.AddRule"}}</button>
+    <p class="dim">{{localize "CALENDRY.Editor.LeapPreview"}}: <strong data-live="leapPreview">{{leap.preview}}</strong></p>
+    <p class="dim hint">{{localize "CALENDRY.Editor.LeapHint"}}</p>
+  {{/if}}
+{{/if}}
+
+{{#if isTab.seasons}}
+  <p class="dim hint">{{localize "CALENDRY.Editor.SeasonsHint"}}</p>
+  <div class="cal-list">
+    {{#each seasons}}
+      <div class="cal-list-row cal-seasons">
+        <input type="text" name="seasons.{{i}}.name" class="{{flagName}}" value="{{name}}" placeholder="{{localize 'CALENDRY.Editor.Name'}}">
+        <select name="seasons.{{i}}.from" class="{{flagFrom}}">{{#each fromOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <span class="dim">→</span>
+        <select name="seasons.{{i}}.to" class="{{flagTo}}">{{#each toOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <button type="button" class="cal-icon" data-action="removeRow" data-list="seasons" data-index="{{i}}"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    {{/each}}
+  </div>
+  <button type="button" class="cal-add" data-action="addRow" data-list="seasons"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Editor.AddSeason"}}</button>
+{{/if}}
+
+{{#if isTab.moons}}
+  <p class="dim hint">{{localize "CALENDRY.Editor.MoonsHint"}}</p>
+  <div class="cal-list">
+    {{#if moons.length}}<div class="cal-list-head cal-moonrow"><span>{{localize "CALENDRY.Editor.Name"}}</span><span>{{localize "CALENDRY.Editor.Cycle"}}</span><span data-tooltip="{{localize 'CALENDRY.Editor.OffsetHint'}}">{{localize "CALENDRY.Editor.Offset"}}</span><span>{{localize "CALENDRY.Editor.Colour"}}</span><span></span></div>{{/if}}
+    {{#each moons}}
+      <div class="cal-list-row cal-moonrow">
+        <input type="text" name="moons.{{i}}.name" class="{{flagName}}" value="{{name}}">
+        <input type="number" min="0" step="any" name="moons.{{i}}.cycleDays" class="{{flagCycle}}" value="{{cycleDays}}">
+        <input type="number" step="any" name="moons.{{i}}.offsetDays" value="{{offsetDays}}">
+        <input type="color" name="moons.{{i}}.color" value="{{color}}">
+        <button type="button" class="cal-icon" data-action="removeRow" data-list="moons" data-index="{{i}}"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    {{/each}}
+  </div>
+  <button type="button" class="cal-add" data-action="addRow" data-list="moons"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Editor.AddMoon"}}</button>
+{{/if}}
+
+</div>

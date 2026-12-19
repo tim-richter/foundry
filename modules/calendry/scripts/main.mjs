@@ -5,10 +5,13 @@ import { makeCheck, loadBundled, loadUserFiles, collectFromModules } from "./loa
 import { registerSettings, getSetting, setSetting, events } from "./settings.mjs";
 import { HudApp } from "./hud-app.mjs";
 import { CalendarApp } from "./calendar-app.mjs";
+import { CalendarManagerApp } from "./manager-app.mjs";
+import { CalendarEditorApp } from "./editor-app.mjs";
 import { startRealtime, status as realtimeStatus } from "./realtime.mjs";
 import { state } from "./state.mjs";
 import { ensureStore, listEvents, saveEvent, removeEvent } from "./event-store.mjs";
 import { handleTimeChange } from "./event-trigger.mjs";
+import { loadWorldCalendars, saveCalendar, deleteCalendar, duplicateCalendar } from "./custom-calendars.mjs";
 
 const ID = "calendry";
 const SETTING = "activeCalendar";
@@ -30,8 +33,13 @@ Hooks.once("init", () => {
   registerSettings();
 
   /** @type {any} */ (game.modules.get(ID)).api = {
-    registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, realtimeStatus,
+    registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, CalendarManagerApp, CalendarEditorApp, realtimeStatus,
     events: { list: listEvents, save: saveEvent, remove: removeEvent },
+    calendars: {
+      save: (config, id) => saveCalendar(registry, config, id),
+      remove: id => deleteCalendar(registry, id),
+      duplicate: (id, word) => duplicateCalendar(registry, id, word)
+    },
     whenReady: () => ready,
     get active() { return { ...state }; }
   };
@@ -80,9 +88,13 @@ Hooks.on("getSceneControlButtons", controls => {
         name: "calendar", title: "CALENDRY.Calendar", icon: "fa-solid fa-calendar-days",
         order: 1, button: true, onChange: () => CalendarApp.toggle()
       },
+      calendars: {
+        name: "calendars", title: "CALENDRY.Manager.Title", icon: "fa-solid fa-pen-ruler", visible: game.user.isGM,
+        order: 2, button: true, onChange: () => CalendarManagerApp.open()
+      },
       dateBar: {
         name: "dateBar", title: "CALENDRY.Controls.DateBar", icon: "fa-solid fa-clock",
-        order: 2, button: true, onChange: () => setSetting("hudVisible", !getSetting("hudVisible"))
+        order: 3, button: true, onChange: () => setSetting("hudVisible", !getSetting("hudVisible"))
       }
     }
   };
@@ -90,6 +102,7 @@ Hooks.on("getSceneControlButtons", controls => {
 
 async function applyActiveCalendar() {
   await Promise.all([loadBundled(registry), loadUserFiles(registry)]);
+  loadWorldCalendars(registry);
   collectFromModules(registry);
 
   const wanted = /** @type {string} */ (game.settings.get(ID, SETTING));

@@ -1,0 +1,45 @@
+<aside class="cal-editor-side">
+  <section class="cal-preview">
+    <h3>{{localize "CALENDRY.Editor.Preview"}}</h3>
+    {{#if preview}}
+      <header class="cal-month-head">
+        <button type="button" class="cal-icon" data-action="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="cal-month-title">
+          {{#if preview.hasGrid}}<strong>{{preview.view.name}}</strong>{{/if}}
+          <span class="dim">{{preview.view.year}}</span>
+        </div>
+        <button type="button" class="cal-icon" data-action="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+      </header>
+      {{#each preview.view.before}}<div class="cal-festival"><span class="cal-festival-name">{{name}}</span> <span class="dim">{{days.length}}</span></div>{{/each}}
+      {{#if preview.hasGrid}}
+      <table class="cal-grid small">
+        <thead><tr>{{#each preview.view.weekdays}}<th data-tooltip="{{this.name}}">{{this.abbr}}</th>{{/each}}</tr></thead>
+        <tbody>
+          {{#each preview.view.weeks}}
+            <tr>{{#each this}}{{#if this}}<td><span class="cal-cell">{{this.day}}</span></td>{{else}}<td class="blank"></td>{{/if}}{{/each}}</tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{/if}}
+      {{#each preview.view.after}}<div class="cal-festival"><span class="cal-festival-name">{{name}}</span> <span class="dim">{{days.length}}</span></div>{{/each}}
+    {{else}}
+      <p class="dim">{{localize "CALENDRY.Editor.NoPreview"}}</p>
+    {{/if}}
+  </section>
+
+  <section class="cal-editor-problems">
+    <h3>{{localize "CALENDRY.Editor.Problems"}}</h3>
+    {{#if problems.length}}
+      <ul>
+        {{#each problems}}
+          <li class="{{#if isError}}error{{else}}warn{{/if}}">
+            <i class="fa-solid {{#if isError}}fa-circle-exclamation{{else}}fa-triangle-exclamation{{/if}}"></i>
+            <button type="button" class="link" data-action="showTab" data-tab="{{tab}}">{{message}}</button>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="dim">{{localize "CALENDRY.Editor.NoProblems"}}</p>
+    {{/if}}
+  </section>
+</aside>

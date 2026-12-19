@@ -1,0 +1,5 @@
+<span class="cal-rowbtns">
+  <button type="button" class="cal-icon" data-action="moveRow" data-list="{{list}}" data-index="{{i}}" data-delta="-1" {{#unless canUp}}disabled{{/unless}}><i class="fa-solid fa-chevron-up"></i></button>
+  <button type="button" class="cal-icon" data-action="moveRow" data-list="{{list}}" data-index="{{i}}" data-delta="1" {{#unless canDown}}disabled{{/unless}}><i class="fa-solid fa-chevron-down"></i></button>
+  <button type="button" class="cal-icon" data-action="removeRow" data-list="{{list}}" data-index="{{i}}" {{#unless canRemove}}disabled{{/unless}}><i class="fa-solid fa-xmark"></i></button>
+</span>

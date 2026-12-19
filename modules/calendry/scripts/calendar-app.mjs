@@ -5,6 +5,7 @@ import { buildCalendarContext } from "./calendar-context.mjs";
 import { canControlTime, setToDate } from "./time-controls.mjs";
 import { listEvents } from "./event-store.mjs";
 import { promptEvent, confirmDelete } from "./event-dialog.mjs";
+import { CalendarManagerApp } from "./manager-app.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -21,8 +22,12 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
     id: "calendry-calendar",
     classes: ["calendry"],
     position: { width: 400, height: "auto" },
-    window: { title: "CALENDRY.Calendar", icon: "fa-solid fa-calendar-days" },
+    window: {
+      title: "CALENDRY.Calendar", icon: "fa-solid fa-calendar-days",
+      controls: [{ icon: "fa-solid fa-pen-ruler", label: "CALENDRY.Manager.Title", action: "manage", visible: () => game.user.isGM }]
+    },
     actions: {
+      manage: function () { return CalendarManagerApp.open(); },
       prev: function () { this.#go(this.#view.prev); },
       next: function () { this.#go(this.#view.next); },
       today: function () { this.#at = null; this.#selected = null; return this.render(); },

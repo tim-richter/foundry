@@ -1,0 +1,8 @@
+<nav class="cal-tabs">
+  {{#each tabs}}
+    <button type="button" class="cal-tab {{#if active}}active{{/if}}" data-action="showTab" data-tab="{{id}}">
+      {{label}}
+      {{#if errors}}<span class="cal-badge error" data-tooltip="{{errors}}">{{errors}}</span>{{else if warnings}}<span class="cal-badge warn">{{warnings}}</span>{{/if}}
+    </button>
+  {{/each}}
+</nav>

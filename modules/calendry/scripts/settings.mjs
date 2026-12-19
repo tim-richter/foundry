@@ -4,6 +4,8 @@ export const MODULE_ID = "calendry";
 export function registerSettings() {
   const reg = (key, data) => game.settings.register(MODULE_ID, key, data);
   // World: the active calendar (set through api.setActiveCalendar) and who sees the date bar.
+  // The calendars this world made itself in the editor: { "world:my-calendar": <calendar config> }.
+  reg("customCalendars", { scope: "world", config: false, type: Object, default: {} });
   reg("activeCalendar", { scope: "world", config: false, type: String, default: "gregorian" });
   reg("showToPlayers", {
     name: "CALENDRY.Settings.ShowToPlayers", hint: "CALENDRY.Settings.ShowToPlayersHint",

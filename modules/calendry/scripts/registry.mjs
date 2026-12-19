@@ -57,6 +57,22 @@ export class CalendarRegistry {
     return entry;
   }
 
+  /**
+   * Replace (or add) a calendar under a fixed id, e.g. after the editor saves it. Unlike `add`, this never
+   * treats the existing entry as a duplicate.
+   * @param {{id:string, config:any, source?:string}} def
+   */
+  replace({ id, config, source = "unknown" }) {
+    this.entries.delete(id);
+    return this.add({ id, config, source });
+  }
+
+  /** @param {string} id @returns {boolean} whether something was removed */
+  remove(id) { return this.entries.delete(id); }
+
+  /** Every entry, usable or not, for the calendar manager. */
+  all() { return [...this.entries.values()]; }
+
   /** Usable calendars only. */
   list() { return [...this.entries.values()].filter(e => !e.issues.length); }
 
