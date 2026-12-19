@@ -154,15 +154,14 @@ export function readEventForm(data, ctx, cal) {
   return { ok: true, name, event, gmOnly: data.visibility !== "all", notes: data.notes === undefined ? null : String(data.notes) };
 }
 
-/** "Every 2 weeks", "Yearly", "3 times" … for showing in lists. */
+/** "Weekly", "Every 2 weeks", "Monthly, 3×" ... for showing in lists. */
 export function describeRepeat(event, t = s => s) {
   const r = event.repeat;
   if (!r) return "";
-  const unit = t(`CALENDRY.RepeatText.${r.unit}${r.every === 1 ? "" : "Many"}`);
-  const every = r.every === 1 ? unit : `${t("CALENDRY.Event.Every")} ${r.every} ${unit}`;
-  const e = r.ends;
-  const tail = e?.type === "count" ? `, ${e.count}×` : "";
-  return every + tail;
+  const base = r.every === 1
+    ? t(`CALENDRY.Repeat.${r.unit}`)
+    : `${t("CALENDRY.Event.Every")} ${r.every} ${t(`CALENDRY.RepeatText.${r.unit}Many`)}`;
+  return r.ends?.type === "count" ? `${base}, ${r.ends.count}×` : base;
 }
 
 /**

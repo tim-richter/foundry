@@ -21,6 +21,10 @@ export function registerSettings() {
     name: "CALENDRY.Settings.HudLocked", hint: "CALENDRY.Settings.HudLockedHint",
     scope: "client", config: true, type: Boolean, default: false, onChange: () => events.dispatchEvent(new Event("layout"))
   });
+  reg("showMoons", {
+    name: "CALENDRY.Settings.ShowMoons", hint: "CALENDRY.Settings.ShowMoonsHint",
+    scope: "client", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("layout"))
+  });
   reg("hudPosition", { scope: "client", config: false, type: Object, default: null });
 }
 

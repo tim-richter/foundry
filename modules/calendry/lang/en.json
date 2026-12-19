@@ -28,7 +28,9 @@
       "HudVisible": "Show the date bar",
       "HudVisibleHint": "Your own screen only.",
       "HudLocked": "Lock the date bar position",
-      "HudLockedHint": "Hides the drag handle so the bar can't be moved by accident."
+      "HudLockedHint": "Hides the drag handle so the bar can't be moved by accident.",
+      "ShowMoons": "Show moons on the date bar",
+      "ShowMoonsHint": "Your own screen only. At most three moons are shown; the calendar lists them all."
     },
     "Controls": {
       "Calendar": "Calendar",
@@ -98,6 +100,23 @@
       "DeleteConfirm": "Delete this event? Its journal page is deleted too.",
       "GMOnlyBadge": "GM only",
       "Today": "Today"
+    },
+    "Moon": {
+      "FullMoon": "Full moon",
+      "NewMoon": "New moon",
+      "Lit": "lit",
+      "Phase": {
+        "new": "New moon",
+        "waxingCrescent": "Waxing crescent",
+        "firstQuarter": "First quarter",
+        "waxingGibbous": "Waxing gibbous",
+        "full": "Full moon",
+        "waningGibbous": "Waning gibbous",
+        "lastQuarter": "Last quarter",
+        "waningCrescent": "Waning crescent"
+      },
+      "ExactFull": "fullest today",
+      "ExactNew": "darkest today"
     }
   }
 }

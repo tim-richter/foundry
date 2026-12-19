@@ -20,6 +20,7 @@
             {{#if this}}
               <td class="{{#if this.isToday}}today{{/if}} {{#if this.isSelected}}selected{{/if}}">
                 <button type="button" data-action="selectDay" data-year="{{this.year}}" data-month="{{this.month}}" data-day="{{this.day}}">
+                  {{#if this.moons.length}}<span class="cal-moonmarks">{{#each this.moons}}<span class="cal-moonmark" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}</span>{{/if}}
                   <span class="num">{{this.day}}</span>
                   {{#if this.count}}<span class="dots" data-tooltip="{{this.count}}">{{#each this.markers}}<i data-color="{{this}}"></i>{{/each}}</span>{{/if}}
                 </button>
@@ -39,6 +40,15 @@
       <strong>{{selectedDay.dateText}}</strong>
       <span class="dim">{{#if selectedDay.weekday}}{{selectedDay.weekday}}{{/if}}{{#if selectedDay.isToday}} · {{localize "CALENDRY.Event.Today"}}{{/if}}</span>
     </header>
+    {{#if selectedDay.moons.length}}
+      <div class="cal-daymoons">
+        {{#each selectedDay.moons}}
+          <span class="cal-daymoon" data-tooltip="{{this.tooltip}}">{{{this.svg}}}
+            <span><span class="cal-daymoon-name">{{this.name}}</span> <span class="dim">{{this.phase}} · {{this.pct}}%</span>{{#if this.exact}} <em>{{this.exact}}</em>{{/if}}</span>
+          </span>
+        {{/each}}
+      </div>
+    {{/if}}
     {{#each selectedDay.events}}
       <div class="cal-event" data-id="{{this.id}}" data-color="{{this.color}}">
         <i class="cal-dot"></i>

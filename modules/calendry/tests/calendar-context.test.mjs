@@ -79,3 +79,33 @@ describe("buildCalendarContext", () => {
     expect([build(w, [e], { canEdit: true }).selectedDay.events[0].canEdit, build(w, [e]).selectedDay.events[0].canEdit]).toEqual([true, false]);
   });
 });
+
+describe("moons in the month window", () => {
+  const key = n => `CALENDRY.Moon.${n}`;
+  it("marks exactly one day per full and new moon (June 2024: new on the 6th, full on the 21st)", () => {
+    const w = world("gregorian");
+    const ctx = build(w, [], { localize: s => s });
+    const cells = ctx.view.weeks.flat().filter(Boolean);
+    const marked = cells.filter(c => c.moons.length).map(c => [c.day, c.moons[0].kind]);
+    // The mean Moon is within a day of the real one, so accept day +/- 1 and require one new and one full.
+    expect(marked.length).toBe(2);
+    const nw = marked.find(m => m[1] === "new"), fl = marked.find(m => m[1] === "full");
+    expect(Math.abs(nw[0] - 6) <= 1).toBe(true);
+    expect(Math.abs(fl[0] - 21) <= 1).toBe(true);
+  });
+  it("the day panel lists every moon with its phase, and flags the exact full-moon day", () => {
+    const w = world("gregorian");
+    const full = build(w, [], { localize: s => s }).view.weeks.flat().find(c => c?.moons[0]?.kind === "full");
+    const ctx = build(w, [], { localize: s => s, selected: { year: 2024, month: 5, dayOfMonth: full.day - 1 } });
+    expect(ctx.selectedDay.moons.length).toBe(1);
+    expect(ctx.selectedDay.moons[0].exact).toBe(key("ExactFull"));
+    expect(ctx.selectedDay.moons[0].pct >= 95).toBe(true);
+    expect(ctx.selectedDay.moons[0].svg.startsWith("<svg")).toBe(true);
+  });
+  it("shows two moons for Ember Reach, and none when a calendar has none", () => {
+    const w = world("ember-reach", { year: 6, month: 2, dayOfMonth: 5 });
+    expect(build(w, []).selectedDay.moons.map(m => m.name)).toEqual(["Cinder", "Ember"]);
+    const none = world("gregorian"); delete none.cal.calendry.moons;
+    expect(build(none, []).selectedDay.moons).toEqual([]);
+  });
+});

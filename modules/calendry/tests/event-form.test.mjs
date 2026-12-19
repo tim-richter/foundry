@@ -4,7 +4,7 @@ import { expect } from "./expect.mjs";
 import { createMath } from "../scripts/math/calendar-math.mjs";
 import { toMathDef } from "../scripts/calendar-data.mjs";
 import { makeEventContext } from "../scripts/events-math.mjs";
-import { readEventForm, makeDraft, notesToHtml, htmlToNotes, eventFormHtml } from "../scripts/event-form.mjs";
+import { readEventForm, makeDraft, notesToHtml, htmlToNotes, eventFormHtml, describeRepeat } from "../scripts/event-form.mjs";
 
 const load = n => JSON.parse(readFileSync(new URL(`../calendars/${n}.json`, import.meta.url)));
 const setup = n => { const cal = load(n); const math = createMath(toMathDef(cal)); return { cal, math, ctx: makeEventContext(cal, math, n) }; };
@@ -102,5 +102,17 @@ describe("eventFormHtml", () => {
   it("hides the notes box for rich text", () => {
     const html = eventFormHtml(cal, makeDraft(ctx, { notesLocked: true }, { year: 1, month: 0, dayOfMonth: 0 }), t);
     expect(html.includes('name="notes"')).toBe(false);
+  });
+});
+
+describe("describeRepeat", () => {
+  const t = k => ({ "CALENDRY.Repeat.weeks": "Weekly", "CALENDRY.Repeat.years": "Yearly", "CALENDRY.Event.Every": "Every", "CALENDRY.RepeatText.weeksMany": "weeks", "CALENDRY.RepeatText.daysMany": "days" }[k] ?? k);
+  it("says Weekly for every 1, and Every N units otherwise", () => {
+    expect(describeRepeat({ repeat: { unit: "weeks", every: 1 } }, t)).toBe("Weekly");
+    expect(describeRepeat({ repeat: { unit: "days", every: 3 } }, t)).toBe("Every 3 days");
+  });
+  it("adds a count, and says nothing for one-offs", () => {
+    expect(describeRepeat({ repeat: { unit: "years", every: 1, ends: { type: "count", count: 4 } } }, t)).toBe("Yearly, 4×");
+    expect(describeRepeat({}, t)).toBe("");
   });
 });

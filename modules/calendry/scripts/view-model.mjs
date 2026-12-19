@@ -47,7 +47,7 @@ export function describeMoment(cal, c, localize = s => s) {
  *   shows the nearest regular month before it.
  * @param {{year:number, month:number, dayOfMonth:number}|null} today
  * @param {(s:string)=>string} [localize]
- * @param {{markers?: Map<string, {color:string, name:string}[]>, selected?: {year:number, month:number, dayOfMonth:number}|null}} [opts]
+ * @param {{markers?: Map<string, {color:string, name:string}[]>, moonMarks?: Map<string, {kind:string, name:string, svg:string, tooltip:string}[]>, selected?: {year:number, month:number, dayOfMonth:number}|null}} [opts]
  *   `markers` maps "month:dayOfMonth" (both 0-based) to the events on that day; `selected` is the day being looked at.
  */
 export function buildMonthView(math, cal, at, today, localize = s => s, opts = {}) {
@@ -59,11 +59,11 @@ export function buildMonthView(math, cal, at, today, localize = s => s, opts = {
   const weekdays = cal.days.values.map(d => ({ name: localize(d.name), abbr: localize(d.abbreviation || d.name) }));
   const n = weekdays.length;
 
-  const { markers = new Map(), selected = null } = opts;
+  const { markers = new Map(), moonMarks = new Map(), selected = null } = opts;
   /** Dots for a day: the first three distinct colours, and how many events there are in all. */
   const marks = (year, month, dom) => {
     const list = markers.get(`${month}:${dom}`) ?? [];
-    return { markers: [...new Set(list.map(m => m.color))].slice(0, 3), count: list.length };
+    return { markers: [...new Set(list.map(m => m.color))].slice(0, 3), count: list.length, moons: moonMarks.get(`${month}:${dom}`) ?? [] };
   };
   const isSel = (year, month, dom) => !!selected && selected.year === year && selected.month === month && selected.dayOfMonth === dom;
 

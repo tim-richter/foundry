@@ -2,6 +2,7 @@
 // Loads calendars from every source into a CalendarRegistry. Foundry-dependent.
 import { validate, createMath } from "./math/calendar-math.mjs";
 import { toMathDef } from "./calendar-data.mjs";
+import { validateMoons } from "./moons.mjs";
 
 const MODULE = "calendry";
 export const USER_DIR = "calendry";
@@ -21,7 +22,7 @@ export function makeCheck(CalendarClass) {
   return config => {
     if (!config || typeof config !== "object") return ["calendar is not an object"];
     if (!config.days?.values?.length) return ["calendar needs days.values (the week)"];
-    const issues = validate(toMathDef(config));
+    const issues = [...validate(toMathDef(config)), ...validateMoons(config.calendry?.moons)];
     if (issues.length) return issues;
     try {
       const cal = new CalendarClass(foundry.utils.deepClone(config), { strict: true });

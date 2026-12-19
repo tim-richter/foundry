@@ -1,5 +1,6 @@
 // @ts-check
 import { createMath, validate } from "./math/calendar-math.mjs";
+import { DEFAULT_COLOR } from "./moons.mjs";
 
 /** Schema version of the `calendry` extension block. Bump on breaking changes. */
 export const SCHEMA_VERSION = 1;
@@ -49,7 +50,10 @@ export function createCalendarClass() {
           }, { required: false, nullable: true, initial: null }),
           moons: new fields.ArrayField(new fields.SchemaField({
             name: new fields.StringField({ required: true, blank: false }),
-            cycleDays: new fields.NumberField({ required: true, nullable: false, positive: true })
+            cycleDays: new fields.NumberField({ required: true, nullable: false, positive: true }),
+            // Days from the start of day 0 to a new moon (may be fractional).
+            offsetDays: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
+            color: new fields.StringField({ required: true, blank: false, initial: DEFAULT_COLOR })
           }))
         }, { required: false, nullable: true, initial: null })
       };

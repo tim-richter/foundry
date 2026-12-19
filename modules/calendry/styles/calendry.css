@@ -225,3 +225,16 @@
 }
 .calendry select option:checked { background-color: #3a2f12; color: #fff; }
 .calendry select option:disabled { color: var(--cal-dim); }
+
+/* ---- moons ---- */
+.calendry .cal-moons { display: flex; align-items: center; gap: 5px; }
+.calendry .cal-moon-wrap { display: inline-flex; }
+.calendry .cal-moon { display: block; }
+.calendry .cal-grid td > button { position: relative; }
+.calendry .cal-moonmarks { position: absolute; top: 4px; right: 4px; display: flex; flex-direction: row-reverse; gap: 1px; }
+.calendry .cal-moonmark { display: inline-flex; }
+.calendry .cal-moonmark.inline { margin-left: 3px; }
+.calendry .cal-daymoons { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--cal-line); }
+.calendry .cal-daymoon { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.calendry .cal-daymoon-name { font-weight: 600; }
+.calendry .cal-daymoon em { font-style: normal; color: var(--cal-accent); font-size: .72rem; margin-left: 4px; }

@@ -4,28 +4,53 @@
 import { state } from "./state.mjs";
 import { listEvents, forMath } from "./event-store.mjs";
 import { makeEventContext, occurrencesBetween } from "./events-math.mjs";
+import { phaseMoments, safeColor } from "./moons.mjs";
 
 /** Past this many days in one jump we don't scan per day; one summary line is shown instead. */
 export const MAX_SCAN_DAYS = 20000;
 /** More than this many toasts at once becomes a single summary. */
 export const MAX_TOASTS = 10;
 
-/** Called from `updateWorldTime`. Only forward movement fires events. */
+/** Called from `updateWorldTime`. Only forward movement fires anything. */
 export function handleTimeChange(worldTime, dt) {
   if (!(dt > 0)) return;
   const cal = game.time.calendar;
   if (!cal?.math) return;
-  const stored = listEvents();
-  if (!stored.length) return;
 
   const ctx = makeEventContext(cal, cal.math, state.id ?? "");
   const from = worldTime - dt;
   const fromDay = Math.floor(from / ctx.spd), toDay = Math.floor(worldTime / ctx.spd);
-  if (toDay - fromDay > MAX_SCAN_DAYS) {
+  const tooLong = toDay - fromDay > MAX_SCAN_DAYS;
+
+  announceMoons(cal, ctx, from, worldTime, tooLong);
+
+  const stored = listEvents();
+  if (!stored.length) return;
+  if (tooLong) {
     ui.notifications.info(game.i18n.localize("CALENDRY.Event.LongJump"));
     return;
   }
+  announceEvents(stored, ctx, from, worldTime, fromDay, toDay);
+}
 
+/**
+ * `calendry.moonPhase` fires for each moon that becomes new or full in (from, to]. No toast: it is for other modules.
+ * Moments are computed directly from the cycle, so even a long jump is cheap, but it is skipped past the scan limit
+ * so a jump of many years doesn't fire thousands of hooks.
+ */
+function announceMoons(cal, ctx, from, to, tooLong) {
+  const moons = cal.calendry?.moons ?? [];
+  if (!moons.length || tooLong) return;
+  for (const moon of moons) {
+    for (const m of phaseMoments(moon, from, to + 1e-6, ctx.spd)) {
+      if (m.time > from && m.time <= to) {
+        Hooks.callAll("calendry.moonPhase", { moon: moon.name, kind: m.kind, time: m.time, color: safeColor(moon.color) });
+      }
+    }
+  }
+}
+
+function announceEvents(stored, ctx, from, worldTime, fromDay, toDay) {
   const byId = new Map(stored.map(s => [s.id, s]));
   const hits = occurrencesBetween(stored.map(forMath), ctx, fromDay, toDay)
     .filter(o => o.time > from && o.time <= worldTime);

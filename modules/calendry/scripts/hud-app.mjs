@@ -1,6 +1,7 @@
 // @ts-check
 import { MODULE_ID, getSetting, setSetting, events } from "./settings.mjs";
-import { describeMoment } from "./view-model.mjs";
+import { describeMoment, unitSeconds } from "./view-model.mjs";
+import { moonBadges } from "./moons.mjs";
 import { advance, canControlTime, promptSetDate } from "./time-controls.mjs";
 import { CalendarApp } from "./calendar-app.mjs";
 import { RATES } from "./ticker.mjs";
@@ -48,6 +49,9 @@ export class HudApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const cal = game.time.calendar;
     const moment = describeMoment(cal, game.time.components, s => game.i18n.localize(s));
     return {
+      moons: getSetting("showMoons")
+        ? moonBadges(cal.calendry?.moons, game.time.worldTime, unitSeconds(cal.days).day, s => game.i18n.localize(s))
+        : [],
       moment, locked: getSetting("hudLocked"), canControl: canControlTime(), more: this.#more,
       calendarName: game.i18n.localize(cal.name),
       units: ["minute", "hour", "day"],

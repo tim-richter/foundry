@@ -3,7 +3,7 @@
   <span class="cal-festival-days">
     {{#each days}}
       <button type="button" class="{{#if isToday}}today{{/if}} {{#if isSelected}}selected{{/if}}" data-action="selectDay" data-year="{{year}}" data-month="{{month}}" data-day="{{day}}">
-        {{day}}{{#if count}}<span class="dots">{{#each markers}}<i data-color="{{this}}"></i>{{/each}}</span>{{/if}}
+        {{day}}{{#each moons}}<span class="cal-moonmark inline" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}{{#if count}}<span class="dots">{{#each markers}}<i data-color="{{this}}"></i>{{/each}}</span>{{/if}}
       </button>
     {{/each}}
   </span>

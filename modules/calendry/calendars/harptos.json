@@ -1,6 +1,6 @@
 {
   "name": "Calendar of Harptos",
-  "description": "Forgotten Realms. 12 months of 30 days in three tendays, with five festival days outside the week and Shieldmeet every fourth year.",
+  "description": "Forgotten Realms. 12 months of 30 days in three tendays, with five festival days outside the week and Shieldmeet every fourth year. Selûne's phase is anchored to a new moon at the start of year 0; that anchor is arbitrary, not canon.",
   "years": {
     "yearZero": 0,
     "firstWeekday": 0,
@@ -201,6 +201,14 @@
       "rules": [
         4
       ]
-    }
+    },
+    "moons": [
+      {
+        "name": "Selûne",
+        "cycleDays": 30.4375,
+        "offsetDays": 0,
+        "color": "#dbeafe"
+      }
+    ]
   }
 }

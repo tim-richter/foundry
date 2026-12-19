@@ -79,7 +79,7 @@ describe("buildMonthView markers and selection", () => {
     const markers = new Map([[`${idx("Midwinter")}:0`, [{ color: "amber" }]]]);
     const v = buildMonthView(math, cal, { year: 1492, month: 0 }, null, s => s,
       { markers, selected: { year: 1492, month: idx("Midwinter"), dayOfMonth: 0 } });
-    expect(v.after[0].days[0]).toEqual({ day: 1, year: 1492, month: idx("Midwinter"), isSelected: true, isToday: false, markers: ["amber"], count: 1 });
+    expect(v.after[0].days[0]).toEqual({ day: 1, year: 1492, month: idx("Midwinter"), isSelected: true, isToday: false, markers: ["amber"], count: 1, moons: [] });
     const sel = buildMonthView(math, cal, { year: 1492, month: 0 }, null, s => s, { selected: { year: 1492, month: 0, dayOfMonth: 4 } });
     expect(flat(sel).filter(c => c?.isSelected).map(c => c.day)).toEqual([5]);
   });

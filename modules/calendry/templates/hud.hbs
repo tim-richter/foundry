@@ -7,6 +7,7 @@
         {{#if moment.weekday}}{{moment.weekday}}{{/if}}{{#if moment.weekday}}{{#if moment.season}} · {{/if}}{{/if}}{{#if moment.season}}{{moment.season}}{{/if}}
       </span>
     </button>
+    {{#if moons.length}}<span class="cal-moons">{{#each moons}}<span class="cal-moon-wrap" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}</span>{{/if}}
     <span class="cal-time">{{moment.timeText}}</span>
     {{#if canControl}}
       <button type="button" class="cal-icon cal-play {{#if realtime.ticking}}ticking{{else if realtime.running}}waiting{{/if}}" data-action="toggleRealtime"

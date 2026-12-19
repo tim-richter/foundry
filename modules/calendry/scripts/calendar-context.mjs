@@ -4,6 +4,7 @@
 import { buildMonthView, describeMoment } from "./view-model.mjs";
 import { makeEventContext, occurrencesBetween } from "./events-math.mjs";
 import { describeRepeat } from "./event-form.mjs";
+import { moonsAt, phaseMoments, moonSvg, safeColor } from "./moons.mjs";
 
 /** Days ahead the "coming up" list looks, and how many entries it shows. */
 export const UPCOMING_DAYS = 90, UPCOMING_MAX = 6;
@@ -42,7 +43,21 @@ export function buildCalendarContext({ cal, calendarId, worldTime, now, stored, 
     const key = `${loc.month}:${loc.dayOfMonth}`;
     markers.set(key, [...(markers.get(key) ?? []), { color: o.event.color, name: o.event.name }]);
   }
-  const view = buildMonthView(math, cal, viewAt, today, localize, { markers, selected: sel });
+  // Moons: an icon on the day holding each exact new or full moon (one day per cycle, not a 3-day window).
+  const moons = cal.calendry?.moons ?? [];
+  const moonMarks = new Map();
+  const range = [absDay(probe.year, lo, 0) * ctx.spd, (absDay(probe.year, hi, Math.max(0, math.monthLength(probe.year, hi) - 1)) + 1) * ctx.spd];
+  for (const moon of moons) {
+    for (const m of phaseMoments(moon, range[0], range[1], ctx.spd)) {
+      const loc = math.locateDay(Math.floor(m.time / ctx.spd));
+      const key = `${loc.month}:${loc.dayOfMonth}`;
+      const label = localize(`CALENDRY.Moon.${m.kind === "full" ? "FullMoon" : "NewMoon"}`);
+      moonMarks.set(key, [...(moonMarks.get(key) ?? []), {
+        kind: m.kind, name: moon.name, svg: moonSvg(m.kind === "full" ? 0.5 : 0, moon.color, 13), tooltip: `${moon.name}: ${label}`
+      }]);
+    }
+  }
+  const view = buildMonthView(math, cal, viewAt, today, localize, { markers, moonMarks, selected: sel });
 
   const timeText = o => {
     if (o.event.allDay) return "";
@@ -57,7 +72,16 @@ export function buildCalendarContext({ cal, calendarId, worldTime, now, stored, 
   const nowDay = Math.floor(worldTime / ctx.spd);
   const selDay = absDay(sel.year, sel.month, sel.dayOfMonth);
   const m = describeMoment(cal, { year: sel.year, month: sel.month, dayOfMonth: sel.dayOfMonth, dayOfWeek: math.weekdayOfDay(selDay), hour: 0, minute: 0 }, localize);
-  const selectedDay = { dateText: m.dateText, weekday: m.weekday, isToday: selDay === nowDay, events: occurrencesBetween(events, ctx, selDay, selDay).map(row) };
+  const dayMoons = moonsAt(moons, selDay * ctx.spd + ctx.spd / 2, ctx.spd).map(r => {   // as it is at midday
+    const exact = phaseMoments(r.moon, selDay * ctx.spd, (selDay + 1) * ctx.spd, ctx.spd)[0];
+    const phase = localize(`CALENDRY.Moon.Phase.${r.phase}`), pct = Math.round(r.illumination * 100);
+    return {
+      name: r.name, svg: moonSvg(r.fraction, r.color, 22), phase, pct,
+      exact: exact ? localize(`CALENDRY.Moon.${exact.kind === "full" ? "ExactFull" : "ExactNew"}`) : "",
+      tooltip: `${r.name}: ${phase} (${pct}%)`
+    };
+  });
+  const selectedDay = { dateText: m.dateText, weekday: m.weekday, isToday: selDay === nowDay, moons: dayMoons, events: occurrencesBetween(events, ctx, selDay, selDay).map(row) };
 
   const upcoming = occurrencesBetween(events, ctx, nowDay, nowDay + UPCOMING_DAYS)
     .filter(o => o.time >= worldTime).slice(0, UPCOMING_MAX).map(o => {

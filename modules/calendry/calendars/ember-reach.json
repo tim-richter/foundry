@@ -156,11 +156,15 @@
     "moons": [
       {
         "name": "Cinder",
-        "cycleDays": 28
+        "cycleDays": 28,
+        "offsetDays": 3,
+        "color": "#fb923c"
       },
       {
         "name": "Ember",
-        "cycleDays": 11
+        "cycleDays": 11,
+        "offsetDays": 7.5,
+        "color": "#f87171"
       }
     ]
   }
