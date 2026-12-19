@@ -1,0 +1,36 @@
+<div class="cal-hud {{#if moment.festival}}is-festival{{/if}}">
+  <div class="cal-row">
+    {{#unless locked}}<span class="cal-grip" data-grip data-tooltip="CALENDRY.Drag"><i class="fa-solid fa-grip-vertical"></i></span>{{/unless}}
+    <button type="button" class="cal-date" data-action="openCalendar" data-tooltip="{{calendarName}}">
+      <span class="cal-date-main">{{moment.dateText}}</span>
+      <span class="cal-date-sub">
+        {{#if moment.weekday}}{{moment.weekday}}{{/if}}{{#if moment.weekday}}{{#if moment.season}} · {{/if}}{{/if}}{{#if moment.season}}{{moment.season}}{{/if}}
+      </span>
+    </button>
+    <span class="cal-time">{{moment.timeText}}</span>
+    {{#if canControl}}
+      <button type="button" class="cal-icon {{#if more}}on{{/if}}" data-action="toggleMore" data-tooltip="CALENDRY.TimeControls"><i class="fa-solid fa-clock"></i></button>
+    {{/if}}
+  </div>
+  {{#if canControl}}{{#if more}}
+    <div class="cal-controls">
+      <div class="cal-quick">
+        <button type="button" data-action="advance" data-sign="-1" data-amount="1" data-unit="day">−1d</button>
+        <button type="button" data-action="advance" data-sign="-1" data-amount="1" data-unit="hour">−1h</button>
+        <button type="button" data-action="advance" data-sign="-1" data-amount="10" data-unit="minute">−10m</button>
+        <button type="button" data-action="advance" data-sign="1" data-amount="10" data-unit="minute">+10m</button>
+        <button type="button" data-action="advance" data-sign="1" data-amount="1" data-unit="hour">+1h</button>
+        <button type="button" data-action="advance" data-sign="1" data-amount="1" data-unit="day">+1d</button>
+      </div>
+      <div class="cal-custom">
+        <button type="button" data-action="advanceCustom" data-sign="-1" data-tooltip="CALENDRY.Back">−</button>
+        <input type="number" name="amount" min="1" step="1" value="1">
+        <select name="unit">
+          {{#each units}}<option value="{{this}}">{{localize (concat "CALENDRY.Unit." this)}}</option>{{/each}}
+        </select>
+        <button type="button" data-action="advanceCustom" data-sign="1" data-tooltip="CALENDRY.Forward">+</button>
+        <button type="button" class="cal-wide" data-action="setDate"><i class="fa-solid fa-calendar-pen"></i> {{localize "CALENDRY.SetDate"}}</button>
+      </div>
+    </div>
+  {{/if}}{{/if}}
+</div>

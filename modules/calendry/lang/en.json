@@ -1,0 +1,39 @@
+{
+  "CALENDRY": {
+    "Calendar": "Calendar",
+    "SetDate": "Set date…",
+    "Apply": "Set",
+    "Today": "Today",
+    "Previous": "Previous month",
+    "Next": "Next month",
+    "Drag": "Drag to move",
+    "OpenCalendar": "Open calendar",
+    "TimeControls": "Time controls",
+    "Back": "Back",
+    "Forward": "Forward",
+    "Year": "Year",
+    "Month": "Month",
+    "Day": "Day",
+    "Hour": "Hour",
+    "Minute": "Minute",
+    "Unit": {
+      "second": "seconds",
+      "minute": "minutes",
+      "hour": "hours",
+      "day": "days"
+    },
+    "Settings": {
+      "ShowToPlayers": "Show the date bar to players",
+      "ShowToPlayersHint": "When off, only the GM sees the date bar.",
+      "HudVisible": "Show the date bar",
+      "HudVisibleHint": "Your own screen only.",
+      "HudLocked": "Lock the date bar position",
+      "HudLockedHint": "Hides the drag handle so the bar can't be moved by accident."
+    },
+    "Controls": {
+      "Calendar": "Calendar",
+      "DateBar": "Date bar"
+    },
+    "Time": "Time"
+  }
+}

@@ -1,0 +1,109 @@
+/* ---- Calendry: dark theme, matching Jukebox (scoped to .calendry) ---- */
+.calendry {
+  --cal-bg: #14151c; --cal-card: rgba(255,255,255,.06); --cal-line: rgba(255,255,255,.1);
+  --cal-text: #eceef5; --cal-dim: #8b8fa3; --cal-accent: #f59e0b; --cal-accent2: #ef4444;
+  color: var(--cal-text);
+}
+.calendry .dim { color: var(--cal-dim); }
+/* Not the window-header controls: they carry their Font Awesome class on the button itself. */
+.calendry .window-content button, .calendry .window-content select, .calendry .window-content input,
+.calendry .cal-hud button, .calendry .cal-hud select, .calendry .cal-hud input { font-family: inherit; }
+
+/* ---- date bar ---- */
+#calendry-hud { position: fixed; z-index: 30; width: max-content; max-width: 90vw; }
+.calendry .cal-hud {
+  background: var(--cal-bg); border: 1px solid var(--cal-line); border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.5); padding: 6px 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.calendry .cal-row { display: flex; align-items: center; gap: 10px; }
+.calendry .cal-grip { cursor: grab; color: var(--cal-dim); padding: 0 2px; touch-action: none; }
+.calendry .cal-grip:active { cursor: grabbing; }
+.calendry .cal-date {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 2px 6px; line-height: 1.2;
+  background: transparent; border: 0; box-shadow: none; color: var(--cal-text); cursor: pointer; border-radius: 8px;
+}
+.calendry .cal-date:hover { background: var(--cal-card); }
+.calendry .cal-date-main { font-weight: 600; font-size: .95rem; }
+.calendry .cal-date-sub { font-size: .72rem; color: var(--cal-dim); min-height: 1em; }
+.calendry .cal-hud.is-festival .cal-date-main { color: var(--cal-accent); }
+.calendry .cal-time { font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 600; letter-spacing: .02em; }
+.calendry .cal-icon {
+  flex: none; width: 28px; height: 28px; padding: 0; line-height: 1; border-radius: 50%;
+  background: transparent; border: 0; box-shadow: none; color: var(--cal-dim); cursor: pointer;
+}
+.calendry .cal-icon:hover { background: var(--cal-card); color: var(--cal-text); }
+.calendry .cal-icon.on { color: var(--cal-accent); }
+
+.calendry .cal-controls { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--cal-line); padding-top: 8px; }
+.calendry .cal-quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.calendry .cal-quick button, .calendry .cal-custom button, .calendry .cal-month-foot button {
+  height: 26px; padding: 0 8px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px;
+  color: var(--cal-text); font-size: .75rem; line-height: 1; box-shadow: none; cursor: pointer;
+}
+.calendry .cal-quick button:hover, .calendry .cal-custom button:hover, .calendry .cal-month-foot button:hover { border-color: var(--cal-accent); }
+.calendry .cal-custom { display: flex; align-items: center; gap: 4px; }
+.calendry .cal-custom input, .calendry .cal-custom select {
+  height: 26px; background: var(--cal-card); border: 1px solid var(--cal-line); color: var(--cal-text); border-radius: 6px; font-size: .75rem;
+}
+.calendry .cal-custom input { width: 52px; text-align: center; }
+.calendry .cal-custom .cal-wide { margin-left: auto; white-space: nowrap; }
+
+/* ---- month window ---- */
+.calendry.application { background: var(--cal-bg); border: 1px solid var(--cal-line); border-radius: 14px; }
+.calendry .window-header { background: transparent; border: 0; color: var(--cal-dim); }
+.calendry .window-content { background: transparent; padding: 0 14px 14px; }
+.calendry .cal-month { display: flex; flex-direction: column; gap: 10px; }
+.calendry .cal-month-head { display: flex; align-items: center; justify-content: space-between; }
+.calendry .cal-month-title { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.calendry .cal-month-title strong { font-size: 1.1rem; }
+.calendry .cal-grid { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; }
+/* Foundry stripes table rows and tints headers; this grid draws its own cells. */
+.calendry .cal-grid, .calendry .cal-grid thead, .calendry .cal-grid tbody,
+.calendry .cal-grid tr, .calendry .cal-grid tr:nth-child(odd), .calendry .cal-grid tr:nth-child(even),
+.calendry .cal-grid th { background: none !important; border: 0 !important; box-shadow: none !important; }
+.calendry .cal-grid th { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem; font-weight: 500; color: var(--cal-dim); text-transform: uppercase; letter-spacing: .04em; padding: 2px 0; }
+.calendry .cal-grid td { height: 34px; padding: 0; text-align: center; border-radius: 8px; background: var(--cal-card); }
+.calendry .cal-grid td.blank { background: transparent; }
+.calendry .cal-grid td > * {
+  display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: transparent;
+  color: var(--cal-text); box-shadow: none; border-radius: 8px; font-size: .85rem;
+}
+.calendry .cal-grid td > button { cursor: pointer; }
+.calendry .cal-grid td > button:hover { background: rgba(245,158,11,.18); }
+.calendry .cal-grid td.today { background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2)); }
+.calendry .cal-grid td.today > * { color: #fff; font-weight: 700; }
+.calendry .cal-festival {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px;
+  border: 1px dashed var(--cal-line); border-radius: 8px;
+}
+.calendry .cal-festival-name { color: var(--cal-accent); font-size: .85rem; font-weight: 600; }
+.calendry .cal-festival-days { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.calendry .cal-festival-days > span {
+  min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--cal-card); font-size: .75rem;
+}
+.calendry .cal-festival-days > span.today { background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2)); color: #fff; font-weight: 700; }
+.calendry .cal-month-foot { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; }
+
+/* ---- "Set date" dialog ---- */
+.calendry-dialog .window-content { padding: 4px 16px 16px; gap: 14px; }
+.calendry .cal-setdate {
+  display: grid; grid-template-columns: 76px 1fr 104px; gap: 12px; align-items: end; color-scheme: dark;
+}
+.calendry .cal-setdate label, .calendry .cal-setdate .f-time { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.calendry .cal-setdate span { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim); }
+.calendry .cal-setdate input, .calendry .cal-setdate select {
+  width: 100%; height: 36px; padding: 0 10px; box-sizing: border-box;
+  background: var(--cal-card); color: var(--cal-text); border: 1px solid var(--cal-line); border-radius: 8px; font-size: .95rem;
+}
+.calendry .cal-setdate input:focus, .calendry .cal-setdate select:focus { outline: none; border-color: var(--cal-accent); box-shadow: 0 0 0 2px rgba(245,158,11,.25); }
+.calendry .cal-setdate input[type=number] { text-align: center; font-variant-numeric: tabular-nums; }
+.calendry .cal-setdate .f-time { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+.calendry .cal-clock { display: flex; align-items: center; gap: 8px; }
+.calendry .cal-clock input { width: 64px; font-size: 1.15rem; font-weight: 600; }
+.calendry .cal-clock b { color: var(--cal-dim); font-size: 1.15rem; }
+.calendry-dialog .form-footer { margin-top: 2px; }
+.calendry-dialog .form-footer button {
+  flex: 1; width: 100%; height: 38px; border: 0; border-radius: 10px; color: #fff; font-weight: 600; box-shadow: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2));
+}
+.calendry-dialog .form-footer button:hover { filter: brightness(1.1); }

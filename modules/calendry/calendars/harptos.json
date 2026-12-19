@@ -1,0 +1,206 @@
+{
+  "name": "Calendar of Harptos",
+  "description": "Forgotten Realms. 12 months of 30 days in three tendays, with five festival days outside the week and Shieldmeet every fourth year.",
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0,
+    "leapYear": {
+      "leapStart": 0,
+      "leapInterval": 4
+    }
+  },
+  "months": {
+    "values": [
+      {
+        "name": "Hammer",
+        "ordinal": 1,
+        "days": 30
+      },
+      {
+        "name": "Midwinter",
+        "ordinal": 2,
+        "days": 1
+      },
+      {
+        "name": "Alturiak",
+        "ordinal": 3,
+        "days": 30
+      },
+      {
+        "name": "Ches",
+        "ordinal": 4,
+        "days": 30
+      },
+      {
+        "name": "Tarsakh",
+        "ordinal": 5,
+        "days": 30
+      },
+      {
+        "name": "Greengrass",
+        "ordinal": 6,
+        "days": 1
+      },
+      {
+        "name": "Mirtul",
+        "ordinal": 7,
+        "days": 30
+      },
+      {
+        "name": "Kythorn",
+        "ordinal": 8,
+        "days": 30
+      },
+      {
+        "name": "Flamerule",
+        "ordinal": 9,
+        "days": 30
+      },
+      {
+        "name": "Midsummer",
+        "ordinal": 10,
+        "days": 1
+      },
+      {
+        "name": "Shieldmeet",
+        "ordinal": 11,
+        "days": 0,
+        "leapDays": 1
+      },
+      {
+        "name": "Eleasis",
+        "ordinal": 12,
+        "days": 30
+      },
+      {
+        "name": "Eleint",
+        "ordinal": 13,
+        "days": 30
+      },
+      {
+        "name": "Highharvestide",
+        "ordinal": 14,
+        "days": 1
+      },
+      {
+        "name": "Marpenoth",
+        "ordinal": 15,
+        "days": 30
+      },
+      {
+        "name": "Uktar",
+        "ordinal": 16,
+        "days": 30
+      },
+      {
+        "name": "Feast of the Moon",
+        "ordinal": 17,
+        "days": 1
+      },
+      {
+        "name": "Nightal",
+        "ordinal": 18,
+        "days": 30
+      }
+    ]
+  },
+  "days": {
+    "values": [
+      {
+        "name": "First",
+        "ordinal": 1,
+        "abbreviation": "1st"
+      },
+      {
+        "name": "Second",
+        "ordinal": 2,
+        "abbreviation": "2nd"
+      },
+      {
+        "name": "Third",
+        "ordinal": 3,
+        "abbreviation": "3rd"
+      },
+      {
+        "name": "Fourth",
+        "ordinal": 4,
+        "abbreviation": "4th"
+      },
+      {
+        "name": "Fifth",
+        "ordinal": 5,
+        "abbreviation": "5th"
+      },
+      {
+        "name": "Sixth",
+        "ordinal": 6,
+        "abbreviation": "6th"
+      },
+      {
+        "name": "Seventh",
+        "ordinal": 7,
+        "abbreviation": "7th"
+      },
+      {
+        "name": "Eighth",
+        "ordinal": 8,
+        "abbreviation": "8th"
+      },
+      {
+        "name": "Ninth",
+        "ordinal": 9,
+        "abbreviation": "9th"
+      },
+      {
+        "name": "Tenth",
+        "ordinal": 10,
+        "abbreviation": "10th"
+      }
+    ],
+    "daysPerYear": 365,
+    "hoursPerDay": 24,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": [
+      {
+        "name": "Spring",
+        "monthStart": 4,
+        "monthEnd": 7
+      },
+      {
+        "name": "Summer",
+        "monthStart": 8,
+        "monthEnd": 11
+      },
+      {
+        "name": "Autumn",
+        "monthStart": 12,
+        "monthEnd": 15
+      },
+      {
+        "name": "Winter",
+        "monthStart": 16,
+        "monthEnd": 3
+      }
+    ]
+  },
+  "calendry": {
+    "schemaVersion": 1,
+    "intercalary": [
+      2,
+      6,
+      10,
+      11,
+      14,
+      17
+    ],
+    "leap": {
+      "start": 0,
+      "rules": [
+        4
+      ]
+    }
+  }
+}

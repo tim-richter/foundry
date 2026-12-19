@@ -1,0 +1,167 @@
+{
+  "name": "Ember Reach",
+  "description": "Example custom calendar: 20-hour days, an 8-day week, ten 36-day months and a closing festival, Ashfall, outside the week. Every sixth year Ashfall gains a day, except every 36th.",
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0,
+    "leapYear": {
+      "leapStart": 0,
+      "leapInterval": 6
+    }
+  },
+  "months": {
+    "values": [
+      {
+        "name": "Emberfall",
+        "ordinal": 1,
+        "days": 36
+      },
+      {
+        "name": "Cinderwane",
+        "ordinal": 2,
+        "days": 36
+      },
+      {
+        "name": "Ashmoor",
+        "ordinal": 3,
+        "days": 36
+      },
+      {
+        "name": "Thawsong",
+        "ordinal": 4,
+        "days": 36
+      },
+      {
+        "name": "Greenrise",
+        "ordinal": 5,
+        "days": 36
+      },
+      {
+        "name": "Highsun",
+        "ordinal": 6,
+        "days": 36
+      },
+      {
+        "name": "Dustwind",
+        "ordinal": 7,
+        "days": 36
+      },
+      {
+        "name": "Reapmoon",
+        "ordinal": 8,
+        "days": 36
+      },
+      {
+        "name": "Frostbite",
+        "ordinal": 9,
+        "days": 36
+      },
+      {
+        "name": "Longnight",
+        "ordinal": 10,
+        "days": 36
+      },
+      {
+        "name": "Ashfall",
+        "ordinal": 11,
+        "days": 5,
+        "leapDays": 6
+      }
+    ]
+  },
+  "days": {
+    "values": [
+      {
+        "name": "Emberday",
+        "ordinal": 1,
+        "abbreviation": "Emb"
+      },
+      {
+        "name": "Moonday",
+        "ordinal": 2,
+        "abbreviation": "Moo"
+      },
+      {
+        "name": "Stoneday",
+        "ordinal": 3,
+        "abbreviation": "Sto"
+      },
+      {
+        "name": "Windday",
+        "ordinal": 4,
+        "abbreviation": "Wnd"
+      },
+      {
+        "name": "Tideday",
+        "ordinal": 5,
+        "abbreviation": "Tid"
+      },
+      {
+        "name": "Rootday",
+        "ordinal": 6,
+        "abbreviation": "Rot"
+      },
+      {
+        "name": "Starday",
+        "ordinal": 7,
+        "abbreviation": "Sta"
+      },
+      {
+        "name": "Restday",
+        "ordinal": 8,
+        "abbreviation": "Rst"
+      }
+    ],
+    "daysPerYear": 365,
+    "hoursPerDay": 20,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": [
+      {
+        "name": "Thaw",
+        "monthStart": 4,
+        "monthEnd": 5
+      },
+      {
+        "name": "Bloom",
+        "monthStart": 6,
+        "monthEnd": 7
+      },
+      {
+        "name": "Harvest",
+        "monthStart": 8,
+        "monthEnd": 9
+      },
+      {
+        "name": "Dark",
+        "monthStart": 10,
+        "monthEnd": 3
+      }
+    ]
+  },
+  "calendry": {
+    "schemaVersion": 1,
+    "intercalary": [
+      11
+    ],
+    "leap": {
+      "start": 0,
+      "rules": [
+        6,
+        36
+      ]
+    },
+    "moons": [
+      {
+        "name": "Cinder",
+        "cycleDays": 28
+      },
+      {
+        "name": "Ember",
+        "cycleDays": 11
+      }
+    ]
+  }
+}

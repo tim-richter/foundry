@@ -1,0 +1,40 @@
+<div class="cal-month">
+  <header class="cal-month-head">
+    <button type="button" class="cal-icon" data-action="prev" data-tooltip="CALENDRY.Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="cal-month-title">
+      {{#if hasGrid}}<strong>{{view.name}}</strong>{{else}}<strong>{{calendarName}}</strong>{{/if}}
+      <span class="dim">{{view.year}}</span>
+    </div>
+    <button type="button" class="cal-icon" data-action="next" data-tooltip="CALENDRY.Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </header>
+
+  {{#each view.before}}{{> "modules/calendry/templates/festival.hbs" this}}{{/each}}
+
+  {{#if hasGrid}}
+  <table class="cal-grid">
+    <thead><tr>{{#each view.weekdays}}<th data-tooltip="{{this.name}}">{{this.abbr}}</th>{{/each}}</tr></thead>
+    <tbody>
+      {{#each view.weeks}}
+        <tr>
+          {{#each this}}
+            {{#if this}}
+              <td class="{{#if this.isToday}}today{{/if}}">
+                {{#if @root.pick}}
+                  <button type="button" data-action="pickDay" data-year="{{this.year}}" data-month="{{this.month}}" data-day="{{this.day}}">{{this.day}}</button>
+                {{else}}<span>{{this.day}}</span>{{/if}}
+              </td>
+            {{else}}<td class="blank"></td>{{/if}}
+          {{/each}}
+        </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#each view.after}}{{> "modules/calendry/templates/festival.hbs" this}}{{/each}}
+
+  <footer class="cal-month-foot">
+    <span class="dim">{{todayText.dateText}} · {{todayText.timeText}}</span>
+    {{#unless viewingToday}}<button type="button" data-action="today"><i class="fa-solid fa-calendar-day"></i> {{localize "CALENDRY.Today"}}</button>{{/unless}}
+  </footer>
+</div>
