@@ -1,0 +1,10 @@
+{
+  "id": "calendry-simple-calendar",
+  "title": "Calendry: Simple Calendar compatibility",
+  "description": "Lets modules written for Simple Calendar's API (SimpleCalendar.api and its hooks) run on Calendry.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Tim" }],
+  "compatibility": { "minimum": "14", "verified": "14.371" },
+  "relationships": { "requires": [{ "id": "calendry", "type": "module" }] },
+  "esmodules": ["scripts/main.mjs"]
+}

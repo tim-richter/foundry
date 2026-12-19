@@ -8,11 +8,13 @@ import { CalendarApp } from "./calendar-app.mjs";
 import { CalendarManagerApp } from "./manager-app.mjs";
 import { CalendarEditorApp } from "./editor-app.mjs";
 import { TemplatePickerApp } from "./template-app.mjs";
-import { startRealtime, status as realtimeStatus } from "./realtime.mjs";
+import { startRealtime, status as realtimeStatus, setRunning, isRunning } from "./realtime.mjs";
 import { state } from "./state.mjs";
 import { ensureStore, listEvents, saveEvent, removeEvent } from "./event-store.mjs";
-import { handleTimeChange } from "./event-trigger.mjs";
+import { handleTimeChange, eventsOnDay } from "./event-trigger.mjs";
 import { makeHelpers } from "./api-helpers.mjs";
+import * as format from "./format.mjs";
+import * as moons from "./moons.mjs";
 import { advance } from "./time-controls.mjs";
 import { loadWorldCalendars, saveCalendar, deleteCalendar, duplicateCalendar } from "./custom-calendars.mjs";
 
@@ -37,9 +39,14 @@ Hooks.once("init", () => {
 
   /** @type {any} */ (game.modules.get(ID)).api = {
     registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, CalendarManagerApp, CalendarEditorApp, TemplatePickerApp, realtimeStatus,
-    events: { list: listEvents, save: saveEvent, remove: removeEvent },
+    events: { list: listEvents, save: saveEvent, remove: removeEvent, onDay: eventsOnDay },
+    realtime: { start: () => setRunning(true), stop: () => setRunning(false), isRunning, isPaused: () => !!game.paused },
+    showCalendar: at => CalendarApp.showAt(at),
+    isCalendarOpen: () => CalendarApp.instance.rendered,
     ...makeHelpers({ getCalendar: () => game.time.calendar, now: () => game.time.worldTime, localize: s => game.i18n.localize(s) }),
     advance,
+    // Pure helpers for companion modules (formatting, world time <-> date, moon phases).
+    lib: { ...format, moonsAt: moons.moonsAt, PHASES: moons.PHASES },
     calendars: {
       save: (config, id) => saveCalendar(registry, config, id),
       remove: id => deleteCalendar(registry, id),

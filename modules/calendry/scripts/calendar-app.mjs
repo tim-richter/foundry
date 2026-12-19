@@ -18,6 +18,14 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return app.rendered ? app.close() : app.render({ force: true });
   }
 
+  /** Open the window on a month. `at` is `{year, month}` (0-based month index). */
+  static showAt(at) {
+    const app = this.instance;
+    app.#at = at ?? null;
+    app.#selected = null;
+    return app.render({ force: true });
+  }
+
   static DEFAULT_OPTIONS = {
     id: "calendry-calendar",
     classes: ["calendry"],

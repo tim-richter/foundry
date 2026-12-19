@@ -69,3 +69,16 @@ function announceEvents(stored, ctx, from, worldTime, fromDay, toDay) {
     for (const a of announce) ui.notifications.info(game.i18n.format("CALENDRY.Event.Occurs", { name: a.name }));
   }
 }
+
+/**
+ * The events the current user can see on one day (0-based `month` and `dayOfMonth`), for other modules.
+ * @returns {import("./event-store.mjs").StoredEvent[]}
+ */
+export function eventsOnDay(year, month, dayOfMonth) {
+  const cal = game.time.calendar;
+  const ctx = makeEventContext(cal, cal.math, state.id ?? "");
+  const day = cal.math.daysBeforeYear(year) + cal.math.dayOfYear(year, month, dayOfMonth);
+  const stored = listEvents();
+  const byId = new Map(stored.map(s => [s.id, s]));
+  return occurrencesBetween(stored.map(forMath), ctx, day, day).map(o => /** @type {any} */ (byId.get(o.event.id))).filter(Boolean);
+}

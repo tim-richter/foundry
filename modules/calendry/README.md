@@ -115,6 +115,12 @@ Calendry reuses core's `updateWorldTime` hook and `game.time`. It adds only:
 
 `eventOccurs` and `moonPhase` fire only for forward movement, and not for jumps longer than 20,000 days, so a big jump doesn't set off thousands of them.
 
+## Companion modules
+
+- **[Calendry: Simple Calendar compatibility](../calendry-simple-calendar/README.md)** lets modules written for Simple Calendar's API (`SimpleCalendar.api` and its hooks) run on Calendry.
+
+For your own code, `api` also has `formatDate(time?, format?)`, `dateToWorldTime(date)`, `worldTimeToDate(time?)` and `advance(amount, unit)`. Dates follow core's convention (`month` and `dayOfMonth` are 0-based). Format strings use Simple Calendar's tokens (`YYYY`, `MMMM`, `DO`, `dddd`, `HH`, `h`, `A`, `[literal text]`); each calendar can set its own date format, time format and year prefix or postfix in the editor.
+
 ## Settings
 
 World: **show the date bar to players**. Per device: **show the date bar**, **lock its position**, **show moons on it**. The active calendar and your own calendars are stored in hidden world settings; use the **Calendars** window to change them.

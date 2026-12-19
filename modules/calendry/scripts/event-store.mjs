@@ -65,10 +65,11 @@ export function forStorage(event) {
 
 /**
  * Create or update an event. GM only.
- * @param {{id?:string, name:string, event:any, gmOnly:boolean, notes:string|null}} data
+ * @param {{id?:string, name:string, event:any, gmOnly:boolean, notes:string|null, html?:string}} data
  *   `notes: null` leaves the page text alone (the GM has formatted it; the form must not flatten it).
+ *   `html` sets the page text to ready-made HTML instead of plain `notes` (for callers that already have HTML).
  */
-export async function saveEvent({ id, name, event, gmOnly, notes }) {
+export async function saveEvent({ id, name, event, gmOnly, notes, html }) {
   if (!game.user?.isGM) throw new Error("Only a GM can edit events");
   const entry = storeEntry();
   if (!entry) throw new Error("The Calendry Events journal doesn't exist yet. The active GM creates it at startup.");
@@ -77,12 +78,13 @@ export async function saveEvent({ id, name, event, gmOnly, notes }) {
     const page = entry.pages.get(id);
     if (!page) throw new Error("That event no longer exists");
     const update = { name, ownership, [`flags.${MODULE_ID}.${FLAG}`]: forStorage(event) };
-    if (notes !== null) update["text.content"] = notesToHtml(notes);
+    if (html !== undefined) update["text.content"] = html;
+    else if (notes !== null) update["text.content"] = notesToHtml(notes);
     return page.update(update);
   }
   const [page] = await entry.createEmbeddedDocuments("JournalEntryPage", [{
     name, type: "text", ownership,
-    text: { content: notesToHtml(notes ?? ""), format: CONST.JOURNAL_ENTRY_PAGE_FORMATS.HTML },
+    text: { content: html ?? notesToHtml(notes ?? ""), format: CONST.JOURNAL_ENTRY_PAGE_FORMATS.HTML },
     flags: { [MODULE_ID]: { [FLAG]: forStorage(event) } }
   }]);
   return page;
