@@ -3,7 +3,8 @@
 import { MODULE_ID } from "./settings.mjs";
 import { state } from "./state.mjs";
 import { calendarRows } from "./editor-view.mjs";
-import { exportJson, parseImport } from "./editor-model.mjs";
+import { exportJson } from "./editor-model.mjs";
+import { importAny } from "./sc-import.mjs";
 import { CalendarEditorApp } from "./editor-app.mjs";
 import { TemplatePickerApp } from "./template-app.mjs";
 
@@ -75,9 +76,14 @@ export class CalendarManagerApp extends HandlebarsApplicationMixin(ApplicationV2
       if (input.type !== "file" || !input.files?.length) return;
       const text = await input.files[0].text();
       input.value = "";
-      const result = parseImport(text);
+      const result = importAny(text);
       if (!result.ok) { ui.notifications.error(`Calendry: ${result.error}`); return; }
-      if (result.warnings.length) ui.notifications.warn(`Calendry: ${result.warnings.join(" ")}`);
+      if (result.source === "simple-calendar") ui.notifications.info("Calendry: converted a Simple Calendar calendar. Check it before saving.");
+      // Warnings can be long: show them one by one in the console too, and keep the toast short.
+      if (result.warnings.length) {
+        console.warn("Calendry | import warnings:\n- " + result.warnings.join("\n- "));
+        ui.notifications.warn(`Calendry: ${result.warnings.slice(0, 3).join(" ")}${result.warnings.length > 3 ? ` (+${result.warnings.length - 3} more in the console)` : ""}`);
+      }
       // Open it in the editor so you can look before it joins the world.
       CalendarEditorApp.open({ config: result.config });
     });
