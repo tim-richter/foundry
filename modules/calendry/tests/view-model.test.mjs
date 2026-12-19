@@ -131,3 +131,21 @@ describe("unitSeconds", () => {
     expect(unitSeconds(cal.days)).toEqual({ second: 1, minute: 60, hour: 3600, day: 72000 });
   });
 });
+
+describe("describeMoment with formats", () => {
+  const base = { months: { values: [{ name: "Ashmoor", ordinal: 1, days: 30 }] }, days: { values: [{ name: "Moonday" }, { name: "Starday" }], hoursPerDay: 24 }, seasons: { values: [] } };
+  const c = { year: 4711, month: 0, dayOfMonth: 4, dayOfWeek: 1, hour: 14, minute: 5 };
+  it("keeps the familiar text when nothing is configured", () => {
+    const m = describeMoment(base, c);
+    expect([m.dateText, m.timeText, m.yearText]).toEqual(["5 Ashmoor, 4711", "14:05", "4711"]);
+  });
+  it("uses the calendar's formats and year prefix/postfix", () => {
+    const cal = { ...base, calendry: { formats: { date: "dddd, DO [of] MMMM YAYYYYYZ", time: "h:mm a", yearPrefix: "AR ", yearPostfix: "" } } };
+    const m = describeMoment(cal, c);
+    expect([m.dateText, m.timeText, m.yearText]).toEqual(["Starday, 5th of Ashmoor AR 4711", "2:05 pm", "AR 4711"]);
+  });
+  it("festival days keep showing the name only, with the year in its prefix and postfix", () => {
+    const cal = { ...base, months: { values: [{ name: "Midwinter", ordinal: 1, days: 1 }] }, calendry: { intercalary: [1], formats: { yearPostfix: " CY" } } };
+    expect(describeMoment(cal, { ...c, dayOfMonth: 0, dayOfWeek: null }).dateText).toBe("Midwinter, 4711 CY");
+  });
+});

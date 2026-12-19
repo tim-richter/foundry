@@ -197,7 +197,14 @@
         "leap": "Leap years",
         "seasons": "Seasons",
         "moons": "Moons"
-      }
+      },
+      "Formats": "Display formats",
+      "DateFormat": "Date format",
+      "TimeFormat": "Time format",
+      "YearPrefix": "Year prefix",
+      "YearPostfix": "Year postfix",
+      "FormatExample": "Example",
+      "FormatHint": "Leave empty for the default. Tokens: YYYY year, MMMM MMM MM M month, DO DD D day, dddd ddd weekday, HH H hh h hour, mm minute, ss second, A am/pm, YA year prefix, YZ year postfix. Put literal text in [square brackets]."
     },
     "Template": {
       "Title": "New calendar from a template",

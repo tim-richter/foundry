@@ -12,6 +12,7 @@ import { DEFAULT_COLOR, validateMoons } from "./moons.mjs";
  * @typedef {object} Draft
  * @property {string} name  @property {string} description
  * @property {{hours:number, minutes:number, seconds:number}} clock
+ * @property {{date:string, time:string, yearPrefix:string, yearPostfix:string}} formats  Empty means the default.
  * @property {number} firstWeekday
  * @property {{name:string, abbreviation:string}[]} weekdays
  * @property {{name:string, abbreviation:string, days:number, leapDays:number|null, intercalary:boolean}[]} months
@@ -27,6 +28,7 @@ export function blankDraft() {
   return {
     name: "New calendar", description: "",
     clock: { hours: 24, minutes: 60, seconds: 60 }, firstWeekday: 0,
+    formats: { date: "", time: "", yearPrefix: "", yearPostfix: "" },
     weekdays: Array.from({ length: 7 }, (_, i) => ({ name: `Day ${i + 1}`, abbreviation: `D${i + 1}` })),
     months: Array.from({ length: 12 }, (_, i) => ({ name: `Month ${i + 1}`, abbreviation: "", days: 30, leapDays: null, intercalary: false })),
     leap: { enabled: false, start: 0, rules: [4] }, seasons: [], moons: []
@@ -43,6 +45,10 @@ export function toDraft(config) {
     name: c.name ?? "", description: c.description ?? "",
     clock: { hours: num(c.days?.hoursPerDay, 24), minutes: num(c.days?.minutesPerHour, 60), seconds: num(c.days?.secondsPerMinute, 60) },
     firstWeekday: num(c.years?.firstWeekday, 0),
+    formats: {
+      date: c.calendry?.formats?.date ?? "", time: c.calendry?.formats?.time ?? "",
+      yearPrefix: c.calendry?.formats?.yearPrefix ?? "", yearPostfix: c.calendry?.formats?.yearPostfix ?? ""
+    },
     weekdays: (c.days?.values ?? []).map(d => ({ name: d.name ?? "", abbreviation: d.abbreviation ?? "" })),
     months: (c.months?.values ?? []).map(m => ({
       name: m.name ?? "", abbreviation: m.abbreviation ?? "", days: m.days, leapDays: m.leapDays ?? null, intercalary: inter.has(m.ordinal)
@@ -74,6 +80,7 @@ export function fromDraft(d) {
       schemaVersion: 1,
       intercalary: d.months.flatMap((m, i) => (m.intercalary ? [i + 1] : [])),
       ...(leapOn ? { leap: { start: d.leap.start, rules: [...d.leap.rules] } } : {}),
+      ...(Object.values(d.formats).some(v => v) ? { formats: { ...d.formats } } : {}),
       moons: d.moons.map(m => ({ name: m.name, cycleDays: m.cycleDays, offsetDays: m.offsetDays, color: m.color }))
     }
   };
@@ -97,6 +104,10 @@ export function validateDraft(d) {
   if (!d.name?.trim()) err("name", "Give the calendar a name.");
   for (const [k, label] of [["hours", "Hours per day"], ["minutes", "Minutes per hour"], ["seconds", "Seconds per minute"]]) {
     if (!isInt(d.clock[k]) || d.clock[k] < 1) err(`clock.${k}`, `${label} must be a whole number of 1 or more.`);
+  }
+
+  for (const [k, label] of [["date", "Date format"], ["time", "Time format"], ["yearPrefix", "Year prefix"], ["yearPostfix", "Year postfix"]]) {
+    if (String(d.formats[k] ?? "").length > 80) err(`formats.${k}`, `${label} is too long (80 characters at most).`);
   }
 
   if (!d.weekdays.length) err("weekdays", "Add at least one weekday.");

@@ -5,6 +5,7 @@ import { createMath } from "./math/calendar-math.mjs";
 import { toMathDef } from "./calendar-data.mjs";
 import { buildMonthView } from "./view-model.mjs";
 import { fromDraft, hasErrors, leapYearsPreview, yearSummary, WORLD_PREFIX } from "./editor-model.mjs";
+import { formatDate, formatsOf, DEFAULT_FORMATS } from "./format.mjs";
 
 export const TABS = ["general", "months", "week", "leap", "seasons", "moons"];
 
@@ -50,7 +51,8 @@ export function editorView(d, problems, { tab = "general", previewAt = null, loc
 
   return {
     tab, tabs, isTab: Object.fromEntries(TABS.map(t => [t, t === tab])),
-    general: { name: d.name, description: d.description, clock: { hours: show(d.clock.hours), minutes: show(d.clock.minutes), seconds: show(d.clock.seconds) }, flag: { name: flag("name"), hours: flag("clock.hours"), minutes: flag("clock.minutes"), seconds: flag("clock.seconds") } },
+    formatExample: formatExample(d, problems, localize),
+    general: { formats: d.formats, formatDefaults: DEFAULT_FORMATS, flagFormats: Object.fromEntries(["date", "time", "yearPrefix", "yearPostfix"].map(k => [k, flag(`formats.${k}`)])), name: d.name, description: d.description, clock: { hours: show(d.clock.hours), minutes: show(d.clock.minutes), seconds: show(d.clock.seconds) }, flag: { name: flag("name"), hours: flag("clock.hours"), minutes: flag("clock.minutes"), seconds: flag("clock.seconds") } },
     weekdays: d.weekdays.map((w, i) => ({ ...w, ...rowEdges(d.weekdays, i), flagName: flag(`weekdays.${i}.name`) })),
     firstWeekday: { options: d.weekdays.map((w, i) => ({ value: i, label: w.name || `Day ${i + 1}`, selected: i === d.firstWeekday })), flag: flag("firstWeekday") },
     months: d.months.map((m, i) => ({
@@ -73,6 +75,20 @@ export function editorView(d, problems, { tab = "general", previewAt = null, loc
     hasErrors: hasErrors(problems), canSave: !hasErrors(problems),
     preview
   };
+}
+
+/** How the formats look on a sample date, so a format string can be judged as it is typed. Empty while there are errors. */
+function formatExample(d, problems, localize) {
+  if (hasErrors(problems)) return "";
+  const config = fromDraft(d), math = createMath(toMathDef(config));
+  const inter = config.calendry.intercalary ?? [];
+  const month = Math.max(0, config.months.values.findIndex((_, i) => !inter.includes(i + 1)));
+  const dayOfMonth = Math.min(14, Math.max(0, math.monthLength(1, month) - 1));
+  const cal = { ...config, math };
+  const total = math.daysBeforeYear(1) + math.dayOfYear(1, month, dayOfMonth);
+  const m = { year: 1, month, dayOfMonth, dayOfWeek: math.weekdayOfDay(total), hour: Math.min(14, config.days.hoursPerDay - 1), minute: Math.min(5, config.days.minutesPerHour - 1), second: 9 % config.days.secondsPerMinute };
+  const f = formatsOf(cal);
+  return `${formatDate(m, f.date, cal, localize)} · ${formatDate(m, f.time, cal, localize)}`;
 }
 
 /** "every 4 years", then "except every 100", then "except every 400 (still leap)". */

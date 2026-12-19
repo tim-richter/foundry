@@ -54,7 +54,14 @@ export function createCalendarClass() {
             // Days from the start of day 0 to a new moon (may be fractional).
             offsetDays: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
             color: new fields.StringField({ required: true, blank: false, initial: DEFAULT_COLOR })
-          }))
+          })),
+          // Display formats (Simple Calendar style tokens, see format.mjs). Empty means the default.
+          formats: new fields.SchemaField({
+            date: new fields.StringField({ required: false, blank: true, initial: "" }),
+            time: new fields.StringField({ required: false, blank: true, initial: "" }),
+            yearPrefix: new fields.StringField({ required: false, blank: true, initial: "" }),
+            yearPostfix: new fields.StringField({ required: false, blank: true, initial: "" })
+          }, { required: false, nullable: true, initial: null })
         }, { required: false, nullable: true, initial: null })
       };
     }

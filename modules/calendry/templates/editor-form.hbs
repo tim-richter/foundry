@@ -4,6 +4,17 @@
   <label class="cal-field"><span>{{localize "CALENDRY.Editor.Name"}}</span><input type="text" name="name" value="{{general.name}}" class="{{general.flag.name}}"></label>
   <label class="cal-field"><span>{{localize "CALENDRY.Editor.Description"}}</span><textarea name="description" rows="3">{{general.description}}</textarea></label>
   <fieldset>
+    <legend>{{localize "CALENDRY.Editor.Formats"}}</legend>
+    <div class="cal-row2">
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.DateFormat"}}</span><input type="text" name="formats.date" class="{{general.flagFormats.date}}" value="{{general.formats.date}}" placeholder="{{general.formatDefaults.date}}"></label>
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.TimeFormat"}}</span><input type="text" name="formats.time" class="{{general.flagFormats.time}}" value="{{general.formats.time}}" placeholder="{{general.formatDefaults.time}}"></label>
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.YearPrefix"}}</span><input type="text" name="formats.yearPrefix" class="{{general.flagFormats.yearPrefix}}" value="{{general.formats.yearPrefix}}"></label>
+      <label class="cal-field"><span>{{localize "CALENDRY.Editor.YearPostfix"}}</span><input type="text" name="formats.yearPostfix" class="{{general.flagFormats.yearPostfix}}" value="{{general.formats.yearPostfix}}"></label>
+    </div>
+    <p class="dim">{{localize "CALENDRY.Editor.FormatExample"}}: <strong data-live="formatExample">{{formatExample}}</strong></p>
+    <p class="dim hint">{{localize "CALENDRY.Editor.FormatHint"}}</p>
+  </fieldset>
+  <fieldset>
     <legend>{{localize "CALENDRY.Editor.Clock"}}</legend>
     <div class="cal-row3">
       <label class="cal-field"><span>{{localize "CALENDRY.Editor.Hours"}}</span><input type="number" min="1" step="1" name="clock.hours" class="{{general.flag.hours}}" value="{{general.clock.hours}}"></label>

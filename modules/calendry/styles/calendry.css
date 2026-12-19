@@ -340,3 +340,4 @@
 .calendry .cal-template-actions button.primary { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; color: #fff; font-weight: 600; }
 .calendry .cal-manager-head { flex-direction: column; align-items: stretch; }
 .calendry .cal-manager-head .cal-editor-buttons { justify-content: flex-end; }
+.calendry .cal-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }

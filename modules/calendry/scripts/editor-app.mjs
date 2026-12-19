@@ -91,7 +91,7 @@ export class CalendarEditorApp extends HandlebarsApplicationMixin(ApplicationV2)
     const v = this.#view;
     if (!v) return;
     const live = {
-      yearSummary: v.summaryText, leapPreview: v.leap.preview,
+      yearSummary: v.summaryText, leapPreview: v.leap.preview, formatExample: v.formatExample,
       ...Object.fromEntries(v.leap.rules.map(r => [`meaning.${r.i}`, r.meaning]))
     };
     for (const el of this.element.querySelectorAll("[data-live]")) {

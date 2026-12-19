@@ -1,4 +1,5 @@
 // @ts-check
+import { formatDate, formatsOf, yearText } from "./format.mjs";
 // Pure view logic for the HUD and month grid. No Foundry imports; the Applications just render this.
 
 /** Seconds in a minute, hour and day for a calendar's `days` config. */
@@ -7,8 +8,6 @@ export function unitSeconds(days) {
   const hour = minute * days.minutesPerHour;
   return { second: 1, minute, hour, day: hour * days.hoursPerDay };
 }
-
-const pad2 = n => String(n).padStart(2, "0");
 
 /**
  * Describe a moment for display.
@@ -25,14 +24,17 @@ export function describeMoment(cal, c, localize = s => s) {
   const weekday = c.dayOfWeek === null || c.dayOfWeek === undefined ? null : localize(cal.days.values[c.dayOfWeek]?.name ?? "");
   const season = c.season === undefined ? null : (cal.seasons?.values?.[c.season]?.name ?? null);
   // Festival days show their name only (a one-day festival has no number worth showing).
+  const yr = yearText(c.year, cal);
+  const moment = { year: c.year, month: c.month, dayOfMonth: c.dayOfMonth, dayOfWeek: c.dayOfWeek ?? null, hour: c.hour, minute: c.minute, second: c.second ?? 0 };
+  const formats = formatsOf(cal);
   const dateText = festival
-    ? (monthDays > 1 ? `${monthName} ${c.dayOfMonth + 1}, ${c.year}` : `${monthName}, ${c.year}`)
-    : `${c.dayOfMonth + 1} ${monthName}, ${c.year}`;
+    ? (monthDays > 1 ? `${monthName} ${c.dayOfMonth + 1}, ${yr}` : `${monthName}, ${yr}`)
+    : formatDate(moment, formats.date, cal, localize);
   return {
     dateText, monthName, festival, weekday,
     season: season ? localize(season) : null,
-    timeText: `${pad2(c.hour)}:${pad2(c.minute)}`,
-    year: c.year, day: c.dayOfMonth + 1
+    timeText: formatDate(moment, formats.time, cal, localize),
+    year: c.year, yearText: yr, day: c.dayOfMonth + 1
   };
 }
 
@@ -85,7 +87,7 @@ export function buildMonthView(math, cal, at, today, localize = s => s, opts = {
   };
 
   if (!regular.length) { // a calendar made only of festivals: nothing to grid
-    return { year: at.year, monthIndex: null, name: "", weekdays, weeks: [], before: festivals(at.year, 0, ms.length), after: [], prev: null, next: null };
+    return { year: at.year, yearText: yearText(at.year, cal), monthIndex: null, name: "", weekdays, weeks: [], before: festivals(at.year, 0, ms.length), after: [], prev: null, next: null };
   }
 
   // Snap to a regular month: the nearest at or before `at.month`, else the first.
@@ -113,7 +115,7 @@ export function buildMonthView(math, cal, at, today, localize = s => s, opts = {
   const after = festivals(year, idx + 1, nextIdx ?? ms.length);
 
   return {
-    year, monthIndex: idx, name: localize(ms[idx].name), weekdays, weeks, before, after,
+    year, yearText: yearText(year, cal), monthIndex: idx, name: localize(ms[idx].name), weekdays, weeks, before, after,
     prev: pos > 0 ? { year, month: regular[pos - 1] } : { year: year - 1, month: regular[regular.length - 1] },
     next: nextIdx !== undefined ? { year, month: nextIdx } : { year: year + 1, month: regular[0] }
   };

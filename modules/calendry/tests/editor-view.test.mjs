@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import { readFileSync } from "node:fs";
 import { expect } from "./expect.mjs";
-import { blankDraft, toDraft, validateDraft, setField } from "../scripts/editor-model.mjs";
+import { blankDraft, toDraft, fromDraft, validateDraft, setField } from "../scripts/editor-model.mjs";
 import { editorView, tabOf, calendarRows, kindOf, templateCards, TABS } from "../scripts/editor-view.mjs";
 
 const load = n => JSON.parse(readFileSync(new URL(`../calendars/${n}.json`, import.meta.url)));
@@ -146,5 +146,29 @@ describe("templateCards", () => {
   it("lists only usable built-in calendars, by name, and marks the one in use", () => {
     const cards = templateCards([entry("zed"), entry("alpha"), entry("mine", cfg(), { source: "world" }), entry("bad", cfg(), { issues: ["x"] })], "alpha", loc);
     expect(cards.map(c => [c.id, c.active])).toEqual([["alpha", true], ["zed", false]]);
+  });
+});
+
+describe("display formats in the editor", () => {
+  it("a blank calendar has no formats, and they stay out of the saved config", () => {
+    expect(fromDraft(blankDraft()).calendry.formats).toBe(undefined);
+    const d = blankDraft(); d.formats.yearPostfix = " CY";
+    expect(fromDraft(d).calendry.formats).toEqual({ date: "", time: "", yearPrefix: "", yearPostfix: " CY" });
+  });
+  it("round trips through the draft", () => {
+    const d = toDraft(fromDraft(Object.assign(blankDraft(), { formats: { date: "YYYY-MM-DD", time: "h:mm a", yearPrefix: "AR ", yearPostfix: "" } })));
+    expect(d.formats).toEqual({ date: "YYYY-MM-DD", time: "h:mm a", yearPrefix: "AR ", yearPostfix: "" });
+  });
+  it("shows an example date that follows what is typed", () => {
+    const d = blankDraft();
+    expect(view(d).formatExample).toBe("15 Month 1, 1 · 14:05");
+    d.formats.date = "dddd, MMMM DO"; d.formats.time = "h:mm A";
+    expect(view(d).formatExample).toBe("Day 4, Month 1 15th · 2:05 PM");
+  });
+  it("no example while there are errors, and over-long formats are rejected", () => {
+    const d = blankDraft(); d.name = "";
+    expect(view(d).formatExample).toBe("");
+    const e = blankDraft(); e.formats.date = "x".repeat(81);
+    expect(validateDraft(e).map(p => p.path)).toEqual(["formats.date"]);
   });
 });

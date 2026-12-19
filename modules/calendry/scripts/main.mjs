@@ -12,6 +12,8 @@ import { startRealtime, status as realtimeStatus } from "./realtime.mjs";
 import { state } from "./state.mjs";
 import { ensureStore, listEvents, saveEvent, removeEvent } from "./event-store.mjs";
 import { handleTimeChange } from "./event-trigger.mjs";
+import { makeHelpers } from "./api-helpers.mjs";
+import { advance } from "./time-controls.mjs";
 import { loadWorldCalendars, saveCalendar, deleteCalendar, duplicateCalendar } from "./custom-calendars.mjs";
 
 const ID = "calendry";
@@ -36,6 +38,8 @@ Hooks.once("init", () => {
   /** @type {any} */ (game.modules.get(ID)).api = {
     registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, CalendarManagerApp, CalendarEditorApp, TemplatePickerApp, realtimeStatus,
     events: { list: listEvents, save: saveEvent, remove: removeEvent },
+    ...makeHelpers({ getCalendar: () => game.time.calendar, now: () => game.time.worldTime, localize: s => game.i18n.localize(s) }),
+    advance,
     calendars: {
       save: (config, id) => saveCalendar(registry, config, id),
       remove: id => deleteCalendar(registry, id),
