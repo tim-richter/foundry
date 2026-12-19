@@ -1,12 +1,16 @@
 // @ts-check
 // Everything that changes world time lives here, so permissions and rules are in one place.
 import { parseSetDate, unitSeconds } from "./view-model.mjs";
+import { mayChangeTime } from "./time-relay.mjs";
+import { requestAdvance } from "./relay.mjs";
 import { setDateFormHtml } from "./set-date-form.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 
 /** Only GMs can write world time: core stores it in a world setting that players can't update. */
-export const canControlTime = () => !!game.user?.isGM;
+export const isGM = () => !!game.user?.isGM;
+/** The quick step buttons: GMs, and whoever the "who may change the time" setting lets in (through the GM's client). */
+export const canControlTime = () => isGM() || mayChangeTime(game.user?.role, Number(game.settings.get("calendry", "timeControlRole")));
 
 /**
  * Move world time by `amount` of `unit` (negative = back).
@@ -17,7 +21,8 @@ export async function advance(amount, unit) {
   if (!canControlTime()) return;
   const seconds = unitSeconds(game.time.calendar.days)[unit] * amount;
   if (!Number.isFinite(seconds) || seconds === 0) return;
-  await game.time.advance(seconds);
+  if (isGM()) await game.time.advance(seconds);
+  else await requestAdvance(seconds);
 }
 
 /** Jump to a date, keeping the current time of day unless one is given. */
@@ -31,7 +36,7 @@ export async function setToDate({ year, month, day, hour, minute }) {
 
 /** Dialog for typing in an exact date and time. */
 export async function promptSetDate() {
-  if (!canControlTime()) return;
+  if (!isGM()) return;
   const cal = game.time.calendar;
   const content = setDateFormHtml(cal, game.time.components, key => game.i18n.localize(key));
   const data = await DialogV2.prompt({

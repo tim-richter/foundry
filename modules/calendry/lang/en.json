@@ -22,7 +22,15 @@
       "hour": "hours",
       "day": "days"
     },
+    "Relay": {
+      "NoGM": "No Game Master is connected, so the time can't be changed right now."
+    },
     "Settings": {
+      "TimeControlRole": "Who may change the time",
+      "TimeControlRoleHint": "The Game Master always can. Others get step buttons (up to one day at a time) that ask the Game Master's client to do it, so a Game Master has to be connected.",
+      "RoleGM": "Game Master only",
+      "RoleAssistant": "Assistant Game Masters and the Game Master",
+      "RoleTrusted": "Trusted players, assistants and the Game Master",
       "SecondsPerRound": "Seconds per combat round",
       "SecondsPerRoundHint": "How much world time passes each time combat moves to a new round (6 for a usual round). 0 turns it off. Rewinding combat winds the time back. Needs a reload.",
       "SecondsPerTurn": "Seconds per combat turn",

@@ -1,4 +1,5 @@
 // @ts-check
+import { startRelay } from "./relay.mjs";
 import { createCalendarClass } from "./calendar-data.mjs";
 import { CalendarRegistry } from "./registry.mjs";
 import { makeCheck, loadBundled, loadUserFiles, collectFromModules } from "./loader.mjs";
@@ -79,6 +80,7 @@ const redraw = () => {
 };
 
 Hooks.once("ready", async () => {
+  startRelay();
   await ready;
   await refreshHud();
   startRealtime();

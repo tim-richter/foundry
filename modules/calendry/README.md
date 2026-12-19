@@ -115,6 +115,10 @@ Calendry reuses core's `updateWorldTime` hook and `game.time`. It adds only:
 
 `eventOccurs` and `moonPhase` fire only for forward movement, and not for jumps longer than 20,000 days, so a big jump doesn't set off thousands of them.
 
+## Letting players move the time
+
+World setting **Who may change the time** (default: Game Master only). Set to assistants or trusted players and they get the step buttons (±10 min, ±1 hour, ±1 day) on the date bar. Their clicks go over a socket to the active GM's client, which checks their role, caps each request at one day and moves the time; if no GM is connected they are told so. They don't get Set date, real-time controls or custom amounts. The socket doesn't say who sent a message, so the GM side trusts the user id in the request and checks that user's role and that they are connected: fine for a table of friends, not a defence against a hostile player with a modified client. Needs a relaunch of Foundry after updating the module (the manifest gained `socket`).
+
 ## Combat time
 
 Two world settings, **Seconds per combat round** and **Seconds per combat turn** (both 0 = off), fill core's `CONFIG.time.roundTime` and `turnTime`. Core then advances world time as combat moves on, and winds it back when you step back. A reload is needed after changing them.

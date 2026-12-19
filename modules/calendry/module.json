@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "authors": [{ "name": "Tim" }],
   "compatibility": { "minimum": "14", "verified": "14.371" },
+  "socket": true,
   "esmodules": ["scripts/main.mjs"],
   "styles": ["styles/calendry.css"],
   "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }]

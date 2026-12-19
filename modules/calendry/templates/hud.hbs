@@ -9,7 +9,7 @@
     </button>
     {{#if moons.length}}<span class="cal-moons">{{#each moons}}<span class="cal-moon-wrap" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}</span>{{/if}}
     <span class="cal-time">{{moment.timeText}}</span>
-    {{#if canControl}}
+    {{#if isGM}}
       <button type="button" class="cal-icon cal-play {{#if realtime.ticking}}ticking{{else if realtime.running}}waiting{{/if}}" data-action="toggleRealtime"
         data-tooltip="{{#if realtime.running}}CALENDRY.PauseRealtime{{else}}CALENDRY.StartRealtime{{/if}}"><i class="fa-solid {{#if realtime.running}}fa-pause{{else}}fa-play{{/if}}"></i></button>
     {{else if realtime.ticking}}
@@ -29,6 +29,7 @@
         <button type="button" data-action="advance" data-sign="1" data-amount="1" data-unit="hour">+1h</button>
         <button type="button" data-action="advance" data-sign="1" data-amount="1" data-unit="day">+1d</button>
       </div>
+      {{#if isGM}}
       <div class="cal-custom">
         <button type="button" data-action="advanceCustom" data-sign="-1" data-tooltip="CALENDRY.Back">−</button>
         <input type="number" name="amount" min="1" step="1" value="1">
@@ -44,6 +45,7 @@
           {{#each realtime.rates}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
         </select>
       </div>
+      {{/if}}
     </div>
   {{/if}}{{/if}}
 </div>

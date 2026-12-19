@@ -2,7 +2,7 @@
 import { MODULE_ID } from "./settings.mjs";
 import { state } from "./state.mjs";
 import { buildCalendarContext } from "./calendar-context.mjs";
-import { canControlTime, setToDate } from "./time-controls.mjs";
+import { isGM, setToDate } from "./time-controls.mjs";
 import { listEvents } from "./event-store.mjs";
 import { promptEvent, confirmDelete } from "./event-dialog.mjs";
 import { CalendarManagerApp } from "./manager-app.mjs";
@@ -45,7 +45,7 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
       },
       jumpHere: function () {
         const s = this.#selected, c = game.time.components;
-        if (!s || !canControlTime()) return;
+        if (!s || !isGM()) return;
         return setToDate({ year: s.year, month: s.month, day: s.dayOfMonth + 1, hour: c.hour, minute: c.minute });
       },
       addEvent: function () { return promptEvent({ at: this.#selected ?? undefined }); },
@@ -75,7 +75,7 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const cal = game.time.calendar;
     const ctx = buildCalendarContext({
       cal, calendarId: state.id ?? "", worldTime: game.time.worldTime, now: game.time.components,
-      stored: listEvents(), at: this.#at, selected: this.#selected, canEdit: canControlTime(),
+      stored: listEvents(), at: this.#at, selected: this.#selected, canEdit: isGM(),
       localize: s => game.i18n.localize(s), format: (k, d) => game.i18n.format(k, d)
     });
     this.#view = ctx.view;

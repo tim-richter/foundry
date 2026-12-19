@@ -11,6 +11,13 @@ export function registerSettings() {
     name: "CALENDRY.Settings.ShowToPlayers", hint: "CALENDRY.Settings.ShowToPlayersHint",
     scope: "world", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("visibility"))
   });
+  // Who may move the time. GMs always can; others ask the active GM's client, one day at most per request.
+  reg("timeControlRole", {
+    name: "CALENDRY.Settings.TimeControlRole", hint: "CALENDRY.Settings.TimeControlRoleHint",
+    scope: "world", config: true, type: Number, default: 4,
+    choices: { 4: "CALENDRY.Settings.RoleGM", 3: "CALENDRY.Settings.RoleAssistant", 2: "CALENDRY.Settings.RoleTrusted" },
+    onChange: () => events.dispatchEvent(new Event("layout"))
+  });
   // Combat time: core advances world time by CONFIG.time.roundTime per round and turnTime per turn (and back again when
   // rewinding). Both default to 0 (off) in core. Applied at setup, so changing them takes a reload.
   reg("secondsPerRound", {
