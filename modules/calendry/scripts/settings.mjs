@@ -11,6 +11,16 @@ export function registerSettings() {
     name: "CALENDRY.Settings.ShowToPlayers", hint: "CALENDRY.Settings.ShowToPlayersHint",
     scope: "world", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("visibility"))
   });
+  // Combat time: core advances world time by CONFIG.time.roundTime per round and turnTime per turn (and back again when
+  // rewinding). Both default to 0 (off) in core. Applied at setup, so changing them takes a reload.
+  reg("secondsPerRound", {
+    name: "CALENDRY.Settings.SecondsPerRound", hint: "CALENDRY.Settings.SecondsPerRoundHint",
+    scope: "world", config: true, type: new foundry.data.fields.NumberField({ required: true, nonnegative: true, integer: true, initial: 0 }), default: 0, requiresReload: true
+  });
+  reg("secondsPerTurn", {
+    name: "CALENDRY.Settings.SecondsPerTurn", hint: "CALENDRY.Settings.SecondsPerTurnHint",
+    scope: "world", config: true, type: new foundry.data.fields.NumberField({ required: true, nonnegative: true, integer: true, initial: 0 }), default: 0, requiresReload: true
+  });
   // Real-time advancement. World-scoped so every client shows the same state; only the active GM ticks.
   reg("realtimeRunning", {
     scope: "world", config: false, type: Boolean, default: false,

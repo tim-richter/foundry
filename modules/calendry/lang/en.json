@@ -23,6 +23,10 @@
       "day": "days"
     },
     "Settings": {
+      "SecondsPerRound": "Seconds per combat round",
+      "SecondsPerRoundHint": "How much world time passes each time combat moves to a new round (6 for a usual round). 0 turns it off. Rewinding combat winds the time back. Needs a reload.",
+      "SecondsPerTurn": "Seconds per combat turn",
+      "SecondsPerTurnHint": "Optional extra world time for every turn within a round. 0 turns it off. Needs a reload.",
       "ShowToPlayers": "Show the date bar to players",
       "ShowToPlayersHint": "When off, only the GM sees the date bar.",
       "HudVisible": "Show the date bar",

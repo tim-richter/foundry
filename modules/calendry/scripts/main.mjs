@@ -59,6 +59,9 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("setup", () => {
+  // Combat time (0 leaves core's behavior alone).
+  CONFIG.time.roundTime = Number(game.settings.get(ID, "secondsPerRound")) || 0;
+  CONFIG.time.turnTime = Number(game.settings.get(ID, "secondsPerTurn")) || 0;
   applyActiveCalendar().catch(err => {
     console.error(`${ID} | could not apply the active calendar; core's default stays in place`, err);
   }).finally(() => resolveReady());

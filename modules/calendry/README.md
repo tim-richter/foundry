@@ -115,6 +115,10 @@ Calendry reuses core's `updateWorldTime` hook and `game.time`. It adds only:
 
 `eventOccurs` and `moonPhase` fire only for forward movement, and not for jumps longer than 20,000 days, so a big jump doesn't set off thousands of them.
 
+## Combat time
+
+Two world settings, **Seconds per combat round** and **Seconds per combat turn** (both 0 = off), fill core's `CONFIG.time.roundTime` and `turnTime`. Core then advances world time as combat moves on, and winds it back when you step back. A reload is needed after changing them.
+
 ## Importing from Simple Calendar
 
 In the Calendars window, **Import JSON** also accepts a Simple Calendar calendar (the object `SimpleCalendar.api.getCurrentCalendar()` returns). Months, weekdays, leap rule, clock, date formats, year prefix/postfix, seasons and moons are converted; anything inexact (seasons rounded to whole months, moon phases approximate, rest days, year names, notes, the current date) is listed as a warning in the console, and the result opens in the editor so you can check it before saving. Simple Calendar documents no export file, so this reads its calendar data shape and has not been tried against a real export.
