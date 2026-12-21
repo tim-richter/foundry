@@ -4,6 +4,7 @@
 // Simple Calendar documents no export file, only the CalendarData object (what `SimpleCalendar.api.getCurrentCalendar()`
 // returns and `configureCalendar` accepts), so that is what is read. Whatever can't be carried over exactly still imports,
 // with a warning saying what to check.
+import { hoursText } from "./daylight.mjs";
 import { blankDraft, fromDraft, validateDraft, hasErrors, parseImport } from "./editor-model.mjs";
 import { createMath } from "./math/calendar-math.mjs";
 import { toMathDef } from "./calendar-data.mjs";
@@ -83,7 +84,13 @@ export function convertSimpleCalendar(sc) {
   d.seasons = seasons.map((x, k) => {
     const next = seasons[(k + 1) % seasons.length];
     const end = seasons.length === 1 ? (x.month + n - 1) % n : (next.month === x.month ? x.month : (next.month - 1 + n) % n);
-    return { name: text(x.s.name) || `Season ${k + 1}`, from: x.month + 1, to: end + 1 };
+    // Simple Calendar gives sunrise and sunset in seconds after midnight; 0 and 0 means it was never set.
+    const perHour = d.clock.minutes * d.clock.seconds;
+    const rise = Number(x.s.sunriseTime), set = Number(x.s.sunsetTime);
+    const daylight = Number.isFinite(rise) && Number.isFinite(set) && rise >= 0 && set > rise && set <= d.clock.hours * perHour
+      ? { sunrise: hoursText(rise / perHour, d.clock.minutes), sunset: hoursText(set / perHour, d.clock.minutes) }
+      : { sunrise: "", sunset: "" };
+    return { name: text(x.s.name) || `Season ${k + 1}`, from: x.month + 1, to: end + 1, ...daylight };
   });
   if (seasons.some(x => x.day > 1)) warnings.push("Seasons are rounded to whole months: a season that starts part-way through a month starts at the beginning of that month.");
   if ((sc.seasons ?? []).length !== seasons.length) warnings.push("Some seasons start in a month that doesn't exist here and were skipped.");

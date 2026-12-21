@@ -1,8 +1,15 @@
 // @ts-check
 export const MODULE_ID = "calendry";
 
-export function registerSettings() {
+/** @param {typeof foundry.applications.api.ApplicationV2 & { instance: any }} ManagerApp */
+export function registerSettings(ManagerApp) {
   const reg = (key, data) => game.settings.register(MODULE_ID, key, data);
+  // The settings page builds a fresh app per click; hand it the one manager window instead of a duplicate.
+  game.settings.registerMenu(MODULE_ID, "manager", {
+    name: "CALENDRY.Manager.Title", label: "CALENDRY.Settings.ManagerOpen", hint: "CALENDRY.Settings.ManagerHint",
+    icon: "fa-solid fa-pen-ruler", restricted: true,
+    type: class extends ManagerApp { constructor() { return ManagerApp.instance; } }
+  });
   // World: the active calendar (set through api.setActiveCalendar) and who sees the date bar.
   // The calendars this world made itself in the editor: { "world:my-calendar": <calendar config> }.
   reg("customCalendars", { scope: "world", config: false, type: Object, default: {} });
@@ -17,6 +24,17 @@ export function registerSettings() {
     scope: "world", config: true, type: Number, default: 4,
     choices: { 4: "CALENDRY.Settings.RoleGM", 3: "CALENDRY.Settings.RoleAssistant", 2: "CALENDRY.Settings.RoleTrusted" },
     onChange: () => events.dispatchEvent(new Event("layout"))
+  });
+  // A chat card when the date moves forward: date, season, festival, sunrise and sunset, moons, the day's events.
+  reg("dayCard", {
+    name: "CALENDRY.Settings.DayCard", hint: "CALENDRY.Settings.DayCardHint",
+    scope: "world", config: true, type: String, default: "all",
+    choices: { all: "CALENDRY.Settings.DayCardAll", gm: "CALENDRY.Settings.DayCardGM", off: "CALENDRY.Settings.DayCardOff" }
+  });
+  // Players may add their own events (private, or shared with everyone). Saved through the active GM's client.
+  reg("playerEvents", {
+    name: "CALENDRY.Settings.PlayerEvents", hint: "CALENDRY.Settings.PlayerEventsHint",
+    scope: "world", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("layout"))
   });
   // Combat time: core advances world time by CONFIG.time.roundTime per round and turnTime per turn (and back again when
   // rewinding). Both default to 0 (off) in core. Applied at setup, so changing them takes a reload.
@@ -45,6 +63,10 @@ export function registerSettings() {
   });
   reg("showMoons", {
     name: "CALENDRY.Settings.ShowMoons", hint: "CALENDRY.Settings.ShowMoonsHint",
+    scope: "client", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("layout"))
+  });
+  reg("showSky", {
+    name: "CALENDRY.Settings.ShowSky", hint: "CALENDRY.Settings.ShowSkyHint",
     scope: "client", config: true, type: Boolean, default: true, onChange: () => events.dispatchEvent(new Event("layout"))
   });
   reg("hudPosition", { scope: "client", config: false, type: Object, default: null });

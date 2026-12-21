@@ -55,6 +55,11 @@ export function createCalendarClass() {
             offsetDays: new fields.NumberField({ required: true, nullable: false, initial: 0 }),
             color: new fields.StringField({ required: true, blank: false, initial: DEFAULT_COLOR })
           })),
+          // Sunrise and sunset per season, in the calendar's hours; same order as seasons.values. See daylight.mjs.
+          seasonDaylight: new fields.ArrayField(new fields.SchemaField({
+            sunrise: new fields.NumberField({ required: false, nullable: true, initial: null, min: 0 }),
+            sunset: new fields.NumberField({ required: false, nullable: true, initial: null, min: 0 })
+          }), { required: false }),
           // Display formats (Simple Calendar style tokens, see format.mjs). Empty means the default.
           formats: new fields.SchemaField({
             date: new fields.StringField({ required: false, blank: true, initial: "" }),

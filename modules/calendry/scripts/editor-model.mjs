@@ -7,6 +7,7 @@
 import { createMath, validate } from "./math/calendar-math.mjs";
 import { toMathDef } from "./calendar-data.mjs";
 import { DEFAULT_COLOR, validateMoons } from "./moons.mjs";
+import { hoursText, parseHours } from "./daylight.mjs";
 
 /**
  * @typedef {object} Draft
@@ -17,7 +18,8 @@ import { DEFAULT_COLOR, validateMoons } from "./moons.mjs";
  * @property {{name:string, abbreviation:string}[]} weekdays
  * @property {{name:string, abbreviation:string, days:number, leapDays:number|null, intercalary:boolean}[]} months
  * @property {{enabled:boolean, start:number, rules:number[]}} leap
- * @property {{name:string, from:number, to:number}[]} seasons   `from`/`to` are month positions, starting at 1.
+ * @property {{name:string, from:number, to:number, sunrise:string, sunset:string}[]} seasons   `from`/`to` are month
+ *   positions, starting at 1. `sunrise`/`sunset` are times like "6:30", or blank for the default.
  * @property {{name:string, cycleDays:number, offsetDays:number, color:string}[]} moons
  */
 
@@ -54,7 +56,11 @@ export function toDraft(config) {
       name: m.name ?? "", abbreviation: m.abbreviation ?? "", days: m.days, leapDays: m.leapDays ?? null, intercalary: inter.has(m.ordinal)
     })),
     leap: leap ? { enabled: true, start: leap.start, rules: [...leap.rules] } : { enabled: false, start: 0, rules: [4] },
-    seasons: (c.seasons?.values ?? []).map(s => ({ name: s.name ?? "", from: s.monthStart, to: s.monthEnd })),
+    seasons: (c.seasons?.values ?? []).map((s, i) => {
+      const t = c.calendry?.seasonDaylight?.[i];
+      const mph = num(c.days?.minutesPerHour, 60);
+      return { name: s.name ?? "", from: s.monthStart, to: s.monthEnd, sunrise: hoursText(t?.sunrise ?? NaN, mph), sunset: hoursText(t?.sunset ?? NaN, mph) };
+    }),
     moons: (c.calendry?.moons ?? []).map(m => ({ name: m.name ?? "", cycleDays: m.cycleDays, offsetDays: m.offsetDays ?? 0, color: m.color ?? DEFAULT_COLOR }))
   };
 }
@@ -81,6 +87,10 @@ export function fromDraft(d) {
       intercalary: d.months.flatMap((m, i) => (m.intercalary ? [i + 1] : [])),
       ...(leapOn ? { leap: { start: d.leap.start, rules: [...d.leap.rules] } } : {}),
       ...(Object.values(d.formats).some(v => v) ? { formats: { ...d.formats } } : {}),
+      ...(d.seasons.some(s => s.sunrise || s.sunset) ? { seasonDaylight: d.seasons.map(s => {
+        const sunrise = parseHours(s.sunrise, d.clock.minutes), sunset = parseHours(s.sunset, d.clock.minutes);
+        return Number.isFinite(sunrise) && Number.isFinite(sunset) ? { sunrise, sunset } : { sunrise: null, sunset: null };
+      }) } : {}),
       moons: d.moons.map(m => ({ name: m.name, cycleDays: m.cycleDays, offsetDays: m.offsetDays, color: m.color }))
     }
   };
@@ -147,6 +157,13 @@ export function validateDraft(d) {
     for (const k of ["from", "to"]) {
       if (!isInt(s[k]) || s[k] < 1 || s[k] > d.months.length) err(`seasons.${i}.${k}`, `${s.name?.trim() || `Season ${i + 1}`}: pick a month between 1 and ${d.months.length}.`);
     }
+    const label = s.name?.trim() || `Season ${i + 1}`;
+    const rise = parseHours(s.sunrise, d.clock.minutes), set = parseHours(s.sunset, d.clock.minutes);
+    if ((rise === null) !== (set === null)) err(`seasons.${i}.${rise === null ? "sunrise" : "sunset"}`, `${label}: give both sunrise and sunset, or neither.`);
+    for (const [k, v] of [["sunrise", rise], ["sunset", set]]) {
+      if (v !== null && !(Number.isFinite(v) && v >= 0 && v <= d.clock.hours)) err(`seasons.${i}.${k}`, `${label}: ${k} must be a time like 6:30, between 0:00 and ${d.clock.hours}:00.`);
+    }
+    if (Number.isFinite(rise) && Number.isFinite(set) && rise !== null && set !== null && rise >= set) err(`seasons.${i}.sunset`, `${label}: sunset must come after sunrise.`);
   });
 
   validateMoons(d.moons).forEach((message, i) => err(`moons`, message[0].toUpperCase() + message.slice(1) + "."));
@@ -206,7 +223,7 @@ export function setField(draft, path, raw) {
 const LISTS = {
   weekdays: () => ({ name: "", abbreviation: "" }),
   months: () => ({ name: "", abbreviation: "", days: 30, leapDays: null, intercalary: false }),
-  seasons: d => ({ name: "", from: 1, to: Math.max(1, d.months.length) }),
+  seasons: d => ({ name: "", from: 1, to: Math.max(1, d.months.length), sunrise: "", sunset: "" }),
   moons: () => ({ name: "", cycleDays: 29.5, offsetDays: 0, color: DEFAULT_COLOR })
 };
 

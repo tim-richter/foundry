@@ -177,3 +177,34 @@ describe("import and export", () => {
     expect(parseImport(JSON.stringify(bad)).error).toMatch(/January: days must be a whole number/);
   });
 });
+
+describe("season sunrise and sunset", () => {
+  const withSeasons = (rows) => { const d = blankDraft(); d.seasons = rows.map(([name, from, to, sunrise, sunset]) => ({ name, from, to, sunrise, sunset })); return d; };
+  it("round-trips through the config in the calendar's hours", () => {
+    const d = withSeasons([["Summer", 4, 9, "5:00", "20:30"], ["Winter", 10, 3, "7:45", "16:15"]]);
+    const config = fromDraft(d);
+    expect(config.calendry.seasonDaylight).toEqual([{ sunrise: 5, sunset: 20.5 }, { sunrise: 7.75, sunset: 16.25 }]);
+    expect(toDraft(config).seasons.map(s => [s.sunrise, s.sunset])).toEqual([["5:00", "20:30"], ["7:45", "16:15"]]);
+  });
+  it("leaves the block out when no season has times, and keeps blanks blank", () => {
+    expect(fromDraft(withSeasons([["All", 1, 12, "", ""]])).calendry.seasonDaylight).toBe(undefined);
+    const mixed = fromDraft(withSeasons([["A", 1, 6, "6:00", "18:00"], ["B", 7, 12, "", ""]]));
+    expect(mixed.calendry.seasonDaylight[1]).toEqual({ sunrise: null, sunset: null });
+    expect(toDraft(mixed).seasons[1].sunrise).toBe("");
+  });
+  it("bundled calendars keep their times through the editor", () => {
+    const cal = load("gregorian");
+    expect(fromDraft(toDraft(cal)).calendry.seasonDaylight).toEqual(cal.calendry.seasonDaylight);
+  });
+  it("needs both or neither, real times, and sunset after sunrise", () => {
+    expect(paths(withSeasons([["A", 1, 12, "6:00", ""]]))).toEqual(["seasons.0.sunset"]);
+    expect(paths(withSeasons([["A", 1, 12, "dawn", "18:00"]]))).toEqual(["seasons.0.sunrise"]);
+    expect(paths(withSeasons([["A", 1, 12, "6:00", "25:00"]]))).toEqual(["seasons.0.sunset"]);
+    expect(paths(withSeasons([["A", 1, 12, "18:00", "6:00"]]))).toEqual(["seasons.0.sunset"]);
+    expect(paths(withSeasons([["A", 1, 12, "6:00", "18:00"]]))).toEqual([]);
+  });
+  it("new season rows start blank", () => {
+    const d = blankDraft(); addRow(d, "seasons");
+    expect([d.seasons[0].sunrise, d.seasons[0].sunset]).toEqual(["", ""]);
+  });
+});

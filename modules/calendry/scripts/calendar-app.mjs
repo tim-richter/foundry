@@ -3,9 +3,10 @@ import { MODULE_ID } from "./settings.mjs";
 import { state } from "./state.mjs";
 import { buildCalendarContext } from "./calendar-context.mjs";
 import { isGM, setToDate } from "./time-controls.mjs";
-import { listEvents } from "./event-store.mjs";
+import { listEvents, canAddEvents } from "./event-store.mjs";
 import { promptEvent, confirmDelete } from "./event-dialog.mjs";
 import { CalendarManagerApp } from "./manager-app.mjs";
+import { dateLinkText } from "./date-link.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -23,6 +24,14 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const app = this.instance;
     app.#at = at ?? null;
     app.#selected = null;
+    return app.render({ force: true });
+  }
+
+  /** Open the window with one day selected (0-based `month` and `dayOfMonth`), as date links do. */
+  static showDay(day) {
+    const app = this.instance;
+    app.#at = { year: day.year, month: day.month };
+    app.#selected = { ...day };
     return app.render({ force: true });
   }
 
@@ -47,6 +56,13 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
         const s = this.#selected, c = game.time.components;
         if (!s || !isGM()) return;
         return setToDate({ year: s.year, month: s.month, day: s.dayOfMonth + 1, hour: c.hour, minute: c.minute });
+      },
+      copyLink: async function () {
+        const c = game.time.components;
+        const day = this.#selected ?? { year: c.year, month: c.month, dayOfMonth: c.dayOfMonth };
+        const text = dateLinkText(day, this.element.querySelector(".cal-day header strong")?.textContent?.trim());
+        await game.clipboard.copyPlainText(text);
+        ui.notifications.info(game.i18n.format("CALENDRY.Link.Copied", { text }));
       },
       addEvent: function () { return promptEvent({ at: this.#selected ?? undefined }); },
       editEvent: function (_e, t) { const s = this.#stored(t); if (s) return promptEvent({ stored: s }); },
@@ -75,7 +91,7 @@ export class CalendarApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const cal = game.time.calendar;
     const ctx = buildCalendarContext({
       cal, calendarId: state.id ?? "", worldTime: game.time.worldTime, now: game.time.components,
-      stored: listEvents(), at: this.#at, selected: this.#selected, canEdit: isGM(),
+      stored: listEvents(), at: this.#at, selected: this.#selected, canEdit: isGM(), canAdd: canAddEvents(),
       localize: s => game.i18n.localize(s), format: (k, d) => game.i18n.format(k, d)
     });
     this.#view = ctx.view;

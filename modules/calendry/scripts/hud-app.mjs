@@ -1,7 +1,9 @@
 // @ts-check
 import { MODULE_ID, getSetting, setSetting, events } from "./settings.mjs";
 import { describeMoment, unitSeconds } from "./view-model.mjs";
-import { moonBadges } from "./moons.mjs";
+import { moonBadges, moonsAt } from "./moons.mjs";
+import { skySvg, skyState, durationText, dayFraction } from "./sky.mjs";
+import { daylightFor } from "./daylight.mjs";
 import { advance, canControlTime, isGM, promptSetDate } from "./time-controls.mjs";
 import { CalendarApp } from "./calendar-app.mjs";
 import { RATES } from "./ticker.mjs";
@@ -49,6 +51,7 @@ export class HudApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const cal = game.time.calendar;
     const moment = describeMoment(cal, game.time.components, s => game.i18n.localize(s));
     return {
+      sky: getSetting("showSky") ? this.#sky(cal) : null,
       moons: getSetting("showMoons")
         ? moonBadges(cal.calendry?.moons, game.time.worldTime, unitSeconds(cal.days).day, s => game.i18n.localize(s))
         : [],
@@ -63,6 +66,20 @@ export class HudApp extends HandlebarsApplicationMixin(ApplicationV2) {
           value, label: game.i18n.localize(`CALENDRY.Rate.${value}`), selected: value === getSetting("realtimeRate")
         }))
       }
+    };
+  }
+
+  /** The sky arc and its tooltip ("Dusk · Sunset in 40m"). */
+  #sky(cal) {
+    const units = unitSeconds(cal.days);
+    const f = dayFraction(game.time.components, units);
+    const daylight = daylightFor(cal, game.time.components);
+    const first = moonsAt(cal.calendry?.moons ?? [], game.time.worldTime, units.day)[0];
+    const state = skyState(f, daylight);
+    const when = game.i18n.format(`CALENDRY.Sky.${state.next === "sunset" ? "SunsetIn" : "SunriseIn"}`, { time: durationText(state.until * units.day, units) });
+    return {
+      svg: skySvg(f, { daylight, moon: first ? { fraction: first.fraction, color: first.color } : null }),
+      tooltip: `${game.i18n.localize(`CALENDRY.Sky.Period.${state.period}`)} · ${when}`
     };
   }
 

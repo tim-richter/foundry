@@ -135,6 +135,24 @@
   "calendry": {
     "schemaVersion": 1,
     "intercalary": [],
-    "moons": []
+    "moons": [],
+    "seasonDaylight": [
+      {
+        "sunrise": 6.0,
+        "sunset": 18.5
+      },
+      {
+        "sunrise": 5.0,
+        "sunset": 20.5
+      },
+      {
+        "sunrise": 6.5,
+        "sunset": 18.0
+      },
+      {
+        "sunrise": 7.75,
+        "sunset": 16.5
+      }
+    ]
   }
 }

@@ -1,13 +1,110 @@
-/* ---- Calendry: dark theme, matching Jukebox (scoped to .calendry) ---- */
+/* ---- Calendry: dark theme, matching Jukebox (scoped to .calendry) ----
+   One set of tokens and shared primitives (fields, labels, buttons, checkboxes, panels) that every view uses;
+   the per-view sections below only lay things out. */
 .calendry {
   --cal-bg: #14151c; --cal-card: rgba(255,255,255,.06); --cal-line: rgba(255,255,255,.1);
-  --cal-text: #eceef5; --cal-dim: #8b8fa3; --cal-accent: #f59e0b; --cal-accent2: #ef4444;
+  --cal-text: #eceef5; --cal-dim: #8b8fa3; --cal-accent: #f59e0b; --cal-accent2: #ef4444; --cal-good: #34d399;
+  --cal-grad: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2));
+  --cal-ring: 0 0 0 2px rgba(245,158,11,.3);
+  --cal-menu: #1c1d26;
   color: var(--cal-text);
 }
 .calendry .dim { color: var(--cal-dim); }
+.calendry .hint { font-size: .75rem; margin: 0; }
 /* Not the window-header controls: they carry their Font Awesome class on the button itself. */
-.calendry .window-content button, .calendry .window-content select, .calendry .window-content input,
-.calendry .cal-hud button, .calendry .cal-hud select, .calendry .cal-hud input { font-family: inherit; }
+.calendry .window-content :is(button, select, input, textarea),
+.calendry .cal-hud :is(button, select, input) { font-family: inherit; }
+.calendry :is(h3, h4) { font-family: inherit; }
+
+/* ---- shared: section labels (field captions, list headers, panel titles) ---- */
+.calendry .cal-label, .calendry .cal-field > span, .calendry .cal-list-head,
+.calendry :is(.cal-eventform, .cal-setdate) :is(label, .f-colors, .f-until, .f-time) > span,
+.calendry .cal-panel h3, .calendry .cal-upcoming h4 {
+  margin: 0; border: 0; font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim);
+}
+
+/* ---- shared: fields ---- */
+.calendry .window-content :is(input[type=text], input[type=number], select, textarea),
+.calendry .cal-hud :is(input, select) {
+  box-sizing: border-box; height: 28px; padding: 0 8px; background: var(--cal-card); color: var(--cal-text);
+  border: 1px solid var(--cal-line); border-radius: 6px; box-shadow: none; font-size: .85rem; color-scheme: dark;
+}
+.calendry .window-content textarea { height: auto; padding: 6px 8px; resize: vertical; line-height: 1.4; }
+.calendry .window-content input[type=number] { font-variant-numeric: tabular-nums; }
+/* short number boxes (dialogs, table rows) read best centred; wide ones stay left-aligned like text */
+.calendry :is(.cal-setdate, .cal-eventform, .cal-list-row) input[type=number] { text-align: center; }
+.calendry .window-content :is(input, select, textarea):focus,
+.calendry .cal-hud :is(input, select):focus { outline: none; border-color: var(--cal-accent); box-shadow: var(--cal-ring); }
+.calendry .window-content :is(input, select, textarea):disabled { opacity: .4; }
+.calendry .window-content :is(input, select).invalid { border-color: var(--cal-accent2); background: rgba(239,68,68,.12); }
+.calendry input[type=color] { width: 36px; height: 28px; padding: 2px; border: 1px solid var(--cal-line); border-radius: 6px; background: var(--cal-card); cursor: pointer; }
+/* the open list of a dropdown is drawn by the browser, so give it a dark background of its own */
+.calendry select { color-scheme: dark; }
+.calendry select option, .calendry select optgroup { background-color: var(--cal-menu); color: var(--cal-text); }
+.calendry select option:checked { background-color: #3a2f12; color: #fff; }
+.calendry select option:disabled { color: var(--cal-dim); }
+
+/* checkboxes: the browser's dark one vanishes on a dark card, so draw our own */
+.calendry input[type=checkbox] {
+  appearance: none; flex: none; width: 16px; height: 16px; margin: 0; position: relative; cursor: pointer;
+  display: inline-grid; place-content: center; background: var(--cal-card); border: 1px solid rgba(255,255,255,.35); border-radius: 4px;
+}
+/* Foundry draws its own box as a Font Awesome glyph in ::before; ours replaces it. */
+.calendry input[type=checkbox]::before { content: none; }
+.calendry input[type=checkbox]:checked { background: var(--cal-accent); border-color: var(--cal-accent); }
+.calendry input[type=checkbox]:checked::after {
+  content: ""; width: 4px; height: 8px; border: solid var(--cal-bg); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px);
+}
+.calendry input[type=checkbox]:focus-visible { outline: 2px solid var(--cal-accent); outline-offset: 2px; }
+
+/* ---- shared: buttons ----
+   .cal-icon: round, borderless icon button.  Plain buttons in the lists below: the secondary look.
+   .primary (and a dialog's OK): the accent gradient. */
+.calendry .cal-icon {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; line-height: 1; border-radius: 50%;
+  background: transparent; border: 0; box-shadow: none; color: var(--cal-dim); cursor: pointer;
+}
+.calendry .cal-icon:hover { background: var(--cal-card); color: var(--cal-text); }
+.calendry .cal-icon.on { color: var(--cal-accent); }
+.calendry .cal-icon.sm { width: 24px; height: 24px; font-size: .72rem; }
+
+.calendry :is(.cal-quick, .cal-custom, .cal-month-foot, .cal-day-actions, .cal-editor-buttons, .cal-template-actions) button,
+.calendry .cal-add, .calendry-dialog .form-footer button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px;
+  background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px; box-shadow: none;
+  color: var(--cal-text); font-size: .8rem; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.calendry :is(.cal-quick, .cal-custom, .cal-month-foot, .cal-day-actions, .cal-editor-buttons, .cal-template-actions) button:hover,
+.calendry .cal-add:hover, .calendry-dialog .form-footer button:hover { border-color: var(--cal-accent); background: var(--cal-card); color: var(--cal-text); }
+.calendry button.primary,
+.calendry-dialog .form-footer button:is([data-action=ok], [data-action=yes], [type=submit]:not([data-action])) {
+  background: var(--cal-grad); border-color: transparent; color: #fff; font-weight: 600;
+}
+.calendry button.primary:hover,
+.calendry-dialog .form-footer button:is([data-action=ok], [data-action=yes], [type=submit]:not([data-action])):hover {
+  background: var(--cal-grad); border-color: transparent; color: #fff; filter: brightness(1.1);
+}
+.calendry .cal-add { align-self: flex-start; border-style: dashed; }
+.calendry .cal-icon[disabled], .calendry button[disabled] { opacity: .35; cursor: default; pointer-events: none; }
+/* Foundry rings a focused or .active button with its own outline; use ours, and only for the keyboard. */
+.calendry .window-content button:focus, .calendry .cal-hud button:focus, .calendry button.active { outline: none; box-shadow: none; }
+.calendry .window-content button:focus-visible, .calendry .cal-hud button:focus-visible { outline: 2px solid var(--cal-accent); outline-offset: 1px; }
+
+/* ---- shared: panels and pills ---- */
+.calendry .cal-panel { display: flex; flex-direction: column; gap: 6px; padding: 10px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 10px; }
+.calendry .cal-kind, .calendry .cal-template-facts span {
+  font-size: .65rem; padding: 1px 7px; border-radius: 8px; background: rgba(255,255,255,.08); color: var(--cal-dim); white-space: nowrap;
+}
+.calendry .cal-kind { text-transform: uppercase; letter-spacing: .06em; }
+.calendry .cal-kind.current { background: var(--cal-accent); color: var(--cal-bg); }
+.calendry .cal-badge { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font-size: .65rem; line-height: 16px; text-align: center; background: var(--cal-card); }
+.calendry .cal-badge.error { background: var(--cal-accent2); color: #fff; }
+.calendry .cal-badge.warn { background: var(--cal-accent); color: var(--cal-bg); }
+
+/* ---- windows ---- */
+.calendry.application { background: var(--cal-bg); border: 1px solid var(--cal-line); border-radius: 14px; }
+.calendry .window-header { background: transparent; border: 0; color: var(--cal-dim); }
+.calendry .window-content { background: transparent; padding: 0 14px 14px; }
 
 /* ---- date bar ---- */
 #calendry-hud { position: fixed; z-index: 30; width: max-content; max-width: 90vw; }
@@ -19,7 +116,7 @@
 .calendry .cal-grip { cursor: grab; color: var(--cal-dim); padding: 0 2px; touch-action: none; }
 .calendry .cal-grip:active { cursor: grabbing; }
 .calendry .cal-date {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 2px 6px; line-height: 1.2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; height: auto; padding: 2px 6px; line-height: 1.2;
   background: transparent; border: 0; box-shadow: none; color: var(--cal-text); cursor: pointer; border-radius: 8px;
 }
 .calendry .cal-date:hover { background: var(--cal-card); }
@@ -27,31 +124,37 @@
 .calendry .cal-date-sub { font-size: .72rem; color: var(--cal-dim); min-height: 1em; }
 .calendry .cal-hud.is-festival .cal-date-main { color: var(--cal-accent); }
 .calendry .cal-time { font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 600; letter-spacing: .02em; }
-.calendry .cal-icon {
-  flex: none; width: 28px; height: 28px; padding: 0; line-height: 1; border-radius: 50%;
-  background: transparent; border: 0; box-shadow: none; color: var(--cal-dim); cursor: pointer;
-}
-.calendry .cal-icon:hover { background: var(--cal-card); color: var(--cal-text); }
-.calendry .cal-icon.on { color: var(--cal-accent); }
 
 .calendry .cal-controls { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--cal-line); padding-top: 8px; }
 .calendry .cal-quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.calendry .cal-quick button, .calendry .cal-custom button, .calendry .cal-month-foot button {
-  height: 26px; padding: 0 8px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px;
-  color: var(--cal-text); font-size: .75rem; line-height: 1; box-shadow: none; cursor: pointer;
-}
-.calendry .cal-quick button:hover, .calendry .cal-custom button:hover, .calendry .cal-month-foot button:hover { border-color: var(--cal-accent); }
+.calendry .cal-hud :is(.cal-quick, .cal-custom) button, .calendry .cal-hud :is(input, select) { height: 26px; padding: 0 8px; font-size: .75rem; }
 .calendry .cal-custom { display: flex; align-items: center; gap: 4px; }
-.calendry .cal-custom input, .calendry .cal-custom select {
-  height: 26px; background: var(--cal-card); border: 1px solid var(--cal-line); color: var(--cal-text); border-radius: 6px; font-size: .75rem;
-}
 .calendry .cal-custom input { width: 52px; text-align: center; }
-.calendry .cal-custom .cal-wide { margin-left: auto; white-space: nowrap; }
+.calendry .cal-custom .cal-wide { margin-left: auto; }
+.calendry .cal-rate { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .75rem; }
+.calendry .cal-rate > span { white-space: nowrap; }
+.calendry .cal-play.ticking { color: var(--cal-good); animation: cal-pulse 2s ease-in-out infinite; }
+.calendry .cal-play.waiting { color: var(--cal-accent); }      /* running, but the game is paused */
+@keyframes cal-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .calendry .cal-play.ticking { animation: none; } }
+
+/* sky arc and moons */
+.calendry .cal-sky { display: inline-flex; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--cal-line); }
+.calendry .cal-sky-svg { display: block; }
+.calendry .cal-moons { display: flex; align-items: center; gap: 5px; }
+.calendry .cal-moon-wrap { display: inline-flex; }
+.calendry .cal-moon { display: block; }
+
+/* ---- event colours ---- */
+.calendry [data-color="amber"],  .calendry-day-card [data-color="amber"]  { --ev: #f59e0b; }
+.calendry [data-color="red"],    .calendry-day-card [data-color="red"]    { --ev: #ef4444; }
+.calendry [data-color="green"],  .calendry-day-card [data-color="green"]  { --ev: #10b981; }
+.calendry [data-color="blue"],   .calendry-day-card [data-color="blue"]   { --ev: #3b82f6; }
+.calendry [data-color="violet"], .calendry-day-card [data-color="violet"] { --ev: #8b5cf6; }
+.calendry [data-color="pink"],   .calendry-day-card [data-color="pink"]   { --ev: #ec4899; }
+.calendry .cal-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ev, var(--cal-accent)); }
 
 /* ---- month window ---- */
-.calendry.application { background: var(--cal-bg); border: 1px solid var(--cal-line); border-radius: 14px; }
-.calendry .window-header { background: transparent; border: 0; color: var(--cal-dim); }
-.calendry .window-content { background: transparent; padding: 0 14px 14px; }
 .calendry .cal-month { display: flex; flex-direction: column; gap: 10px; }
 .calendry .cal-month-head { display: flex; align-items: center; justify-content: space-between; }
 .calendry .cal-month-title { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
@@ -64,142 +167,86 @@
 .calendry .cal-grid th { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem; font-weight: 500; color: var(--cal-dim); text-transform: uppercase; letter-spacing: .04em; padding: 2px 0; }
 .calendry .cal-grid td { height: 40px; padding: 0; text-align: center; border-radius: 8px; background: var(--cal-card); }
 .calendry .cal-grid td.blank { background: transparent; }
-.calendry .cal-grid td > * {
-  display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: transparent;
-  color: var(--cal-text); box-shadow: none; border-radius: 8px; font-size: .85rem;
+/* A day: its number, and under it a row of marks (moons, event dots) that is always there, so numbers line up. */
+.calendry .cal-grid td > button, .calendry .cal-festival-days > button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 0; border: 0; background: transparent; color: var(--cal-text); box-shadow: none; cursor: pointer; line-height: 1;
 }
-.calendry .cal-grid td > button { cursor: pointer; }
-.calendry .cal-grid td > button:hover { background: rgba(245,158,11,.18); }
-.calendry .cal-grid td.today { background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2)); }
-.calendry .cal-grid td.today > * { color: #fff; font-weight: 700; }
+.calendry .cal-grid td > button { width: 100%; height: 100%; border-radius: 8px; font-size: .85rem; }
+.calendry .cal-grid td > button:hover, .calendry .cal-festival-days > button:hover { background: rgba(245,158,11,.18); }
+.calendry .cal-grid td.today, .calendry .cal-festival-days > button.today { background: var(--cal-grad); }
+.calendry .cal-grid td.today > *, .calendry .cal-festival-days > button.today { color: #fff; font-weight: 700; }
+.calendry .cal-grid td.selected:not(.today), .calendry .cal-festival-days > button.selected:not(.today) { box-shadow: inset 0 0 0 2px var(--cal-accent); }
+.calendry .num { line-height: 1; }
+.calendry .cal-marks { display: flex; align-items: center; justify-content: center; gap: 3px; height: 9px; }
+.calendry .cal-moonmark { display: inline-flex; }
+.calendry .cal-marks .cal-moonmark svg { width: 9px; height: 9px; }
+.calendry .dots { display: flex; gap: 3px; }
+.calendry .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ev); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.calendry :is(td.today, button.today) .dots i { box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
+
 .calendry .cal-festival {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px;
   border: 1px dashed var(--cal-line); border-radius: 8px;
 }
 .calendry .cal-festival-name { color: var(--cal-accent); font-size: .85rem; font-weight: 600; }
 .calendry .cal-festival-days { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-.calendry .cal-festival-days > span {
-  min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: var(--cal-card); font-size: .75rem;
-}
-.calendry .cal-festival-days > span.today { background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2)); color: #fff; font-weight: 700; }
-.calendry .cal-month-foot { display: flex; align-items: center; justify-content: space-between; font-size: .75rem; }
-
-/* ---- "Set date" dialog ---- */
-.calendry-dialog .window-content { padding: 4px 16px 16px; gap: 14px; }
-.calendry .cal-setdate {
-  display: grid; grid-template-columns: 76px 1fr 104px; gap: 12px; align-items: end; color-scheme: dark;
-}
-.calendry .cal-setdate label, .calendry .cal-setdate .f-time { display: flex; flex-direction: column; gap: 4px; margin: 0; }
-.calendry .cal-setdate span { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim); }
-.calendry .cal-setdate input, .calendry .cal-setdate select {
-  width: 100%; height: 36px; padding: 0 10px; box-sizing: border-box;
-  background: var(--cal-card); color: var(--cal-text); border: 1px solid var(--cal-line); border-radius: 8px; font-size: .95rem;
-}
-.calendry .cal-setdate input:focus, .calendry .cal-setdate select:focus { outline: none; border-color: var(--cal-accent); box-shadow: 0 0 0 2px rgba(245,158,11,.25); }
-.calendry .cal-setdate input[type=number] { text-align: center; font-variant-numeric: tabular-nums; }
-.calendry .cal-setdate .f-time { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
-.calendry .cal-clock { display: flex; align-items: center; gap: 8px; }
-.calendry .cal-clock input { width: 64px; font-size: 1.15rem; font-weight: 600; }
-.calendry .cal-clock b { color: var(--cal-dim); font-size: 1.15rem; }
-.calendry-dialog .form-footer { margin-top: 2px; }
-.calendry-dialog .form-footer button {
-  flex: 1; width: 100%; height: 38px; border: 0; border-radius: 10px; color: #fff; font-weight: 600; box-shadow: none; cursor: pointer;
-  background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2));
-}
-.calendry-dialog .form-footer button:hover { filter: brightness(1.1); }
-
-/* ---- real-time ---- */
-.calendry .cal-rate > span { white-space: nowrap; }
-.calendry .cal-rate { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .75rem; }
-.calendry .cal-rate select {
-  height: 26px; background: var(--cal-card); border: 1px solid var(--cal-line); color: var(--cal-text); border-radius: 6px; font-size: .75rem; color-scheme: dark;
-}
-.calendry .cal-play.ticking { color: #34d399; animation: cal-pulse 2s ease-in-out infinite; }
-.calendry .cal-play.waiting { color: var(--cal-accent); }      /* running, but the game is paused */
-@keyframes cal-pulse { 50% { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .calendry .cal-play.ticking { animation: none; } }
-
-/* ---- events ---- */
-.calendry [data-color="amber"]  { --ev: #f59e0b; }
-.calendry [data-color="red"]    { --ev: #ef4444; }
-.calendry [data-color="green"]  { --ev: #10b981; }
-.calendry [data-color="blue"]   { --ev: #3b82f6; }
-.calendry [data-color="violet"] { --ev: #8b5cf6; }
-.calendry [data-color="pink"]   { --ev: #ec4899; }
-
-/* the day cell is a button holding the number and, under it, the event dots */
-.calendry .cal-grid td > button { flex-direction: column; gap: 2px; display: flex; align-items: center; justify-content: center; }
-.calendry .cal-grid .num { line-height: 1; }
-.calendry .dots { display: flex; gap: 3px; height: 5px; }
-.calendry .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ev); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
-.calendry .cal-grid td.selected:not(.today) { box-shadow: inset 0 0 0 2px var(--cal-accent); }
-.calendry .cal-grid td.today .dots i { box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
-.calendry .cal-festival-days > button {
-  min-width: 24px; height: 24px; padding: 0 4px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  border: 0; border-radius: 6px; background: var(--cal-card); color: var(--cal-text); font-size: .75rem; line-height: 1; box-shadow: none; cursor: pointer;
-}
-.calendry .cal-festival-days > button.today { background: linear-gradient(135deg, var(--cal-accent), var(--cal-accent2)); color: #fff; font-weight: 700; }
-.calendry .cal-festival-days > button.selected:not(.today) { box-shadow: inset 0 0 0 2px var(--cal-accent); }
+.calendry .cal-festival-days > button { min-width: 32px; height: 32px; padding: 0 4px; border-radius: 6px; background: var(--cal-card); font-size: .8rem; }
+.calendry .cal-month-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; font-size: .75rem; }
 
 /* the day panel */
-.calendry .cal-day { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--cal-line); border-radius: 10px; background: var(--cal-card); }
-.calendry .cal-day > header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.calendry .cal-day > header { display: flex; align-items: baseline; gap: 8px; }
+.calendry .cal-day > header .dim { margin-left: auto; font-size: .8rem; }
+.calendry .cal-copylink { align-self: center; }
 .calendry .cal-none, .calendry .cal-note { margin: 0; font-size: .8rem; }
+.calendry .cal-daymoons { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--cal-line); }
+.calendry .cal-daymoon { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.calendry .cal-daymoon-name { font-weight: 600; }
+.calendry .cal-daymoon em { font-style: normal; color: var(--cal-accent); font-size: .72rem; margin-left: 4px; }
 .calendry .cal-event { display: flex; align-items: center; gap: 8px; padding: 4px 2px; }
-.calendry .cal-dot, .calendry .cal-up .cal-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ev, var(--cal-accent)); }
 .calendry .cal-event-main { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
 .calendry .cal-event-name { font-weight: 600; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .calendry .cal-event-main .dim { font-size: .72rem; }
-.calendry .cal-badge { color: var(--cal-dim); font-size: .75rem; }
+.calendry .cal-flag { flex: none; color: var(--cal-dim); font-size: .75rem; }
 .calendry .cal-event-actions { display: flex; opacity: .35; transition: opacity .15s; }
 .calendry .cal-event:hover .cal-event-actions, .calendry .cal-event:focus-within .cal-event-actions { opacity: 1; }
-.calendry .cal-icon.sm { width: 24px; height: 24px; font-size: .72rem; }
 .calendry .cal-day-actions { display: flex; gap: 6px; margin-top: 2px; }
-.calendry .cal-day-actions button {
-  flex: 1; height: 28px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px; color: var(--cal-text);
-  font-size: .75rem; box-shadow: none; cursor: pointer;
-}
-.calendry .cal-day-actions button:hover { border-color: var(--cal-accent); }
+.calendry .cal-day-actions button { flex: 1; }
 .calendry .cal-upcoming { display: flex; flex-direction: column; gap: 2px; }
-.calendry .cal-upcoming h4 { margin: 0 0 2px; font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim); border: 0; }
+.calendry .cal-upcoming h4 { margin-bottom: 2px; }
 .calendry .cal-up {
-  display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 6px; background: transparent; border: 0; border-radius: 6px;
+  display: flex; align-items: center; gap: 8px; width: 100%; height: auto; padding: 4px 6px; background: transparent; border: 0; border-radius: 6px;
   color: var(--cal-text); text-align: left; font-size: .8rem; box-shadow: none; cursor: pointer;
 }
 .calendry .cal-up:hover { background: var(--cal-card); }
-.calendry .cal-up-name { font-weight: 600; flex: none; }
+.calendry .cal-up-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .calendry .cal-up .dim { margin-left: auto; font-size: .72rem; white-space: nowrap; }
 
-/* ---- add / edit event dialog ---- */
-.calendry .cal-eventform {
-  display: grid; grid-template-columns: 76px 1fr 104px; gap: 12px 12px; align-items: end; color-scheme: dark;
+/* ---- dialogs: set date, add / edit event, confirmations ---- */
+.calendry-dialog .window-content { padding: 4px 16px 16px; gap: 14px; }
+.calendry-dialog .dialog-content > p { margin: 0 0 6px; }
+.calendry-dialog .form-footer { display: flex; gap: 8px; margin-top: 2px; }
+.calendry-dialog .form-footer button { flex: 1; height: 36px; border-radius: 8px; font-size: .85rem; }
+.calendry :is(.cal-setdate, .cal-eventform) {
+  display: grid; grid-template-columns: 76px minmax(0, 1fr) 104px; gap: 12px; align-items: end; color-scheme: dark;
 }
-.calendry .cal-eventform label, .calendry .cal-eventform .f-colors, .calendry .cal-eventform .f-until { display: flex; flex-direction: column; gap: 4px; margin: 0; }
-.calendry .cal-eventform span { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim); }
-.calendry .cal-eventform input[type=text], .calendry .cal-eventform input[type=number], .calendry .cal-eventform select, .calendry .cal-eventform textarea {
-  width: 100%; box-sizing: border-box; background: var(--cal-card); color: var(--cal-text); border: 1px solid var(--cal-line); border-radius: 8px; font-size: .9rem;
-}
-.calendry .cal-eventform input[type=text], .calendry .cal-eventform input[type=number], .calendry .cal-eventform select { height: 34px; padding: 0 10px; }
-.calendry .cal-eventform textarea { padding: 8px 10px; resize: vertical; font-family: inherit; }
-.calendry .cal-eventform input:focus, .calendry .cal-eventform select:focus, .calendry .cal-eventform textarea:focus {
-  outline: none; border-color: var(--cal-accent); box-shadow: 0 0 0 2px rgba(245,158,11,.25);
-}
-.calendry .cal-eventform input:disabled, .calendry .cal-eventform select:disabled { opacity: .4; }
-.calendry .cal-eventform input[type=number] { text-align: center; font-variant-numeric: tabular-nums; }
-.calendry .cal-eventform .f-title, .calendry .cal-eventform .f-when, .calendry .cal-eventform .f-colors,
-.calendry .cal-eventform .f-repeat, .calendry .cal-eventform .f-until, .calendry .cal-eventform .f-flags,
-.calendry .cal-eventform .f-notes, .calendry .cal-eventform .f-notes-locked { grid-column: 1 / -1; }
-.calendry .cal-eventform .f-when, .calendry .cal-eventform .f-flags { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.calendry .cal-eventform .cal-check { flex-direction: row; align-items: center; gap: 8px; font-size: .85rem; text-transform: none; letter-spacing: 0; color: var(--cal-text); }
-.calendry .cal-eventform .cal-check input { width: auto; height: auto; }
-.calendry .cal-eventform .f-repeat { display: grid; grid-template-columns: 1.3fr 64px 1.7fr 64px; gap: 10px; align-items: end; }
-.calendry .cal-eventform .f-until { display: grid; grid-template-columns: auto 64px 1fr 84px; gap: 10px; align-items: end; }
-.calendry .cal-eventform .f-until > span { align-self: center; padding-bottom: 6px; }
+.calendry :is(.cal-setdate, .cal-eventform) :is(label, .f-colors, .f-time) { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.calendry :is(.cal-setdate, .cal-eventform) :is(input[type=text], input[type=number], select) { width: 100%; height: 34px; padding: 0 10px; font-size: .9rem; border-radius: 8px; }
+.calendry .cal-eventform textarea { width: 100%; padding: 8px 10px; font-size: .9rem; border-radius: 8px; }
+.calendry .cal-clock { display: flex; align-items: center; gap: 6px; }
+.calendry :is(.cal-setdate, .cal-eventform) .cal-clock input[type=number] { width: 64px; font-weight: 600; }
+.calendry .cal-clock b { color: var(--cal-dim); }
+.calendry :is(.cal-setdate, .cal-eventform) :is(.f-title, .f-time, .f-when, .f-colors, .f-repeat, .f-until, .f-flags, .f-notes, .f-notes-locked) { grid-column: 1 / -1; }
+.calendry :is(.cal-setdate .f-time, .cal-eventform .f-when, .cal-eventform .f-flags) { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+.calendry .cal-eventform .f-flags { align-items: flex-end; }
 .calendry .cal-eventform .f-flags label:first-child { flex: 1; }
-.calendry .cal-eventform .cal-clock { display: flex; align-items: center; gap: 6px; }
-.calendry .cal-eventform .cal-clock input { width: 58px; font-weight: 600; }
-.calendry .cal-eventform .cal-clock b { color: var(--cal-dim); }
-.calendry .cal-swatches { display: flex; gap: 10px; }
+.calendry .cal-eventform .f-flags .cal-check { height: 34px; }
+.calendry .cal-eventform .cal-check { flex-direction: row; align-items: center; gap: 8px; font-size: .85rem; color: var(--cal-text); cursor: pointer; }
+.calendry .cal-eventform .f-repeat { display: grid; grid-template-columns: minmax(0, 1.15fr) 56px minmax(0, 1fr) 56px; gap: 10px; align-items: end; }
+/* "Ends on": the same day / month / year columns as the date above */
+.calendry .cal-eventform .f-until { display: grid; grid-template-columns: 76px minmax(0, 1fr) 104px; gap: 4px 12px; }
+.calendry .cal-eventform .f-until > span { grid-column: 1 / -1; }
+.calendry .cal-swatches { display: flex; gap: 10px; height: 34px; align-items: center; }
 .calendry .cal-swatch { position: relative; cursor: pointer; }
 .calendry .cal-swatch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .calendry .cal-swatch > span { display: block; width: 24px; height: 24px; border-radius: 50%; background: var(--ev); box-shadow: 0 0 0 2px transparent; transition: box-shadow .12s, transform .12s; }
@@ -207,137 +254,95 @@
 .calendry .cal-swatch input:checked + span { box-shadow: 0 0 0 2px var(--cal-bg), 0 0 0 4px var(--ev); }
 .calendry .cal-swatch input:focus-visible + span { box-shadow: 0 0 0 2px var(--cal-bg), 0 0 0 4px #fff; }
 
-/* checkboxes: the browser's dark one vanishes on a dark card, so draw our own */
-.calendry .cal-eventform .cal-check input[type=checkbox] {
-  appearance: none; flex: none; width: 18px; height: 18px; margin: 0; position: relative; cursor: pointer;
-  background: var(--cal-card); border: 1px solid rgba(255,255,255,.35); border-radius: 5px;
-}
-.calendry .cal-eventform .cal-check input[type=checkbox]:checked { background: var(--cal-accent); border-color: var(--cal-accent); }
-.calendry .cal-eventform .cal-check input[type=checkbox]:checked::after {
-  content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid #14151c; border-width: 0 2px 2px 0; transform: rotate(45deg);
-}
-.calendry .cal-eventform .cal-check input[type=checkbox]:focus-visible { outline: 2px solid var(--cal-accent); outline-offset: 2px; }
-
-/* ---- dropdowns: the open list is drawn by the browser, so give it a dark background of its own ---- */
-.calendry select { color-scheme: dark; }
-.calendry select option, .calendry select optgroup {
-  background-color: #1c1d26; color: var(--cal-text);
-}
-.calendry select option:checked { background-color: #3a2f12; color: #fff; }
-.calendry select option:disabled { color: var(--cal-dim); }
-
-/* ---- moons ---- */
-.calendry .cal-moons { display: flex; align-items: center; gap: 5px; }
-.calendry .cal-moon-wrap { display: inline-flex; }
-.calendry .cal-moon { display: block; }
-.calendry .cal-grid td > button { position: relative; }
-.calendry .cal-moonmarks { position: absolute; top: 4px; right: 4px; display: flex; flex-direction: row-reverse; gap: 1px; }
-.calendry .cal-moonmark { display: inline-flex; }
-.calendry .cal-moonmark.inline { margin-left: 3px; }
-.calendry .cal-daymoons { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--cal-line); }
-.calendry .cal-daymoon { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
-.calendry .cal-daymoon-name { font-weight: 600; }
-.calendry .cal-daymoon em { font-style: normal; color: var(--cal-accent); font-size: .72rem; margin-left: 4px; }
-
-/* ---- calendar editor + manager ---- */
+/* ---- calendar editor ---- */
 .calendry-editor .window-content { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--cal-bg); }
 .calendry-editor .cal-tabs { grid-column: 1 / 3; display: flex; gap: 2px; padding: 8px 12px 0; border-bottom: 1px solid var(--cal-line); }
 .calendry .cal-tab { height: 32px; padding: 0 14px; background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; color: var(--cal-dim); cursor: pointer; display: flex; align-items: center; gap: 6px; }
-.calendry .cal-tab:hover { color: var(--cal-text); }
+.calendry .cal-tab:hover { color: var(--cal-text); background: transparent; }
 .calendry .cal-tab.active { color: var(--cal-text); border-bottom-color: var(--cal-accent); }
-.calendry .cal-badge { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font-size: .65rem; line-height: 16px; text-align: center; background: var(--cal-card); }
-.calendry .cal-badge.error { background: var(--cal-accent2); color: #fff; }
-.calendry .cal-badge.warn { background: var(--cal-accent); color: #1c1d26; }
 
 .calendry-editor .cal-editor-scroll { grid-column: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .calendry-editor .cal-editor-side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 14px 4px; overflow-y: auto; min-height: 0; }
 .calendry-editor .cal-editor-footer { grid-column: 1 / 3; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--cal-line); }
-.calendry-editor h3 { margin: 0 0 6px; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cal-dim); border: 0; }
-.calendry-editor fieldset { border: 1px solid var(--cal-line); border-radius: 8px; padding: 8px 12px 10px; }
-.calendry-editor legend { color: var(--cal-dim); font-size: .75rem; padding: 0 6px; }
-.calendry .hint { font-size: .75rem; margin: 0; }
-
-.calendry .cal-field { display: flex; flex-direction: column; gap: 3px; font-size: .78rem; color: var(--cal-dim); }
+.calendry-editor fieldset { display: flex; flex-direction: column; gap: 8px; margin: 0; border: 1px solid var(--cal-line); border-radius: 10px; padding: 8px 12px 12px; }
+.calendry-editor legend { padding: 0 6px; font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim); }
+.calendry-editor fieldset > p { margin: 0; }
+.calendry .cal-field { display: flex; flex-direction: column; gap: 4px; }
+.calendry .cal-field :is(input, select, textarea) { width: 100%; }
+.calendry .cal-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .calendry .cal-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.calendry .cal-check-row { display: flex; align-items: center; gap: 8px; color: var(--cal-text); }
-
-.calendry-editor input[type=text], .calendry-editor input[type=number], .calendry-editor textarea, .calendry-editor select,
-.calendry-manager input[type=text] {
-  width: 100%; height: 28px; padding: 0 8px; background: rgba(255,255,255,.06); border: 1px solid var(--cal-line); border-radius: 6px;
-  color: var(--cal-text); box-shadow: none; color-scheme: dark;
-}
-.calendry-editor textarea { height: auto; padding: 6px 8px; resize: vertical; }
-.calendry-editor input:focus, .calendry-editor textarea:focus, .calendry-editor select:focus { outline: none; border-color: var(--cal-accent); }
-.calendry-editor input.invalid, .calendry-editor select.invalid { border-color: var(--cal-accent2); background: rgba(239,68,68,.12); }
-.calendry-editor input[type=color] { width: 36px; padding: 2px; height: 28px; cursor: pointer; }
-.calendry-editor select option { background-color: #1c1d26; color: var(--cal-text); }
-.calendry-editor input[type=checkbox], .calendry-editor .cal-check input { appearance: none; width: 16px; height: 16px; margin: 0; flex: none; border: 1px solid var(--cal-dim); border-radius: 4px; background: transparent; cursor: pointer; display: inline-grid; place-content: center; }
-.calendry-editor input[type=checkbox]:checked { background: var(--cal-accent); border-color: var(--cal-accent); }
-.calendry-editor input[type=checkbox]:checked::after { content: ""; width: 4px; height: 8px; border: solid #1c1d26; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.calendry .cal-check-row { display: flex; align-items: center; gap: 8px; color: var(--cal-text); cursor: pointer; }
 
 .calendry .cal-list { display: flex; flex-direction: column; gap: 4px; }
 .calendry .cal-list-head, .calendry .cal-list-row { display: grid; gap: 6px; align-items: center; }
-.calendry .cal-list-head { font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--cal-dim); padding: 0 0 2px; }
+.calendry .cal-list-head { padding: 0 0 2px; align-items: end; line-height: 1.2; }
+.calendry .cal-list-row input:not([type=checkbox], [type=color]) { width: 100%; min-width: 0; }
 .calendry .cal-months { grid-template-columns: 22px minmax(0, 1.6fr) 60px 62px 62px 56px 84px; }
 .calendry .cal-weekdays { grid-template-columns: 22px minmax(0, 1.6fr) 70px 84px; }
 .calendry .cal-rules { grid-template-columns: 80px minmax(0, 1fr) 28px; }
-.calendry .cal-seasons { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 16px minmax(0, 1fr) 28px; }
+.calendry .cal-seasons { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 12px minmax(0, 1.15fr) 58px 58px 28px; }
+.calendry .cal-seasons select { padding: 0 4px; }
 .calendry .cal-moonrow { grid-template-columns: minmax(0, 1.4fr) 90px 90px 40px 28px; }
-.calendry .cal-check { display: flex; justify-content: center; }
+.calendry .cal-list .cal-check { display: flex; justify-content: center; }
 .calendry .cal-rowbtns { display: flex; justify-content: flex-end; }
-.calendry .cal-icon[disabled], .calendry button[disabled] { opacity: .35; cursor: default; pointer-events: none; }
-.calendry .cal-add { align-self: flex-start; height: 28px; padding: 0 12px; background: var(--cal-card); border: 1px dashed var(--cal-line); border-radius: 6px; color: var(--cal-text); cursor: pointer; }
-.calendry .cal-add:hover { border-color: var(--cal-accent); }
 
 .calendry .cal-editor-buttons { display: flex; gap: 8px; }
-.calendry .cal-editor-buttons button, .calendry .cal-manager-head button { height: 30px; padding: 0 14px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px; color: var(--cal-text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-.calendry .cal-editor-buttons button:hover { border-color: var(--cal-accent); }
-.calendry .cal-editor-buttons button.primary { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; color: #fff; font-weight: 600; }
+.calendry .cal-editor-buttons button { height: 30px; padding: 0 14px; }
 
-.calendry .cal-preview { background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 10px; padding: 10px; }
-.calendry .cal-grid.small { width: 100%; border-spacing: 2px; border-collapse: separate; }
+.calendry .cal-panel h3 { margin-bottom: 2px; }
+.calendry .cal-panel > p { margin: 0; font-size: .8rem; }
+.calendry .cal-grid.small { border-spacing: 2px; }
 .calendry .cal-grid.small th { font-size: .62rem; padding: 2px 0; }
-.calendry .cal-grid.small td { padding: 0; height: 26px; }
-.calendry .cal-grid.small .cal-cell { display: block; text-align: center; line-height: 26px; font-size: .75rem; background: rgba(255,255,255,.05); border-radius: 5px; }
+.calendry .cal-grid.small td { height: 26px; background: transparent; }
+.calendry .cal-grid.small .cal-cell { display: block; text-align: center; line-height: 26px; font-size: .75rem; background: var(--cal-card); border-radius: 5px; }
 .calendry .cal-editor-problems ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .calendry .cal-editor-problems li { display: flex; gap: 6px; font-size: .75rem; align-items: flex-start; }
+.calendry .cal-editor-problems li i { margin-top: 2px; }
 .calendry .cal-editor-problems li.error i { color: var(--cal-accent2); }
 .calendry .cal-editor-problems li.warn i { color: var(--cal-accent); }
-.calendry .cal-editor-problems .link { background: none; border: 0; box-shadow: none; padding: 0; height: auto; text-align: left; color: var(--cal-text); cursor: pointer; line-height: 1.3; }
+.calendry .cal-editor-problems .link { background: none; border: 0; box-shadow: none; padding: 0; height: auto; text-align: left; color: var(--cal-text); cursor: pointer; line-height: 1.3; font-size: inherit; }
 .calendry .cal-editor-problems .link:hover { text-decoration: underline; }
 
-.calendry-manager .window-content { background: var(--cal-bg); padding: 12px; display: flex; flex-direction: column; }
-.calendry .cal-manager { display: flex; flex-direction: column; gap: 10px; }
-.calendry .cal-manager-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .78rem; }
-.calendry .cal-manager-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; }
-.calendry .cal-manager-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 8px; }
-.calendry .cal-manager-row.active { border-color: var(--cal-accent); }
+/* ---- calendar manager and template picker: a list of cards ---- */
+.calendry-manager .window-content, .calendry-templates .window-content { background: var(--cal-bg); padding: 4px 14px 14px; display: flex; flex-direction: column; }
+.calendry :is(.cal-manager, .cal-templates) { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.calendry .cal-manager-head { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.calendry .cal-manager-head .cal-editor-buttons { justify-content: flex-end; }
+.calendry .cal-manager-head > .dim, .calendry .cal-templates-intro { margin: 0; min-width: 0; font-size: .8rem; }
+.calendry :is(.cal-manager-list, .cal-template-list) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+.calendry .cal-manager-list { max-height: 60vh; }
+.calendry :is(.cal-manager-row, .cal-template) {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px;
+  background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 10px;
+}
+.calendry :is(.cal-manager-row, .cal-template).active { border-color: var(--cal-accent); }
 .calendry .cal-manager-row.invalid { border-color: var(--cal-accent2); }
 .calendry .cal-manager-main { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
-.calendry .cal-kind { font-size: .65rem; text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: 8px; background: rgba(255,255,255,.08); color: var(--cal-dim); }
-.calendry .cal-kind.current { background: var(--cal-accent); color: #1c1d26; }
 .calendry .cal-problem { flex-basis: 100%; font-size: .72rem; color: var(--cal-accent2); }
 .calendry .cal-manager-actions { display: flex; flex: none; }
-.calendry .cal-editor-buttons button, .calendry .cal-manager-head button { white-space: nowrap; }
-.calendry .cal-manager-head > .dim { min-width: 0; }
-.calendry .cal-editor-problems li i { margin-top: 2px; }
-
-/* ---- template picker ---- */
-.calendry-templates .window-content { background: var(--cal-bg); padding: 12px; display: flex; flex-direction: column; }
-.calendry .cal-templates { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-.calendry .cal-templates-intro { margin: 0; font-size: .78rem; }
-.calendry .cal-template-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-.calendry .cal-template { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 10px; }
-.calendry .cal-template.active { border-color: var(--cal-accent); }
 .calendry .cal-template-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .calendry .cal-template-title { display: flex; align-items: center; gap: 8px; }
 .calendry .cal-template-summary { margin: 0; font-size: .8rem; color: var(--cal-text); }
 .calendry .cal-template-facts { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
-.calendry .cal-template-facts span { font-size: .68rem; padding: 1px 7px; border-radius: 8px; background: rgba(255,255,255,.08); color: var(--cal-dim); }
 .calendry .cal-template-actions { display: flex; flex-direction: column; gap: 6px; flex: none; }
-.calendry .cal-template-actions button { height: 28px; padding: 0 12px; white-space: nowrap; background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 6px; color: var(--cal-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.calendry .cal-template-actions button:hover { border-color: var(--cal-accent); }
-.calendry .cal-template-actions button.primary { background: linear-gradient(135deg, #f59e0b, #ef4444); border-color: transparent; color: #fff; font-weight: 600; }
-.calendry .cal-manager-head { flex-direction: column; align-items: stretch; }
-.calendry .cal-manager-head .cal-editor-buttons { justify-content: flex-end; }
-.calendry .cal-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+/* ---- outside our windows: date links and @Now in journals, chat and sheets ---- */
+a.calendry-date-link { white-space: nowrap; }
+.calendry-date-link.broken { text-decoration: underline wavy #ef4444; cursor: help; }
+
+/* The new-day chat card. Uses the chat log's own colours so it fits the light and the dark theme. */
+.calendry-day-card { display: flex; flex-direction: column; gap: 6px; }
+.calendry-day-card header { display: flex; align-items: center; gap: 8px; }
+.calendry-day-card header > i { font-size: 1.4em; color: #f59e0b; }
+.calendry-day-card header strong { display: block; font-size: 1.1em; }
+.calendry-day-card header span { display: block; font-size: .85em; opacity: .75; }
+.calendry-day-card.is-festival header strong, .calendry-day-card .cd-festival { color: #d97706; }
+.calendry-day-card .cd-festival { font-weight: 600; }
+.calendry-day-card .cd-rows { display: flex; flex-direction: column; gap: 3px; font-size: .9em; }
+.calendry-day-card .cd-row { display: flex; align-items: center; gap: 6px; }
+.calendry-day-card .cd-row > i, .calendry-day-card .cd-row > svg { flex: none; width: 16px; text-align: center; opacity: .85; }
+.calendry-day-card .cd-events { list-style: none; margin: 0; padding: 4px 0 0; border-top: 1px solid rgba(127,127,127,.3); display: flex; flex-direction: column; gap: 2px; }
+.calendry-day-card .cd-events li { display: flex; align-items: center; gap: 6px; }
+.calendry-day-card .cd-time { margin-left: auto; opacity: .7; font-variant-numeric: tabular-nums; }
+.calendry-day-card .cd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ev, #f59e0b); flex: none; }
+.calendry-day-card footer { font-size: .8em; opacity: .7; font-style: italic; }

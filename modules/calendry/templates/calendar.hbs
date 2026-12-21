@@ -20,9 +20,11 @@
             {{#if this}}
               <td class="{{#if this.isToday}}today{{/if}} {{#if this.isSelected}}selected{{/if}}">
                 <button type="button" data-action="selectDay" data-year="{{this.year}}" data-month="{{this.month}}" data-day="{{this.day}}">
-                  {{#if this.moons.length}}<span class="cal-moonmarks">{{#each this.moons}}<span class="cal-moonmark" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}</span>{{/if}}
                   <span class="num">{{this.day}}</span>
-                  {{#if this.count}}<span class="dots" data-tooltip="{{this.count}}">{{#each this.markers}}<i data-color="{{this}}"></i>{{/each}}</span>{{/if}}
+                  <span class="cal-marks">
+                    {{#each this.moons}}<span class="cal-moonmark" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}
+                    {{#if this.count}}<span class="dots" data-tooltip="{{this.count}}">{{#each this.markers}}<i data-color="{{this}}"></i>{{/each}}</span>{{/if}}
+                  </span>
                 </button>
               </td>
             {{else}}<td class="blank"></td>{{/if}}
@@ -35,10 +37,11 @@
 
   {{#each view.after}}{{> "modules/calendry/templates/festival.hbs" this}}{{/each}}
 
-  <section class="cal-day">
+  <section class="cal-panel cal-day">
     <header>
       <strong>{{selectedDay.dateText}}</strong>
-      <span class="dim">{{#if selectedDay.weekday}}{{selectedDay.weekday}}{{/if}}{{#if selectedDay.isToday}} · {{localize "CALENDRY.Event.Today"}}{{/if}}</span>
+      <span class="dim">{{#if selectedDay.weekday}}{{selectedDay.weekday}}{{#if selectedDay.isToday}} · {{/if}}{{/if}}{{#if selectedDay.isToday}}{{localize "CALENDRY.Event.Today"}}{{/if}}</span>
+      <button type="button" class="cal-icon sm cal-copylink" data-action="copyLink" data-tooltip="CALENDRY.Link.Copy"><i class="fa-solid fa-link"></i></button>
     </header>
     {{#if selectedDay.moons.length}}
       <div class="cal-daymoons">
@@ -56,7 +59,8 @@
           <span class="cal-event-name">{{this.name}}</span>
           <span class="dim">{{#if this.timeText}}{{this.timeText}}{{/if}}{{#if this.repeatText}}{{#if this.timeText}} · {{/if}}{{this.repeatText}}{{/if}}</span>
         </div>
-        {{#if this.gmOnly}}<span class="cal-badge" data-tooltip="CALENDRY.Event.GMOnly"><i class="fa-solid fa-eye-slash"></i></span>{{/if}}
+        {{#if this.gmOnly}}<span class="cal-flag" data-tooltip="CALENDRY.Event.GMOnly"><i class="fa-solid fa-eye-slash"></i></span>{{/if}}
+        {{#if this.privateText}}<span class="cal-flag" data-tooltip="{{this.privateText}}"><i class="fa-solid fa-lock"></i></span>{{/if}}
         <div class="cal-event-actions">
           <button type="button" class="cal-icon sm" data-action="openEvent" data-tooltip="CALENDRY.Event.Open"><i class="fa-solid fa-book-open"></i></button>
           {{#if this.canEdit}}
@@ -70,8 +74,8 @@
     {{/each}}
     {{#if pick}}
       <div class="cal-day-actions">
-        <button type="button" data-action="addEvent"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Event.Add"}}</button>
-        {{#unless selectedDay.isToday}}<button type="button" data-action="jumpHere"><i class="fa-solid fa-forward"></i> {{localize "CALENDRY.Event.JumpHere"}}</button>{{/unless}}
+        {{#if canAdd}}<button type="button" data-action="addEvent"><i class="fa-solid fa-plus"></i> {{localize "CALENDRY.Event.Add"}}</button>{{/if}}
+        {{#if canJump}}{{#unless selectedDay.isToday}}<button type="button" data-action="jumpHere"><i class="fa-solid fa-forward"></i> {{localize "CALENDRY.Event.JumpHere"}}</button>{{/unless}}{{/if}}
       </div>
     {{/if}}
   </section>

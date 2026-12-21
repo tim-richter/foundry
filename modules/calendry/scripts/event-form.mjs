@@ -60,8 +60,10 @@ export function makeDraft(ctx, from = {}, at) {
  * @param {any} cal  Calendar-like (months.values, days.hoursPerDay, days.minutesPerHour).
  * @param {ReturnType<typeof makeDraft>} d
  * @param {(key:string)=>string} t  Localizer.
+ * @param {{hiddenLabel?:string}} [opts]  How the "not for everyone" choice reads: "GM only" by default, or for a
+ *   player's event something like "Only me (and the GM)".
  */
-export function eventFormHtml(cal, d, t) {
+export function eventFormHtml(cal, d, t, { hiddenLabel } = {}) {
   const monthOpts = sel => cal.months.values.map((m, i) =>
     `<option value="${i}"${i === sel ? " selected" : ""}>${esc(t(m.name))}</option>`).join("");
   const unitOpts = ["", ...REPEAT_UNITS].map(u =>
@@ -71,6 +73,7 @@ export function eventFormHtml(cal, d, t) {
   const swatches = COLORS.map(c =>
     `<label class="cal-swatch" data-color="${c}" title="${c}"><input type="radio" name="color" value="${c}"${c === d.color ? " checked" : ""}><span></span></label>`).join("");
   const num = (name, v, extra = "") => `<input type="number" name="${name}" value="${v}" step="1" ${extra}>`;
+  const pad2 = v => (Number.isInteger(Number(v)) && String(v) !== "" ? String(v).padStart(2, "0") : v);
   return `<div class="cal-eventform">
     <label class="f-title"><span>${esc(t("CALENDRY.Event.Title"))}</span><input type="text" name="name" value="${esc(d.name)}" required autofocus></label>
     <label class="f-day"><span>${esc(t("CALENDRY.Day"))}</span>${num("day", d.day, 'min="1" required')}</label>
@@ -78,7 +81,7 @@ export function eventFormHtml(cal, d, t) {
     <label class="f-year"><span>${esc(t("CALENDRY.Year"))}</span>${num("year", d.year, "required")}</label>
     <div class="f-when">
       <label class="cal-check"><input type="checkbox" name="allDay"${d.allDay ? " checked" : ""}> ${esc(t("CALENDRY.Event.AllDay"))}</label>
-      <div class="cal-clock">${num("hour", d.hour, `min="0" max="${cal.days.hoursPerDay - 1}"`)}<b>:</b>${num("minute", d.minute, `min="0" max="${cal.days.minutesPerHour - 1}"`)}</div>
+      <div class="cal-clock">${num("hour", pad2(d.hour), `min="0" max="${cal.days.hoursPerDay - 1}" aria-label="${esc(t("CALENDRY.Hour"))}"`)}<b>:</b>${num("minute", pad2(d.minute), `min="0" max="${cal.days.minutesPerHour - 1}" aria-label="${esc(t("CALENDRY.Minute"))}"`)}</div>
     </div>
     <div class="f-colors"><span>${esc(t("CALENDRY.Event.Colour"))}</span><div class="cal-swatches">${swatches}</div></div>
     <div class="f-repeat">
@@ -89,17 +92,35 @@ export function eventFormHtml(cal, d, t) {
     </div>
     <div class="f-until">
       <span>${esc(t("CALENDRY.Event.Until"))}</span>
-      ${num("untilDay", d.untilDay, 'min="1"')}<select name="untilMonth">${monthOpts(d.untilMonth)}</select>${num("untilYear", d.untilYear)}
+      ${num("untilDay", d.untilDay, `min="1" aria-label="${esc(t("CALENDRY.Day"))}"`)}<select name="untilMonth" aria-label="${esc(t("CALENDRY.Month"))}">${monthOpts(d.untilMonth)}</select>${num("untilYear", d.untilYear, `aria-label="${esc(t("CALENDRY.Year"))}"`)}
     </div>
     <div class="f-flags">
       <label><span>${esc(t("CALENDRY.Event.Visible"))}</span>
-        <select name="visibility"><option value="gm"${d.gmOnly ? " selected" : ""}>${esc(t("CALENDRY.Event.GMOnly"))}</option><option value="all"${d.gmOnly ? "" : " selected"}>${esc(t("CALENDRY.Event.Everyone"))}</option></select></label>
+        <select name="visibility"><option value="gm"${d.gmOnly ? " selected" : ""}>${esc(hiddenLabel ?? t("CALENDRY.Event.GMOnly"))}</option><option value="all"${d.gmOnly ? "" : " selected"}>${esc(t("CALENDRY.Event.Everyone"))}</option></select></label>
       <label class="cal-check"><input type="checkbox" name="announce"${d.announce ? " checked" : ""}> ${esc(t("CALENDRY.Event.Announce"))}</label>
     </div>
     ${d.notesLocked
       ? `<p class="f-notes-locked dim">${esc(t("CALENDRY.Event.NotesLocked"))}</p>`
       : `<label class="f-notes"><span>${esc(t("CALENDRY.Event.Notes"))}</span><textarea name="notes" rows="3">${esc(d.notes)}</textarea></label>`}
   </div>`;
+}
+
+/**
+ * Grey out the parts of a rendered form that don't apply (repeat options, end date, time of day), now and on
+ * every change. Plain DOM, so the dialog and the Storybook preview share it.
+ * @param {ParentNode & EventTarget} root  Anything holding the form's fields.
+ */
+export function wireEventForm(root) {
+  const q = name => /** @type {HTMLInputElement} */ (root.querySelector(`[name=${name}]`));
+  const sync = () => {
+    const repeats = !!q("repeatUnit").value, ends = q("ends").value;
+    for (const n of ["every", "ends"]) q(n).disabled = !repeats;
+    q("count").disabled = !repeats || ends !== "count";
+    for (const n of ["untilDay", "untilMonth", "untilYear"]) q(n).disabled = !repeats || ends !== "until";
+    for (const n of ["hour", "minute"]) q(n).disabled = q("allDay").checked;
+  };
+  root.addEventListener("change", sync);
+  sync();
 }
 
 /**

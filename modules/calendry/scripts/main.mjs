@@ -17,6 +17,9 @@ import { makeHelpers } from "./api-helpers.mjs";
 import * as format from "./format.mjs";
 import * as moons from "./moons.mjs";
 import { advance } from "./time-controls.mjs";
+import { startSceneDarkness } from "./scene-darkness.mjs";
+import { registerEnrichers } from "./enrichers.mjs";
+import { startNewDay } from "./new-day.mjs";
 import { loadWorldCalendars, saveCalendar, deleteCalendar, duplicateCalendar } from "./custom-calendars.mjs";
 
 const ID = "calendry";
@@ -36,13 +39,15 @@ Hooks.once("init", () => {
   // here is enough. World settings are not readable yet, so the real calendar is applied at `setup`.
   CONFIG.time.worldCalendarClass = CalendarClass;
 
-  registerSettings();
+  registerSettings(CalendarManagerApp);
+  registerEnrichers();
 
   /** @type {any} */ (game.modules.get(ID)).api = {
     registry, selfTest, preview, diagnostics, setActiveCalendar, HudApp, CalendarApp, CalendarManagerApp, CalendarEditorApp, TemplatePickerApp, realtimeStatus,
     events: { list: listEvents, save: saveEvent, remove: removeEvent, onDay: eventsOnDay },
     realtime: { start: () => setRunning(true), stop: () => setRunning(false), isRunning, isPaused: () => !!game.paused },
     showCalendar: at => CalendarApp.showAt(at),
+    showDay: day => CalendarApp.showDay(day),
     isCalendarOpen: () => CalendarApp.instance.rendered,
     ...makeHelpers({ getCalendar: () => game.time.calendar, now: () => game.time.worldTime, localize: s => game.i18n.localize(s) }),
     advance,
@@ -84,6 +89,8 @@ Hooks.once("ready", async () => {
   await ready;
   await refreshHud();
   startRealtime();
+  startSceneDarkness();
+  startNewDay();
   await ensureStore();
   Hooks.on("pauseGame", redraw);
   Hooks.on("updateWorldTime", redraw);
@@ -93,27 +100,19 @@ Hooks.once("ready", async () => {
     Hooks.on(hook, () => redraw());
   }
   Hooks.on("calendry.calendarReady", redraw);
-  events.addEventListener("visibility", refreshHud);
+  events.addEventListener("visibility", () => { refreshHud(); ui.controls?.render(); });
 });
 
-// v13+ scene controls: a Record of controls, each with a Record of tools.
+// One toggle in the token controls (the group that is active nearly all the time) shows or hides the date bar.
+// The big calendar opens from the date bar; the calendar manager lives in the module settings.
 Hooks.on("getSceneControlButtons", controls => {
-  controls[ID] = {
-    name: ID, title: "CALENDRY.Controls.Calendar", icon: "fa-solid fa-calendar-days", order: 101, activeTool: "calendar",
-    tools: {
-      calendar: {
-        name: "calendar", title: "CALENDRY.Calendar", icon: "fa-solid fa-calendar-days",
-        order: 1, button: true, onChange: () => CalendarApp.toggle()
-      },
-      calendars: {
-        name: "calendars", title: "CALENDRY.Manager.Title", icon: "fa-solid fa-pen-ruler", visible: game.user.isGM,
-        order: 2, button: true, onChange: () => CalendarManagerApp.open()
-      },
-      dateBar: {
-        name: "dateBar", title: "CALENDRY.Controls.DateBar", icon: "fa-solid fa-clock",
-        order: 3, button: true, onChange: () => setSetting("hudVisible", !getSetting("hudVisible"))
-      }
-    }
+  const tokens = controls.tokens;
+  if (!tokens) return;
+  tokens.tools[ID] = {
+    name: ID, title: "CALENDRY.Controls.DateBar", icon: "fa-solid fa-calendar-days",
+    order: Object.keys(tokens.tools).length + 1, toggle: true, active: !!getSetting("hudVisible"),
+    visible: game.user.isGM || !!getSetting("showToPlayers"),
+    onChange: (_event, active) => { if (active !== getSetting("hudVisible")) setSetting("hudVisible", active); }
   };
 });
 

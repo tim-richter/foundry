@@ -20,9 +20,9 @@ export function setDateFormHtml(cal, c, t) {
       <input type="number" name="year" value="${c.year}" step="1" required></label>
     <div class="f-time"><span>${esc(t("CALENDRY.Time"))}</span>
       <div class="cal-clock">
-        <input type="number" name="hour" value="${c.hour}" min="0" max="${cal.days.hoursPerDay - 1}" step="1" required aria-label="${esc(t("CALENDRY.Hour"))}">
+        <input type="number" name="hour" value="${String(c.hour).padStart(2, "0")}" min="0" max="${cal.days.hoursPerDay - 1}" step="1" required aria-label="${esc(t("CALENDRY.Hour"))}">
         <b>:</b>
-        <input type="number" name="minute" value="${c.minute}" min="0" max="${cal.days.minutesPerHour - 1}" step="1" required aria-label="${esc(t("CALENDRY.Minute"))}">
+        <input type="number" name="minute" value="${String(c.minute).padStart(2, "0")}" min="0" max="${cal.days.minutesPerHour - 1}" step="1" required aria-label="${esc(t("CALENDRY.Minute"))}">
       </div>
     </div>
   </div>`;

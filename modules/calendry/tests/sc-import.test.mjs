@@ -50,6 +50,9 @@ describe("converting a Gregorian Simple Calendar", () => {
   it("carries over the display formats", () => {
     expect(r.config.calendry.formats).toEqual({ date: "MMMM DD, YYYY", time: "HH:mm:ss", yearPrefix: "", yearPostfix: "" });
   });
+  it("keeps each season's sunrise and sunset", () => {
+    expect(r.config.calendry.seasonDaylight).toEqual([0, 1, 2, 3].map(() => ({ sunrise: 6, sunset: 18 })));
+  });
   it("turns season start months into whole-month seasons that wrap the year end", () => {
     expect(r.config.seasons.values.map(s => [s.name, s.monthStart, s.monthEnd])).toEqual([["Spring", 3, 5], ["Summer", 6, 8], ["Fall", 9, 11], ["Winter", 12, 2]]);
     expect(r.warnings.some(w => w.includes("rounded to whole months"))).toBe(true);

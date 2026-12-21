@@ -1,6 +1,8 @@
 // @ts-check
 // What the editor and calendar-manager windows show, computed from plain data. Pure (no Foundry imports), so the real
 // windows, Storybook and the tests all share it.
+import { hoursText } from "./daylight.mjs";
+import { DEFAULT_DAYLIGHT } from "./sky.mjs";
 import { createMath } from "./math/calendar-math.mjs";
 import { toMathDef } from "./calendar-data.mjs";
 import { buildMonthView } from "./view-model.mjs";
@@ -67,9 +69,12 @@ export function editorView(d, problems, { tab = "general", previewAt = null, loc
     },
     seasons: d.seasons.map((s, i) => ({
       ...s, i, n: i + 1, flagName: flag(`seasons.${i}.name`), flagFrom: flag(`seasons.${i}.from`), flagTo: flag(`seasons.${i}.to`),
+      flagSunrise: flag(`seasons.${i}.sunrise`), flagSunset: flag(`seasons.${i}.sunset`),
       fromOptions: sel(monthOptions, s.from), toOptions: sel(monthOptions, s.to)
     })),
     moons: d.moons.map((m, i) => ({ ...m, cycleDays: show(m.cycleDays), offsetDays: show(m.offsetDays), i, n: i + 1, flagName: flag(`moons.${i}.name`), flagCycle: flag(`moons.${i}.cycleDays`) })),
+    // What a blank sunrise/sunset means on this calendar's clock: a quarter and three quarters of the day.
+    daylightDefault: { sunrise: hoursText(d.clock.hours * DEFAULT_DAYLIGHT.sunrise, d.clock.minutes), sunset: hoursText(d.clock.hours * DEFAULT_DAYLIGHT.sunset, d.clock.minutes) },
     moonsFlag: flag("moons"),
     problems: problems.map(p => ({ message: p.message, level: p.level, isError: p.level === "error", tab: tabOf(p.path) })),
     hasErrors: hasErrors(problems), canSave: !hasErrors(problems),

@@ -19,11 +19,13 @@ const pad2 = n => String(n).padStart(2, "0");
  * @param {{id:string, name:string, event:any, gmOnly:boolean}[]} input.stored  Events this user can see.
  * @param {{year:number, month:number}|null} [input.at]      Month being viewed (null = now).
  * @param {{year:number, month:number, dayOfMonth:number}|null} [input.selected]  Day being looked at (null = today).
- * @param {boolean} [input.canEdit]       Can this user change events and time?
+ * @param {boolean} [input.canEdit]       Is this user a GM (may change any event, and the time)?
+ * @param {boolean} [input.canAdd]        May this user add events? Defaults to canEdit. A player's own events carry
+ *   `canEdit: true` on the stored event itself.
  * @param {(s:string)=>string} [input.localize]
  * @param {(key:string, data:object)=>string} [input.format]
  */
-export function buildCalendarContext({ cal, calendarId, worldTime, now, stored, at = null, selected = null, canEdit = false, localize = s => s, format = k => k }) {
+export function buildCalendarContext({ cal, calendarId, worldTime, now, stored, at = null, selected = null, canEdit = false, canAdd = canEdit, localize = s => s, format = k => k }) {
   const math = cal.math;
   const ctx = makeEventContext(cal, math, calendarId);
   const today = { year: now.year, month: now.month, dayOfMonth: now.dayOfMonth };
@@ -66,7 +68,11 @@ export function buildCalendarContext({ cal, calendarId, worldTime, now, stored, 
   };
   const row = o => {
     const s = /** @type {any} */ (byId.get(o.event.id));
-    return { id: s.id, name: s.name, color: s.event.color, gmOnly: s.gmOnly, timeText: timeText(o), repeatText: describeRepeat(s.event, localize), canEdit };
+    const privateText = s.isPrivate ? (canEdit && s.ownerName ? format("CALENDRY.Event.PrivateOf", { name: s.ownerName }) : localize("CALENDRY.Event.Private")) : "";
+    return {
+      id: s.id, name: s.name, color: s.event.color, gmOnly: !!s.gmOnly, privateText, timeText: timeText(o),
+      repeatText: describeRepeat(s.event, localize), canEdit: canEdit || !!s.canEdit
+    };
   };
 
   const nowDay = Math.floor(worldTime / ctx.spd);
@@ -92,7 +98,7 @@ export function buildCalendarContext({ cal, calendarId, worldTime, now, stored, 
 
   const otherCalendar = stored.filter(s => s.event.repeat && s.event.calendar !== calendarId).length;
   return {
-    view, todayText: describeMoment(cal, now, localize), pick: canEdit, selectedDay, upcoming,
+    view, todayText: describeMoment(cal, now, localize), pick: canAdd || canEdit, canAdd, canJump: canEdit, selectedDay, upcoming,
     otherCalendarText: otherCalendar ? format("CALENDRY.Event.OtherCalendar", { count: otherCalendar }) : "",
     viewingToday: view.year === now.year && (view.monthIndex === now.month || view.after.concat(view.before).some(f => f.monthIndex === now.month)),
     calendarName: localize(cal.name), hasGrid: view.monthIndex !== null

@@ -166,6 +166,24 @@
         "offsetDays": 7.5,
         "color": "#f87171"
       }
+    ],
+    "seasonDaylight": [
+      {
+        "sunrise": 5.5,
+        "sunset": 15.5
+      },
+      {
+        "sunrise": 4.0,
+        "sunset": 17.75
+      },
+      {
+        "sunrise": 5.5,
+        "sunset": 15.0
+      },
+      {
+        "sunrise": 7.0,
+        "sunset": 13.0
+      }
     ]
   }
 }

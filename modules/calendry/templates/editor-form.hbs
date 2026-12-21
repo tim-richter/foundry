@@ -87,12 +87,15 @@
 {{#if isTab.seasons}}
   <p class="dim hint">{{localize "CALENDRY.Editor.SeasonsHint"}}</p>
   <div class="cal-list">
+    {{#if seasons.length}}<div class="cal-list-head cal-seasons"><span>{{localize "CALENDRY.Editor.Name"}}</span><span>{{localize "CALENDRY.Editor.From"}}</span><span></span><span>{{localize "CALENDRY.Editor.To"}}</span><span data-tooltip="{{localize 'CALENDRY.Editor.DaylightHint'}}">{{localize "CALENDRY.Editor.Sunrise"}}</span><span data-tooltip="{{localize 'CALENDRY.Editor.DaylightHint'}}">{{localize "CALENDRY.Editor.Sunset"}}</span><span></span></div>{{/if}}
     {{#each seasons}}
       <div class="cal-list-row cal-seasons">
         <input type="text" name="seasons.{{i}}.name" class="{{flagName}}" value="{{name}}" placeholder="{{localize 'CALENDRY.Editor.Name'}}">
         <select name="seasons.{{i}}.from" class="{{flagFrom}}">{{#each fromOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
         <span class="dim">→</span>
         <select name="seasons.{{i}}.to" class="{{flagTo}}">{{#each toOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        <input type="text" name="seasons.{{i}}.sunrise" class="{{flagSunrise}}" value="{{sunrise}}" placeholder="{{@root.daylightDefault.sunrise}}" inputmode="numeric">
+        <input type="text" name="seasons.{{i}}.sunset" class="{{flagSunset}}" value="{{sunset}}" placeholder="{{@root.daylightDefault.sunset}}" inputmode="numeric">
         <button type="button" class="cal-icon" data-action="removeRow" data-list="seasons" data-index="{{i}}"><i class="fa-solid fa-xmark"></i></button>
       </div>
     {{/each}}

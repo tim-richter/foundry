@@ -8,7 +8,9 @@
       </span>
     </button>
     {{#if moons.length}}<span class="cal-moons">{{#each moons}}<span class="cal-moon-wrap" data-tooltip="{{this.tooltip}}">{{{this.svg}}}</span>{{/each}}</span>{{/if}}
+    {{#if sky}}<span class="cal-sky" data-tooltip="{{sky.tooltip}}">{{{sky.svg}}}</span>{{/if}}
     <span class="cal-time">{{moment.timeText}}</span>
+    <button type="button" class="cal-icon" data-action="openCalendar" data-tooltip="CALENDRY.OpenCalendar"><i class="fa-solid fa-calendar-days"></i></button>
     {{#if isGM}}
       <button type="button" class="cal-icon cal-play {{#if realtime.ticking}}ticking{{else if realtime.running}}waiting{{/if}}" data-action="toggleRealtime"
         data-tooltip="{{#if realtime.running}}CALENDRY.PauseRealtime{{else}}CALENDRY.StartRealtime{{/if}}"><i class="fa-solid {{#if realtime.running}}fa-pause{{else}}fa-play{{/if}}"></i></button>

@@ -23,9 +23,20 @@
       "day": "days"
     },
     "Relay": {
-      "NoGM": "No Game Master is connected, so the time can't be changed right now."
+      "NoGM": "No Game Master is connected, so the time can't be changed right now.",
+      "NoGMEvents": "No Game Master is connected, so events can't be saved right now.",
+      "EventRefused": "Your event wasn't saved: {reason}."
     },
     "Settings": {
+      "ManagerOpen": "Manage calendars",
+      "DayCard": "New-day card in chat",
+      "DayCardHint": "When the date moves forward, post a card with the date, season, festival, sunrise and sunset, the moons, and the day's events. Players' private events are never shown; GM-only events only on the GM-only card.",
+      "DayCardAll": "For everyone",
+      "DayCardGM": "For the GM only",
+      "DayCardOff": "Off",
+      "PlayerEvents": "Players can add events",
+      "PlayerEventsHint": "Players add their own events in the month window: private (only them and the GM) or for everyone. They can change and delete only their own. Saved through the Game Master's client, so a Game Master has to be connected.",
+      "ManagerHint": "Choose the world's calendar, and make or edit your own.",
       "TimeControlRole": "Who may change the time",
       "TimeControlRoleHint": "The Game Master always can. Others get step buttons (up to one day at a time) that ask the Game Master's client to do it, so a Game Master has to be connected.",
       "RoleGM": "Game Master only",
@@ -42,11 +53,12 @@
       "HudLocked": "Lock the date bar position",
       "HudLockedHint": "Hides the drag handle so the bar can't be moved by accident.",
       "ShowMoons": "Show moons on the date bar",
-      "ShowMoonsHint": "Your own screen only. At most three moons are shown; the calendar lists them all."
+      "ShowMoonsHint": "Your own screen only. At most three moons are shown; the calendar lists them all.",
+      "ShowSky": "Show the sky on the date bar",
+      "ShowSkyHint": "Your own screen only. A small arc the sun crosses by day and the moon by night. Sunrise and sunset come from the calendar's seasons."
     },
     "Controls": {
-      "Calendar": "Calendar",
-      "DateBar": "Date bar"
+      "DateBar": "Show the date bar"
     },
     "Time": "Time",
     "StartRealtime": "Run time in real time",
@@ -79,7 +91,7 @@
     },
     "Ends": {
       "never": "Never",
-      "count": "After a number of times",
+      "count": "After N times",
       "until": "On a date"
     },
     "Event": {
@@ -111,7 +123,39 @@
       "Save": "Save",
       "DeleteConfirm": "Delete this event? Its journal page is deleted too.",
       "GMOnlyBadge": "GM only",
+      "OnlyMe": "Only me (and the GM)",
+      "OnlyOwner": "Only {name} (and the GM)",
+      "Private": "Private: only you and the GM see it",
+      "PrivateOf": "{name}'s private event",
       "Today": "Today"
+    },
+    "DayCard": {
+      "Daylight": "Sunrise {sunrise} · sunset {sunset}",
+      "DaysPassed": "{n} days have passed.",
+      "Festival": "Festival day"
+    },
+    "Link": {
+      "Today": "Today",
+      "Tomorrow": "Tomorrow",
+      "Yesterday": "Yesterday",
+      "InDays": "In {n} days",
+      "DaysAgo": "{n} days ago",
+      "Copy": "Copy a link to this day (paste it into a journal)",
+      "Copied": "Copied {text}"
+    },
+    "Scene": {
+      "Follow": "Follow the time of day",
+      "FollowHint": "Calendry sets this scene's darkness from the time: light by day, dark at night, fading through dawn and dusk. A full moon makes nights a little lighter. Locked darkness is left alone. Lights with a darkness range turn on and off with it.",
+      "Night": "Night darkness",
+      "NightHint": "How dark the scene gets in the middle of the night."
+    },
+    "Sky": {
+      "SunriseIn": "Sunrise in {time}",
+      "SunsetIn": "Sunset in {time}",
+      "Period": {
+        "night": "Night", "dawn": "Dawn", "morning": "Morning", "midday": "Midday",
+        "afternoon": "Afternoon", "dusk": "Dusk", "evening": "Evening"
+      }
     },
     "Moon": {
       "FullMoon": "Full moon",
@@ -183,7 +227,12 @@
       "RuleEvery": "every {n} years",
       "RuleExcept": "except every {n}",
       "RuleUnless": "but still every {n}",
-      "SeasonsHint": "Seasons run from one month to another. They may wrap around the end of the year.",
+      "SeasonsHint": "Seasons run from one month to another. They may wrap around the end of the year. Sunrise and sunset (like 6:30) are optional: each holds in the middle of its season and the days in between blend smoothly. Blank means a quarter and three quarters of the day.",
+      "From": "From",
+      "To": "To",
+      "Sunrise": "Sunrise",
+      "Sunset": "Sunset",
+      "DaylightHint": "Optional, like 6:30. The sky arc and scenes that follow the time of day use it.",
       "MoonsHint": "Cycle is in days and may be fractional. Offset is how many days after the start of day 0 the first new moon falls.",
       "Cycle": "Cycle (days)",
       "Offset": "Offset (days)",

@@ -61,7 +61,8 @@ function announceEvents(stored, ctx, from, worldTime, fromDay, toDay) {
     const s = /** @type {import("./event-store.mjs").StoredEvent} */ (byId.get(o.event.id));
     const info = { id: s.id, uuid: s.uuid, name: s.name, time: o.time, day: o.day, color: s.event.color, html: s.html, event: s.event };
     Hooks.callAll("calendry.eventOccurs", info);
-    if (s.event.announce) announce.push(info);
+    // A player's private reminder is theirs: the GM can see it, but isn't pinged by it.
+    if (s.event.announce && !(s.isPrivate && s.ownerId !== game.user.id)) announce.push(info);
   }
   if (announce.length > MAX_TOASTS) {
     ui.notifications.info(game.i18n.format("CALENDRY.Event.Summary", { count: announce.length }));

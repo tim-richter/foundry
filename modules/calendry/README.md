@@ -8,7 +8,12 @@ Calendry is written from scratch. It was inspired by [Seasons & Stars](https://g
 
 ## What it does
 
-- **Date bar.** A small draggable bar with the date, time of day, season and up to three moon phases. Players see it read-only (a world setting can hide it from them). The GM gets time controls: ±10 minutes to ±1 day, a custom step, and *Set date…*.
+- **Date bar.** A small draggable bar with the date, time of day, season and up to three moon phases, plus a small sky arc: the sun crosses it by day and the first moon (in its phase) by night, with dawn and dusk colours. Its tooltip names the time of day and counts down to sunrise or sunset. Sunrise and sunset come from the calendar's seasons (see below).
+- **Sunrise and sunset by season.** In the editor's *Seasons* tab each season can have a sunrise and sunset (like `6:30`, in the calendar's own hours). Each holds in the middle of its season and the days in between blend linearly, so days lengthen and shorten a little every day instead of jumping when the season changes. Blank means a quarter and three quarters of the day. Stored as `calendry.seasonDaylight` (one `{sunrise, sunset}` per season, in hours), imported from Simple Calendar's season sunrise/sunset, and set to temperate values in the bundled calendars that have seasons.
+- **Scene darkness follows the time (opt-in).** In a scene's *Environment* tab, tick **Follow the time of day** and the active GM's client keeps its darkness level in step with the sky: 0 by day, the scene's **night darkness** (default 0.85) at night, fading through dawn and dusk. If the calendar has moons, the brightest one lightens the night by up to 0.15 at full moon. Scenes with *Lock darkness* are never touched. Lights with a darkness range (lanterns, streetlights) then switch on at dusk and off at dawn by themselves. Changes come in steps of 0.02, at most every 1.5 seconds, so real-time mode doesn't flood the server. Players see it read-only (a world setting can hide it from them). The GM gets time controls: ±10 minutes to ±1 day, a custom step, and *Set date…*.
+- **Date links in journals.** Write `@Date[1492-5-15]{the Feast of the Moon}` in any journal, item or chat text: it becomes a link that opens the month window on that day, with "in 3 days" or "12 days ago" as its tooltip. Leave out `{…}` to show the date itself; add a time with `@Date[1492-5-15 18:30]`. The month counts by position in the calendar's month list from 1, festival months included (as in the editor). The link button next to a day in the month window copies its `@Date[…]` for you. `@Now` writes the current date; `@Now[time]`, `@Now[datetime]`, `@Now[weekday]`, `@Now[season]` and `@Now[year]` the rest. Text is enriched when it's shown, so these are as of the moment the page opens.
+- **New-day card.** When the date moves forward, the active GM's client posts a chat card: date, weekday, season, festival day, sunrise and sunset (if the calendar's seasons have them), each moon's phase, and the day's events. World setting **New-day card in chat**: for everyone (default), for the GM only, or off. The everyone card shows only public events; players' private events never appear. A run of days (real-time at speed, or a jump) becomes one card for the last day, saying how many days passed. Going back in time posts nothing.
+- **Player events.** With the world setting **Players can add events** (on by default), players add events in the month window too: private (only them and the GM) or for everyone. They can change and delete only their own. Players can't create journal pages, so their changes go over the socket to the active GM's client, which checks them (their own events only, plain event data only, no HTML) and saves them; a GM has to be connected. A player's private event shows a lock; the GM sees whose it is but isn't sent its reminders.
 - **Month window.** A month grid with festival days, moon markers, and your events. Click a day for its details.
 - **Real-time advancement.** The GM can let world time run at 1×, 10×, 60×, 10 min/s or 1 h/s. It only runs on the active GM's client, only while the game is unpaused, and it is off after every login.
 - **Events.** Notes on a date, with an optional time, a colour, and repeating every N days, weeks, months or years (forever, N times, or until a date). They can be GM-only or visible to everyone, and can announce themselves with a toast when time reaches them.
@@ -32,7 +37,7 @@ These follow published or wiki sources; each calendar's description says what is
 
 ## Using it
 
-Open the calendar from the **calendar** button in the scene controls. A second button shows or hides the date bar. GMs also get a **Calendars** button, which opens the calendar manager. The calendar window has the same button in its header.
+The **calendar** toggle in the token controls shows or hides the date bar. Open the month window from the calendar button on the date bar (or by clicking the date). GMs open the calendar manager from **Configure Settings → Calendry → Manage calendars**, or from the header of the month window.
 
 ### Choosing a calendar
 
@@ -135,7 +140,7 @@ For your own code, `api` also has `formatDate(time?, format?)`, `dateToWorldTime
 
 ## Settings
 
-World: **show the date bar to players**. Per device: **show the date bar**, **lock its position**, **show moons on it**. The active calendar and your own calendars are stored in hidden world settings; use the **Calendars** window to change them.
+World: **show the date bar to players**. Per device: **show the date bar**, **lock its position**, **show moons on it**, **show the sky on it**. The active calendar and your own calendars are stored in hidden world settings; use the calendar manager (**Manage calendars** in the module settings) to change them.
 
 ## Good to know
 
@@ -153,5 +158,7 @@ npm test -w @foundry/calendry   # Node's built-in test runner; pure logic, no Fo
 npm run check                   # manifests and syntax
 npm run storybook               # preview the windows without Foundry
 ```
+
+Storybook covers every view: `Calendry/Date bar`, `Month`, `Dialogs` (set date, add/edit event, the confirmations), `Editor` (tabs, manager, template picker) and `In Foundry` (the new-day chat card, `@Date`/`@Now` in a journal, the scene-config fields). All styling comes from shared tokens and primitives at the top of `styles/calendry.css` (fields, labels, buttons, checkboxes, panels); add a view by using those classes, not new one-off rules.
 
 The calendar maths, registry, month view, events, moons, and editor model are pure modules tested in Node. The windows, settings and the `CalendarData` subclass need Foundry and were verified in v14.371.
