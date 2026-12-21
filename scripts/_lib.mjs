@@ -36,3 +36,22 @@ export function foundryData() {
   }
   return null;
 }
+
+export const repo = "tim-richter/foundry";
+
+/** Release tag and the URLs a released module's manifest must carry for its current version. */
+export function releaseInfo(manifest) {
+  const tag = `${manifest.id}-v${manifest.version}`;
+  const base = `https://github.com/${repo}/releases/download/${tag}`;
+  return {
+    tag,
+    zipName: `${manifest.id}-${manifest.version}.zip`,
+    manifest: `https://raw.githubusercontent.com/${repo}/master/modules/${manifest.id}/module.json`,
+    download: `${base}/${manifest.id}-${manifest.version}.zip`,
+    versionManifest: `${base}/module.json`,
+    notes: `https://github.com/${repo}/releases/tag/${tag}`,
+  };
+}
+
+/** Modules opt in to releases by having a `manifest` URL. */
+export const isReleased = manifest => Boolean(manifest.manifest);

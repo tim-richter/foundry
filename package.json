@@ -10,7 +10,8 @@
     "new": "node scripts/new-module.mjs",
     "storybook": "pnpm --filter @foundry/storybook dev",
     "check": "node scripts/check.mjs",
-    "docs": "pnpm --filter @foundry/docs dev"
+    "docs": "pnpm --filter @foundry/docs dev",
+    "release": "node scripts/release.mjs"
   },
   "packageManager": "pnpm@12.9.1"
 }

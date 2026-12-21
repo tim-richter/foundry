@@ -11,7 +11,8 @@ for (const { dir, manifest } of listModules()) {
   if (only && manifest.id !== only) continue;
   const zip = path.join(dist, `${manifest.id}-${manifest.version}.zip`);
   fs.rmSync(zip, { force: true });
-  execFileSync("zip", ["-r", "-q", zip, ".", "-x", "node_modules/*", "-x", "*.zip"], { cwd: dir });
+  execFileSync("zip", ["-r", "-q", zip, ".", "-x", "node_modules/*", "-x", "*.zip", "-x", "tests/*", "-x", "package.json"], { cwd: dir });
+  if (!fs.existsSync(path.join(dir, "LICENSE"))) execFileSync("zip", ["-q", "-j", zip, path.join(root, "LICENSE")]);
   fs.copyFileSync(path.join(dir, "module.json"), path.join(dist, `${manifest.id}.module.json`));
   console.log(`built ${path.relative(root, zip)}`);
 }

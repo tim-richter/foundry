@@ -3,8 +3,32 @@
   "title": "Calendry: Simple Calendar compatibility",
   "description": "Lets modules written for Simple Calendar's API (SimpleCalendar.api and its hooks) run on Calendry.",
   "version": "0.1.0",
-  "authors": [{ "name": "Tim" }],
-  "compatibility": { "minimum": "14", "verified": "14.371" },
-  "relationships": { "requires": [{ "id": "calendry", "type": "module" }] },
-  "esmodules": ["scripts/main.mjs"]
+  "authors": [
+    {
+      "name": "Tim Richter",
+      "url": "https://github.com/tim-richter"
+    }
+  ],
+  "url": "https://tim-richter.github.io/foundry/calendry/simple-calendar-compatibility/",
+  "manifest": "https://raw.githubusercontent.com/tim-richter/foundry/master/modules/calendry-simple-calendar/module.json",
+  "download": "https://github.com/tim-richter/foundry/releases/download/calendry-simple-calendar-v0.1.0/calendry-simple-calendar-0.1.0.zip",
+  "license": "LICENSE",
+  "readme": "README.md",
+  "bugs": "https://github.com/tim-richter/foundry/issues",
+  "changelog": "https://github.com/tim-richter/foundry/releases",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "calendry",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ]
 }

@@ -1,0 +1,31 @@
+name: Release modules
+
+# Bumping "version" in a released module's module.json on master publishes it:
+# a GitHub release <id>-v<version> with the zip and module.json, then Foundry's package release API.
+on:
+  push:
+    branches: [master]
+    paths: ["modules/*/module.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/check.mjs
+      - run: node scripts/release.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOUNDRY_TOKEN_CALENDRY: ${{ secrets.FOUNDRY_TOKEN_CALENDRY }}
+          FOUNDRY_TOKEN_CALENDRY_SIMPLE_CALENDAR: ${{ secrets.FOUNDRY_TOKEN_CALENDRY_SIMPLE_CALENDAR }}

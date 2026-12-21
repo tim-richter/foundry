@@ -11,6 +11,10 @@ apps/docs/        user guides (Astro + Starlight), published to GitHub Pages
 scripts/          link / package / check / new-module
 ```
 
+## Releasing
+
+Calendry and its Simple Calendar compatibility module are released (they have a `manifest` URL in `module.json`). To release one, bump its `version`, update `download` to match (`pnpm run check` says what it should be) and push to master: `.github/workflows/release.yml` creates the GitHub release `<id>-v<version>` with the zip and `module.json`, then registers the version on foundryvtt.com if the repo secret `FOUNDRY_TOKEN_<ID>` (e.g. `FOUNDRY_TOKEN_CALENDRY_SIMPLE_CALENDAR`) holds the package's release token. The stable manifest URL is the raw `module.json` on master.
+
 ## Workflow
 
 ```sh
@@ -19,6 +23,7 @@ pnpm run link                  # symlink every module into Data/modules (edit li
 pnpm run sync --watch          # Windows Foundry + WSL repo: copy into Data/modules (auto-detected)
 pnpm run check                 # validate manifests + JS syntax
 pnpm run package [id]          # dist/<id>-<version>.zip + manifest
+pnpm run release --dry-run     # which modules have an unreleased version (CI does the real release)
 pnpm run new my-mod "My Mod"   # scaffold another module
 pnpm run storybook             # preview the UI at http://localhost:6006 (no Foundry needed)
 pnpm run docs                  # user guides at http://localhost:4321/foundry/ (deployed to https://tim-richter.github.io/foundry/ on push to master)
