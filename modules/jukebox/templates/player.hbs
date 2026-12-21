@@ -1,0 +1,82 @@
+<div class="jb-player {{#unless paused}}is-playing{{/unless}}">
+  <button type="button" data-action="popout" class="jb-icon jb-popout" data-tooltip="JUKEBOX.PopOut"><i class="fa-solid fa-up-right-from-square"></i></button>
+
+  <section class="jb-hero">
+    <div class="jb-art">
+      <i class="fa-solid fa-music"></i>
+      <div class="jb-eq"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="jb-meta">
+      {{#if track}}
+        <div class="jb-title">{{track.name}}</div>
+        <div class="jb-sub">{{#if paused}}Paused{{else}}{{#if looping}}Looping{{else}}Now playing{{/if}}{{/if}}</div>
+      {{else}}
+        <div class="jb-title dim">{{localize "JUKEBOX.NothingPlaying"}}</div>
+        <div class="jb-sub">{{#if isGM}}Pick a track below{{else}}Waiting for the GM{{/if}}</div>
+      {{/if}}
+    </div>
+  </section>
+
+  <section class="jb-seek">
+    <span class="jb-t" data-pos>0:00</span>
+    <input type="range" name="seek" min="0" max="{{duration}}" step="1" value="0" {{#unless track}}disabled{{/unless}} {{#unless isGM}}disabled{{/unless}}>
+    <span class="jb-t">{{durationText}}</span>
+  </section>
+
+  <section class="jb-controls">
+    {{#if isGM}}
+      <button type="button" class="jb-icon {{#if shuffle}}on{{/if}}" data-action="shuffle" data-tooltip="Shuffle (with loop: all)"><i class="fa-solid fa-shuffle"></i></button>
+      <button type="button" class="jb-icon" data-action="prev"><i class="fa-solid fa-backward-step"></i></button>
+      <button type="button" class="jb-icon jb-main" data-action="toggle"><i class="fa-solid {{#if paused}}fa-play{{else}}fa-pause{{/if}}"></i></button>
+      <button type="button" class="jb-icon" data-action="next"><i class="fa-solid fa-forward-step"></i></button>
+      <button type="button" class="jb-icon {{#unless (eq loop 'none')}}on{{/unless}}" data-action="loop" data-tooltip="Loop: {{loop}}"><i class="fa-solid {{#if (eq loop 'one')}}fa-repeat{{else}}fa-rotate{{/if}}"></i></button>
+    {{/if}}
+    <div class="jb-volume">
+      <button type="button" class="jb-icon" data-action="mute"><i class="fa-solid {{#if muted}}fa-volume-xmark{{else}}fa-volume-high{{/if}}"></i></button>
+      <input type="range" name="volume" min="0" max="1" step="0.01" value="{{volume}}">
+    </div>
+  </section>
+
+  <section class="jb-panel">
+    <h4>{{localize "JUKEBOX.Queue"}}</h4>
+    <ol class="jb-list">
+      {{#each queue}}
+        <li><span class="name">{{track.name}}</span>
+          {{#if ../isGM}}<button type="button" class="jb-icon sm" data-action="dequeue" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+        </li>
+      {{else}}
+        <li class="dim">{{localize "JUKEBOX.QueueEmpty"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+
+  {{#if isGM}}
+  <section class="jb-panel grow">
+    <h4>{{localize "JUKEBOX.Library"}}
+      <button type="button" class="jb-icon sm" data-action="library" data-tooltip="Manage library"><i class="fa-solid fa-gear"></i></button>
+    </h4>
+    <nav class="jb-crumbs">
+      {{#each view.crumbs}}
+        <button type="button" data-action="openFolder" data-id="{{id}}">{{#unless id}}<i class="fa-solid fa-house"></i> {{/unless}}{{name}}</button>
+        {{#unless @last}}<i class="fa-solid fa-chevron-right sep"></i>{{/unless}}
+      {{/each}}
+    </nav>
+    <ul class="jb-list">
+      {{#each view.folders}}
+        <li class="folder">
+          <button type="button" class="name" data-action="openFolder" data-id="{{id}}"><i class="fa-solid fa-folder"></i>{{name}}</button>
+          <span class="dur">{{trackCount}}</span>
+          <button type="button" class="jb-icon sm" data-action="enqueueFolder" data-id="{{id}}" data-tooltip="JUKEBOX.Enqueue"><i class="fa-solid fa-list"></i></button>
+        </li>
+      {{/each}}
+      {{#each view.tracks}}
+        <li class="{{#if (eq id ../track.id)}}current{{/if}}">
+          <button type="button" class="name" data-action="playTrack" data-id="{{id}}"><i class="fa-solid fa-play"></i>{{name}}</button>
+          <span class="dur">{{durationText}}</span>
+        </li>
+      {{/each}}
+      {{#if isEmpty}}<li class="dim">{{localize "JUKEBOX.EmptyFolder"}}</li>{{/if}}
+    </ul>
+  </section>
+  {{/if}}
+</div>

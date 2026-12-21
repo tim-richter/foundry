@@ -1,0 +1,11 @@
+{
+  "id": "jukebox",
+  "title": "Jukebox",
+  "description": "Manage music files in your world and stream them, in sync, to every connected player.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Tim" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/jukebox.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }]
+}

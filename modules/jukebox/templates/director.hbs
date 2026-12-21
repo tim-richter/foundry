@@ -1,0 +1,232 @@
+<div class="dr cat-{{tab}} {{#if selecting}}selecting{{/if}}">
+  <header class="dr-head">
+    <nav class="dr-tabs">
+      {{#each tabs}}
+        <button type="button" data-action="setTab" data-tab="{{id}}" class="tab-{{id}} {{#if active}}on{{/if}}">
+          <i class="fa-solid {{icon}}"></i> {{label}}{{#if count}} <b>{{count}}</b>{{/if}}
+        </button>
+      {{/each}}
+    </nav>
+    <div class="dr-tools">
+      <label class="dr-search"><i class="fa-solid fa-magnifying-glass"></i><input class="dr-filter" type="search" placeholder="Filter…" value="{{filter}}"></label>
+      {{#unless isTags}}
+      <button type="button" data-action="newFolder"><i class="fa-solid fa-folder-plus"></i> {{localize "JUKEBOX.NewFolder"}}</button>
+      <button type="button" data-action="browseFiles"><i class="fa-solid fa-file-audio"></i> Import files</button>
+      <button type="button" data-action="browseFolder"><i class="fa-solid fa-folder-open"></i> Import folder</button>
+      <button type="button" data-action="scan" data-tooltip="Register files already in Data/jukebox"><i class="fa-solid fa-rotate"></i> Scan</button>
+      {{/unless}}
+      {{#if dashboard}}<button type="button" data-action="newTag"><i class="fa-solid fa-tag"></i> New tag</button>
+      <button type="button" data-action="newGroup"><i class="fa-solid fa-layer-group"></i> New group</button>{{/if}}
+      {{#if filtered}}{{#if tagMusic}}<button type="button" data-action="enqueueTag"><i class="fa-solid fa-list"></i> Queue music</button>{{/if}}{{/if}}
+      {{#unless dashboard}}<button type="button" data-action="toggleSelect" class="{{#if selecting}}on{{/if}}"><i class="fa-solid fa-square-check"></i> Select</button>{{/unless}}
+      <button type="button" data-action="stopAll" class="danger"><i class="fa-solid fa-circle-stop"></i> Stop all</button>
+    </div>
+    <div class="dr-progress" hidden><progress max="1" value="0"></progress><span></span></div>
+  </header>
+
+  <main class="dr-main">
+    {{#if isTags}}
+    <nav class="jb-crumbs">
+      {{#each crumbs}}
+        <button type="button" data-action="{{action}}" data-tag="{{tag}}" data-group="{{group}}">{{#if home}}<i class="fa-solid fa-tags"></i> {{/if}}{{label}}</button>
+        {{#unless @last}}<i class="fa-solid fa-chevron-right sep"></i>{{/unless}}
+      {{/each}}
+    </nav>
+    {{else}}
+    <nav class="jb-crumbs">
+      {{#each view.crumbs}}
+        <button type="button" data-action="openFolder" data-id="{{id}}" data-drop="{{id}}">{{#unless id}}<i class="fa-solid fa-house"></i> {{/unless}}{{name}}</button>
+        {{#unless @last}}<i class="fa-solid fa-chevron-right sep"></i>{{/unless}}
+      {{/each}}
+    </nav>
+    {{/if}}
+
+    {{#if selecting}}
+    <div class="dr-selbar">
+      <b><span data-selcount>{{selCount}}</span> selected</b>
+      <button type="button" data-action="selectAll">Select all</button>
+      <button type="button" data-action="selectNone">Clear</button>
+      <span class="spacer"></span>
+      {{#unless isTags}}<button type="button" data-need data-action="bulkMove" {{#unless selCount}}disabled{{/unless}}><i class="fa-solid fa-folder-tree"></i> Move to…</button>{{/unless}}
+      <button type="button" data-need data-action="bulkTag" {{#unless selCount}}disabled{{/unless}}><i class="fa-solid fa-tags"></i> Tags…</button>
+      {{#if canQueue}}<button type="button" data-need data-action="bulkQueue" {{#unless selCount}}disabled{{/unless}}><i class="fa-solid fa-list"></i> Queue</button>{{/if}}
+      <button type="button" data-need class="danger" data-action="bulkDelete" {{#unless selCount}}disabled{{/unless}}><i class="fa-solid fa-trash"></i> Delete</button>
+      <button type="button" data-action="toggleSelect">Done</button>
+    </div>
+    {{/if}}
+
+    <div class="dr-scroll">
+      {{#if dashboard}}
+        {{#each sections}}
+          <section class="tag-section {{#if collapsed}}collapsed{{/if}}" {{#if id}}data-dropgroup="{{id}}"{{/if}}>
+            <header class="tag-sec-head">
+              <button type="button" class="jb-icon sm tag-sec-toggle" data-action="toggleGroup" data-group="{{id}}"><i class="fa-solid fa-chevron-down"></i></button>
+              <button type="button" class="tag-sec-title" data-action="openGroup" data-group="{{id}}" data-tooltip="Show everything in {{name}}">{{name}}</button>
+              <em>{{itemCount}} sounds · {{tagCount}} tags</em>
+              {{#if editable}}<button type="button" class="jb-icon sm" data-action="editGroup" data-group="{{id}}" data-tooltip="Edit group"><i class="fa-solid fa-pen"></i></button>{{/if}}
+            </header>
+            {{#unless collapsed}}
+            <div class="tag-grid">
+              {{#each cards}}
+                <div class="tag-wrap" data-name="{{tag}}" draggable="true" data-drag="tag" data-id="{{tag}}">
+                  <button type="button" class="tag-card {{#if unused}}unused{{/if}}" style="--hue:{{hue}}" data-action="openTag" data-tag="{{tag}}">
+                    <span class="tag-name"><i class="fa-solid {{icon}}"></i>{{tag}}</span>
+                    <span class="tag-total">{{total}}</span>
+                    <span class="tag-parts">{{#each parts}}<span class="part part-{{id}}" data-tooltip="{{label}}"><i class="fa-solid {{icon}}"></i>{{n}}</span>{{else}}<span class="dim">nothing tagged yet</span>{{/each}}</span>
+                  </button>
+                  <button type="button" class="jb-icon sm tag-x" data-action="editTag" data-tag="{{tag}}" data-tooltip="Edit tag"><i class="fa-solid fa-pen"></i></button>
+                </div>
+              {{else}}
+                <p class="dim tag-none">No tags in this group yet.</p>
+              {{/each}}
+            </div>
+            {{/unless}}
+          </section>
+        {{/each}}
+      {{/if}}
+      {{#each groups}}
+      {{#if ../filtered}}<h5 class="dr-group grp-{{cat}}"><i class="fa-solid {{icon}}"></i> {{label}} <em>{{count}}</em></h5>{{/if}}
+      {{#if isMusic}}
+        <ul class="jb-list dr-list">
+          {{#each folders}}
+            <li class="folder" draggable="true" data-drag="folder" data-id="{{id}}" data-drop="{{id}}" data-name="{{name}}">
+              <button type="button" class="name" data-action="openFolder" data-id="{{id}}"><i class="fa-solid fa-folder"></i>{{name}}{{#if path}} <small class="path">{{path}}</small>{{/if}}</button>
+              <span class="dur">{{trackCount}}</span>
+              <button type="button" class="jb-icon sm" data-action="enqueueFolder" data-id="{{id}}" data-tooltip="JUKEBOX.Enqueue"><i class="fa-solid fa-list"></i></button>
+              <button type="button" class="jb-icon sm" data-action="editFolder" data-id="{{id}}" data-tooltip="JUKEBOX.Rename"><i class="fa-solid fa-pen"></i></button>
+            </li>
+          {{/each}}
+          {{#each items}}
+            <li class="{{#if playing}}current{{/if}} {{#if selected}}sel{{/if}}" draggable="true" data-drag="track" data-id="{{id}}" data-name="{{name}} {{tagText}}">
+              <button type="button" class="name" data-action="playTrack" data-id="{{id}}"><i class="fa-solid fa-play"></i>{{name}}{{#if path}} <small class="path">{{path}}</small>{{/if}}</button>
+              {{#each tagList}}<button type="button" class="tag-chip" style="--h:{{hue}}" data-action="openTag" data-tag="{{name}}">{{name}}</button>{{/each}}
+              <span class="dur">{{durationText}}</span>
+              {{#if hasLoop}}<button type="button" class="jb-icon sm loop-btn" data-action="playLoop" data-id="{{id}}" data-tooltip="Play the loop version…"><i class="fa-solid fa-repeat"></i></button>{{/if}}
+              <button type="button" class="jb-icon sm" data-action="enqueue" data-id="{{id}}" data-tooltip="JUKEBOX.Enqueue"><i class="fa-solid fa-list"></i></button>
+              <button type="button" class="jb-icon sm" data-action="edit" data-id="{{id}}" data-tooltip="Edit"><i class="fa-solid fa-pen"></i></button>
+            </li>
+          {{/each}}
+        </ul>
+      {{else}}
+        <div class="dr-grid {{#if isBoard}}pads{{else}}cards{{/if}}">
+          {{#each folders}}
+            <div class="tile-folder" draggable="true" data-drag="folder" data-id="{{id}}" data-drop="{{id}}" data-name="{{name}}">
+              <button type="button" class="open" data-action="openFolder" data-id="{{id}}"><i class="fa-solid fa-folder"></i><span>{{name}}{{#if path}}<small class="path">{{path}}</small>{{/if}}</span><em>{{trackCount}}</em></button>
+              <button type="button" class="jb-icon sm edit" data-action="editFolder" data-id="{{id}}"><i class="fa-solid fa-pen"></i></button>
+            </div>
+          {{/each}}
+          {{#each items}}
+            {{#if ../isBoard}}
+              <div class="pad {{#if active}}on{{/if}} {{#if selected}}sel{{/if}}" role="button" tabindex="0" style="--hue:{{hue}}; --vol:{{volume}}" data-action="press" data-id="{{id}}" data-name="{{name}} {{tagText}}" draggable="true" data-drag="track"
+                {{#if active}}{{#unless loop}}data-started="{{startedAt}}" data-dur="{{duration}}"{{/unless}}{{/if}}>
+                <span class="pad-prog"></span>
+                {{#if loop}}<i class="pad-loop fa-solid fa-repeat"></i>{{/if}}
+                <span class="pad-name">{{name}}</span>{{#if path}}<span class="pad-path">{{path}}</span>{{/if}}
+                <span class="pad-dur">{{durationText}}</span>
+                <button type="button" class="pad-edit" data-action="edit" data-id="{{id}}" data-tooltip="Edit" aria-label="Edit"><i class="fa-solid fa-pen"></i></button>
+              </div>
+            {{else}}
+              <div class="card {{#if active}}on{{/if}} {{#if selected}}sel{{/if}}" style="--hue:{{hue}}" data-id="{{id}}" data-name="{{name}}" draggable="true" data-drag="track">
+                <button type="button" class="card-toggle" data-action="press" data-id="{{id}}"><i class="fa-solid {{#if active}}fa-pause{{else}}fa-play{{/if}}"></i></button>
+                <div class="card-body">
+                  <div class="card-name">{{name}}</div>
+                  <div class="card-sub">{{#if path}}<span class="path">{{path}} · </span>{{/if}}{{#if loop}}Loops{{else}}Plays once{{/if}} · {{durationText}}{{#each tagList}} <button type="button" class="tag-chip" style="--h:{{hue}}" data-action="openTag" data-tag="{{name}}">{{name}}</button>{{/each}}</div>
+                  <input type="range" class="item-vol" data-id="{{id}}" min="0" max="1" step="0.01" value="{{volume}}" data-tooltip="Volume">
+                </div>
+                <button type="button" class="jb-icon sm card-edit" data-action="edit" data-id="{{id}}"><i class="fa-solid fa-pen"></i></button>
+                <div class="card-eq"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            {{/if}}
+          {{/each}}
+        </div>
+      {{/if}}
+      {{/each}}
+      {{#if isEmpty}}
+        {{#if isTags}}
+          <div class="dr-empty"><i class="fa-solid fa-tags"></i>
+            <p>{{#if filtered}}Nothing is tagged “{{view.currentName}}” yet.{{else}}No tags yet.{{/if}}</p>
+            <p class="dim">Edit a track, sound or pad (pencil icon) and add tags such as <b>combat</b> or <b>tavern</b>.</p></div>
+        {{else if searching}}
+        <div class="dr-empty"><i class="fa-solid fa-magnifying-glass"></i>
+          <p>No matches for “{{filter}}”.</p><p class="dim">Searching <b>{{view.currentName}}</b> and all its sub-folders.</p></div>
+        {{else}}
+        <div class="dr-empty"><i class="fa-solid fa-cloud-arrow-up"></i>
+          <p>Nothing here yet.</p><p class="dim">Drop audio files or folders anywhere on this panel to add them to <b>{{view.currentName}}</b>.</p></div>
+        {{/if}}
+      {{/if}}
+    </div>
+    {{#unless isTags}}<div class="dr-dropmask"><i class="fa-solid fa-cloud-arrow-up"></i> Drop to import into “{{view.currentName}}” ({{tab}})</div>{{/unless}}
+  </main>
+
+  <aside class="dr-side">
+    <section class="mixer">
+      <h4>Mixer</h4>
+      <div class="chans">
+        {{#each channels}}
+          <div class="chan ch-{{id}}">
+            <div class="chan-val">{{pct}}%</div>
+            <input type="range" class="fader" data-cat="{{id}}" min="0" max="1" step="0.01" value="{{value}}">
+            <div class="chan-label"><i class="fa-solid {{icon}}"></i> {{label}}</div>
+            <div class="chan-count {{#if count}}live{{/if}}">{{#if count}}● {{count}} playing{{else}}idle{{/if}}</div>
+          </div>
+        {{/each}}
+      </div>
+      <div class="master">
+        <button type="button" class="jb-icon sm" data-action="mute"><i class="fa-solid {{#if muted}}fa-volume-xmark{{else}}fa-headphones{{/if}}"></i></button>
+        <input type="range" name="master" min="0" max="1" step="0.01" value="{{master}}" data-tooltip="Your own output volume (only you hear this change)">
+      </div>
+    </section>
+
+    <section class="dr-panel">
+      <h4>Playing now</h4>
+      <ul class="jb-list">
+        {{#each layers}}
+          <li class="lay-{{category}}"><i class="dot"></i><span class="name">{{name}}</span>
+            <button type="button" class="jb-icon sm" data-action="stopLayer" data-id="{{id}}"><i class="fa-solid fa-xmark"></i></button></li>
+        {{else}}
+          <li class="dim">No atmosphere or sounds playing</li>
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="dr-panel grow">
+      <h4>Up next</h4>
+      <ol class="jb-list">
+        {{#each queue}}
+          <li><span class="name">{{track.name}}</span>
+            <button type="button" class="jb-icon sm" data-action="dequeue" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></button></li>
+        {{else}}
+          <li class="dim">{{localize "JUKEBOX.QueueEmpty"}}</li>
+        {{/each}}
+      </ol>
+    </section>
+  </aside>
+
+  <footer class="dr-transport {{#unless paused}}is-playing{{/unless}}">
+    <div class="tp-now">
+      <div class="jb-art"><i class="fa-solid fa-music"></i><div class="jb-eq"><span></span><span></span><span></span><span></span></div></div>
+      <div class="jb-meta">
+        {{#if track}}<div class="jb-title">{{track.name}}</div><div class="jb-sub">{{#if paused}}Paused{{else}}{{#if looping}}<i class="fa-solid fa-repeat"></i> Looping{{#if hasTimer}} · <span data-left>{{leftText}}</span> left{{/if}}{{else}}Now playing{{/if}}{{/if}}</div>
+        {{else}}<div class="jb-title dim">{{localize "JUKEBOX.NothingPlaying"}}</div><div class="jb-sub">Music channel idle</div>{{/if}}
+      </div>
+    </div>
+    <div class="tp-center">
+      <div class="jb-controls">
+        <button type="button" class="jb-icon {{#if shuffle}}on{{/if}}" data-action="shuffle" data-tooltip="Shuffle (with loop: all)"><i class="fa-solid fa-shuffle"></i></button>
+        <button type="button" class="jb-icon" data-action="prev"><i class="fa-solid fa-backward-step"></i></button>
+        <button type="button" class="jb-icon jb-main" data-action="toggle"><i class="fa-solid {{#if paused}}fa-play{{else}}fa-pause{{/if}}"></i></button>
+        <button type="button" class="jb-icon" data-action="next"><i class="fa-solid fa-forward-step"></i></button>
+        <button type="button" class="jb-icon {{#unless (eq loopMode 'none')}}on{{/unless}}" data-action="loop" data-tooltip="Loop: {{loopMode}}"><i class="fa-solid {{#if (eq loopMode 'one')}}fa-repeat{{else}}fa-rotate{{/if}}"></i></button>
+      </div>
+      <div class="jb-seek">
+        <span class="jb-t" data-pos>0:00</span>
+        <input type="range" name="seek" min="0" max="{{duration}}" step="1" value="0" {{#unless track}}disabled{{/unless}}>
+        <span class="jb-t">{{durationText}}</span>
+      </div>
+    </div>
+    <div class="tp-right"><button type="button" class="jb-icon" data-action="stop" data-tooltip="Stop music"><i class="fa-solid fa-stop"></i></button></div>
+  </footer>
+
+  <input class="pick-files" type="file" multiple accept="{{accept}}" hidden>
+  <input class="pick-folder" type="file" webkitdirectory multiple hidden>
+</div>

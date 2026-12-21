@@ -1,0 +1,35 @@
+{
+  "JUKEBOX": {
+    "Title": "Jukebox",
+    "Player": "Player",
+    "Director": "Director",
+    "PopOut": "Pop out / dock window",
+    "Library": "Music Library",
+    "NothingPlaying": "Nothing playing",
+    "Queue": "Queue",
+    "QueueEmpty": "Queue is empty",
+    "Upload": "Upload music",
+    "UploadHint": "Drop files or whole folders here, or click to choose",
+    "ImportFolder": "Import folder",
+    "Imported": "Imported {added} track(s), skipped {skipped}",
+    "ImportFailed": "{count} file(s) failed: {names}",
+    "Scan": "Scan folder",
+    "Scanned": "Added {count} track(s) from the folder",
+    "Uploaded": "Uploaded {count} track(s)",
+    "Rename": "Rename",
+    "Delete": "Remove",
+    "Play": "Play",
+    "Enqueue": "Add to queue",
+    "NewFolder": "New folder",
+    "Move": "Move to folder",
+    "EmptyFolder": "This folder is empty.",
+    "Empty": "No tracks yet. Upload some music to get started.",
+    "Unlock": "Click anywhere to enable audio",
+    "Settings": {
+      "Folder": { "Name": "Music folder", "Hint": "Folder inside your Foundry user Data where uploads are stored." },
+      "Crossfade": { "Name": "Track transition (seconds)", "Hint": "When the music changes (next, previous, or picking another track) the old track fades out while the new one fades in. 0 = hard cut." },
+      "Popout": { "Name": "Open the Director in its own window", "Hint": "Pops the Director out into a separate browser window you can drag to a second screen. Allow popups for this site." },
+      "Volume": { "Name": "Jukebox volume", "Hint": "Your personal volume (0-1)." }
+    }
+  }
+}
