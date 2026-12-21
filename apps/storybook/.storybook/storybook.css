@@ -1,0 +1,26 @@
+/* stand-in for Foundry's canvas + window frame */
+body { margin: 0; font-family: "Signika", system-ui, sans-serif; }
+.sb-stage { min-height: 100vh; padding: 24px; box-sizing: border-box; background: radial-gradient(circle at 30% 20%, #2b2d3a, #0e0f14); display: flex; justify-content: center; align-items: flex-start; }
+.application.jukebox, .application.shopkeep { display: flex; flex-direction: column; }
+.application.jukebox .window-header, .application.shopkeep .window-header { display: flex; align-items: center; padding: 8px 14px; flex: none; }
+.application.jukebox .window-header h1, .application.shopkeep .window-header h1 { margin: 0; font-size: .85rem; font-weight: 600; }
+.application.jukebox .window-content, .application.shopkeep .window-content { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.application.jukebox .window-content > *, .application.shopkeep .window-content > * { flex: 1; min-height: 0; }
+/* Foundry's default button/input look, roughly */
+.jukebox button { cursor: pointer; font: inherit; }
+.jukebox input[type=text], .jukebox select { background: rgba(255,255,255,.06); color: #eee; border: 1px solid rgba(255,255,255,.15); border-radius: 6px; padding: 4px 6px; }
+
+/* Calendry: the module styles .calendry.application; the stand-in frame needs the same flex layout as the others. */
+.application.calendry:not(.bare) { display: flex; flex-direction: column; }
+.application.calendry .window-header { display: flex; align-items: center; padding: 8px 14px; flex: none; }
+.application.calendry .window-header h1 { margin: 0; font-size: .85rem; font-weight: 600; }
+.calendry button { cursor: pointer; }
+
+/* A plain Foundry window (core's own forms, which a module only adds fields to). */
+.application.sb-foundry { display: flex; flex-direction: column; background: #1d1e26; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; color: #e7e7ea; }
+.application.sb-foundry .window-header { display: flex; align-items: center; padding: 8px 14px; }
+.application.sb-foundry .window-header h1 { margin: 0; font-size: .85rem; font-weight: 600; }
+.application.sb-foundry .window-content { padding: 0 12px 12px; }
+/* Foundry ships Font Awesome Pro; Storybook has the free set. Point Foundry's own styles (checkboxes...) at it.
+   Pro-only icons (fa-calendar-pen, fa-sunrise) stay blank here but show in Foundry. */
+:root, .themed { --font-awesome: "Font Awesome 7 Free"; }

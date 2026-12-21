@@ -1,0 +1,19 @@
+{
+  "name": "@foundry/storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "shot": "node shot.mjs",
+    "foundry-css": "node scripts/fetch-foundry-css.mjs",
+    "build": "storybook build -o ../../dist/storybook"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@storybook/html-vite": "11.0.6",
+    "handlebars": "^4.7.10",
+    "playwright": "^1.66.1",
+    "storybook": "11.0.6",
+    "vite": "^8.4.4"
+  }
+}
