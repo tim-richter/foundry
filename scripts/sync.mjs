@@ -1,8 +1,8 @@
 // Copies modules into Foundry's Data/modules. Needed when Foundry runs on Windows and
 // this repo lives in WSL (symlinks don't work across that boundary).
-//   npm run sync              one-off copy
-//   npm run sync -- --watch   copy again on every change
-//   npm run sync -- jukebox   only one module
+//   pnpm run sync              one-off copy
+//   pnpm run sync --watch   copy again on every change
+//   pnpm run sync jukebox   only one module
 import fs from "node:fs";
 import path from "node:path";
 import { foundryData, listModules } from "./_lib.mjs";

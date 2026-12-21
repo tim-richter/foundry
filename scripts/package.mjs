@@ -1,4 +1,4 @@
-// Builds dist/<id>-<version>.zip + dist/<id>/module.json for each module (or one: npm run package -- jukebox).
+// Builds dist/<id>-<version>.zip + dist/<id>/module.json for each module (or one: pnpm run package jukebox).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";

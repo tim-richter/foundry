@@ -154,9 +154,9 @@ World: **show the date bar to players**. Per device: **show the date bar**, **lo
 No build step. Plain ES modules with JSDoc.
 
 ```sh
-npm test -w @foundry/calendry   # Node's built-in test runner; pure logic, no Foundry needed
-npm run check                   # manifests and syntax
-npm run storybook               # preview the windows without Foundry
+pnpm --filter @foundry/calendry test   # Node's built-in test runner; pure logic, no Foundry needed
+pnpm run check                   # manifests and syntax
+pnpm run storybook               # preview the windows without Foundry
 ```
 
 Storybook covers every view: `Calendry/Date bar`, `Month`, `Dialogs` (set date, add/edit event, the confirmations), `Editor` (tabs, manager, template picker) and `In Foundry` (the new-day chat card, `@Date`/`@Now` in a journal, the scene-config fields). All styling comes from shared tokens and primitives at the top of `styles/calendry.css` (fields, labels, buttons, checkboxes, panels); add a view by using those classes, not new one-off rules.

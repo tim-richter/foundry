@@ -33,5 +33,5 @@ Simple Calendar's docs leave some types undefined (`DateTimeParts`, `DateData`),
 ## Development
 
 ```sh
-npm test -w @foundry/calendry-simple-calendar
+pnpm --filter @foundry/calendry-simple-calendar test
 ```

@@ -1,27 +1,29 @@
 # Foundry plugins
 
-Monorepo for my Foundry VTT modules (npm workspaces, no build step; Foundry v13).
+Monorepo for my Foundry VTT modules (pnpm workspaces, no build step; Foundry v13).
 
 ```
 modules/
   jukebox/        music library + synced player
   shopkeep/       GM-built shops; players buy and sell from their own purse
 apps/storybook/   Storybook to preview module UIs without Foundry
+apps/docs/        user guides (Astro + Starlight), published to GitHub Pages
 scripts/          link / package / check / new-module
 ```
 
 ## Workflow
 
 ```sh
-cp .env.example .env        # set FOUNDRY_DATA to your Foundry user-data dir
-npm run link                # symlink every module into Data/modules (edit live, reload Foundry)
-npm run sync -- --watch     # Windows Foundry + WSL repo: copy into Data/modules (auto-detected)
-npm run check               # validate manifests + JS syntax
-npm run package [-- id]     # dist/<id>-<version>.zip + manifest
-npm run new -- my-mod "My Mod"   # scaffold another module
-npm run storybook           # preview the UI at http://localhost:6006 (no Foundry needed)
-npm run foundry-css -w @foundry/storybook   # one-off: copy Foundry's own CSS from your install so Storybook matches the real app (git-ignored)
-npm run shot -w @foundry/storybook -- jukebox-player--playing out.png [folder=rock]   # headless screenshot of a story (Playwright; needs storybook running; `VIEW=1240x860 DSF=1` sets size/scale)
+cp .env.example .env           # set FOUNDRY_DATA to your Foundry user-data dir
+pnpm run link                  # symlink every module into Data/modules (edit live, reload Foundry)
+pnpm run sync --watch          # Windows Foundry + WSL repo: copy into Data/modules (auto-detected)
+pnpm run check                 # validate manifests + JS syntax
+pnpm run package [id]          # dist/<id>-<version>.zip + manifest
+pnpm run new my-mod "My Mod"   # scaffold another module
+pnpm run storybook             # preview the UI at http://localhost:6006 (no Foundry needed)
+pnpm run docs                  # user guides at http://localhost:4321/foundry/ (deployed to https://tim-richter.github.io/foundry/ on push to master)
+pnpm --filter @foundry/storybook foundry-css   # one-off: copy Foundry's own CSS from your install so Storybook matches the real app (git-ignored)
+pnpm --filter @foundry/storybook shot jukebox-player--playing out.png [folder=rock]   # headless screenshot of a story (Playwright; needs storybook running; `VIEW=1240x860 DSF=1` sets size/scale)
 ```
 
 ## Jukebox

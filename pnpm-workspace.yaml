@@ -1,0 +1,7 @@
+packages:
+  - "modules/*"
+  - "apps/*"
+
+allowBuilds:
+  esbuild: true
+  sharp: true

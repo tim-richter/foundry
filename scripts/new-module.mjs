@@ -1,10 +1,10 @@
-// npm run new -- my-module "My Module"
+// pnpm run new my-module "My Module"
 import fs from "node:fs";
 import path from "node:path";
 import { modulesDir } from "./_lib.mjs";
 
 const [id, title = id] = process.argv.slice(2);
-if (!id || !/^[a-z0-9-]+$/.test(id)) { console.error('Usage: npm run new -- <module-id> ["Title"]'); process.exit(1); }
+if (!id || !/^[a-z0-9-]+$/.test(id)) { console.error('Usage: pnpm run new <module-id> ["Title"]'); process.exit(1); }
 const dir = path.join(modulesDir, id);
 if (fs.existsSync(dir)) { console.error(`${id} already exists`); process.exit(1); }
 fs.mkdirSync(path.join(dir, "scripts"), { recursive: true });

@@ -1,8 +1,8 @@
 // Copies Foundry's own stylesheet from your local install into .storybook/vendor/ so Storybook
 // renders the module under the same base styles (inputs, buttons, ranges...) as the real app.
 // The file is Foundry's and is git-ignored; it is never committed or published.
-//   npm run foundry-css            (auto-detects a Windows install from WSL)
-//   FOUNDRY_APP=/path/to/resources/app npm run foundry-css
+//   pnpm run foundry-css            (auto-detects a Windows install from WSL)
+//   FOUNDRY_APP=/path/to/resources/app pnpm run foundry-css
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

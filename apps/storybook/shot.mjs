@@ -1,5 +1,5 @@
 // Screenshot a story: node apps/storybook/shot.mjs <story-id> [out.png] [key=value args...]
-// Needs `npm run storybook` running. Example: node shot.mjs jukebox-player--playing /tmp/p.png folder=rock
+// Needs `pnpm run storybook` running. Example: node shot.mjs jukebox-player--playing /tmp/p.png folder=rock
 import { chromium } from "playwright";
 
 const [id, out = `${id}.png`, ...args] = process.argv.slice(2);

@@ -1,0 +1,29 @@
+---
+title: Foundry plugins
+description: User guides for Calendry, Jukebox and Shopkeep, modules for Foundry VTT.
+template: splash
+hero:
+  tagline: User guides for my Foundry VTT modules.
+  actions:
+    - text: Calendry guide
+      link: calendry/
+      icon: right-arrow
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <LinkCard
+    title="Calendry"
+    description="Custom calendars: editor, date bar, month window, events, moons, real time and scene darkness."
+    href="calendry/"
+  />
+  <Card title="Jukebox">
+    Synced music, atmosphere and soundboard channels. Guide to come; see the
+    [README](https://github.com/tim-richter/foundry#jukebox).
+  </Card>
+  <Card title="Shopkeep">
+    GM-built dnd5e shops with personal and group carts. Guide to come; see the
+    [README](https://github.com/tim-richter/foundry#shopkeep).
+  </Card>
+</CardGrid>
