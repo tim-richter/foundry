@@ -1,0 +1,13 @@
+{
+  "id": "shopkeep",
+  "title": "Shopkeep",
+  "description": "A better shop experience: the GM builds shops and stocks them from items; players browse, buy and sell from their own character sheet's purse.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Tim" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "relationships": { "systems": [{ "id": "dnd5e", "type": "system", "compatibility": {} }] },
+  "socket": true,
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/shopkeep.css"],
+  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }]
+}

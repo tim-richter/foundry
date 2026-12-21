@@ -1,0 +1,158 @@
+<div class="sk-shop">
+{{#if shop}}
+  <section class="sk-hero" {{#if shop.img}}style="background-image: linear-gradient(90deg, rgba(19,15,10,.85), rgba(19,15,10,.1) 60%), {{skCssUrl shop.img}}"{{/if}}>
+    <div class="sk-herotitle">
+      {{#if shops.length}}<button type="button" class="sk-icon" data-action="back" data-tooltip="SHOPKEEP.AllShops"><i class="fa-solid fa-arrow-left"></i></button>{{/if}}
+      <h1>{{shop.name}}{{#unless shop.open}} <span class="sk-badge">{{localize "SHOPKEEP.Closed"}}</span>{{/unless}}</h1>
+      {{#if shop.tagline}}<p>{{shop.tagline}}</p>{{/if}}
+    </div>
+    <aside class="sk-keeper" {{#if shop.keeperImg}}style="background-image: linear-gradient(90deg, rgba(28,21,14,.15), rgba(28,21,14,.96) 62%), {{skCssUrl shop.keeperImg}}"{{/if}}>
+      <div class="sk-keepertext">
+        {{#if shop.keeper}}<h3>{{shop.keeper}}</h3>{{/if}}
+        {{#if shop.keeperTitle}}<div class="sk-dim">{{shop.keeperTitle}}</div>{{/if}}
+        {{#if markupText}}<div class="sk-prices">{{markupText}}</div>{{/if}}
+        {{#if shop.description}}<q>{{shop.description}}</q>{{/if}}
+      </div>
+    </aside>
+  </section>
+
+  <section class="sk-toolbar">
+    <label class="sk-search"><i class="fa-solid fa-magnifying-glass"></i><input type="text" name="search" value="{{f.search}}" placeholder="{{localize 'SHOPKEEP.Search'}}"></label>
+    <select name="sort">{{#each sortOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <select name="rarity">{{#each rarityOptions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <label class="sk-maxprice" data-tooltip="SHOPKEEP.MaxPrice"><i class="fa-solid fa-coins"></i><input type="number" name="max" min="0" step="any" value="{{f.max}}" placeholder="max"><span>gp</span></label>
+    <div class="sk-views">
+      <button type="button" class="{{#if (eq view 'grid')}}active{{/if}}" data-action="view" data-view="grid"><i class="fa-solid fa-table-cells-large"></i></button>
+      <button type="button" class="{{#if (eq view 'list')}}active{{/if}}" data-action="view" data-view="list"><i class="fa-solid fa-list"></i></button>
+    </div>
+  </section>
+
+  <div class="sk-body">
+    <nav class="sk-cats">
+      <h4>{{localize "SHOPKEEP.Categories"}}</h4>
+      {{#each categories}}
+        <button type="button" class="{{#if active}}active{{/if}}" data-action="category" data-cat="{{id}}"><i class="fa-solid {{icon}}"></i><span>{{label}}</span><b>{{count}}</b></button>
+      {{/each}}
+      {{#if canSell}}
+        <h4>{{localize "SHOPKEEP.YourGoods"}}</h4>
+        <button type="button" class="{{#if sellMode}}active{{/if}}" data-action="mode" data-mode="sell"><i class="fa-solid fa-hand-holding-dollar"></i><span>{{localize "SHOPKEEP.SellGoods"}}</span><b>{{sellCount}}</b></button>
+      {{/if}}
+    </nav>
+
+    <section class="sk-items {{view}}">
+      {{#if sellMode}}
+        {{#each sellItems}}
+          <article class="sk-item sell">
+            <button type="button" class="sk-thumb" data-action="inspect" data-uuid="{{uuid}}"><img src="{{img}}" alt=""></button>
+            <div class="sk-itemhead"><h5>{{name}}</h5><span class="sk-dim">{{localize "SHOPKEEP.Owned"}} {{owned}} · {{unitText}} {{localize "SHOPKEEP.PerUnit"}}</span></div>
+            <footer>
+              <div class="sk-stepper">
+                <button type="button" data-action="sellQty" data-id="{{id}}" data-step="-1" data-max="{{max}}">−</button><span>{{qty}}</span><button type="button" data-action="sellQty" data-id="{{id}}" data-step="1" data-max="{{max}}">+</button>
+              </div>
+              <button type="button" class="sk-btn" data-action="sell" data-id="{{id}}" {{#if worthless}}disabled{{/if}}><i class="fa-solid fa-hand-holding-dollar"></i> {{totalText}}</button>
+            </footer>
+          </article>
+        {{else}}
+          <p class="sk-empty">{{localize "SHOPKEEP.NothingToSell"}}</p>
+        {{/each}}
+      {{else}}
+        {{#each items}}
+          <article class="sk-item r-{{rarity}} {{#if soldOut}}sold{{/if}}" data-name="{{nameKey}}" data-cat="{{cat}}" data-rarity="{{rarity}}" data-price="{{unit}}" data-order="{{order}}" data-rank="{{rankR}}">
+            <button type="button" class="sk-thumb" data-action="inspect" data-uuid="{{uuid}}" data-tooltip="SHOPKEEP.Inspect"><img src="{{img}}" alt=""></button>
+            <div class="sk-itemhead">
+              <h5>{{name}}</h5>
+              <span class="sk-rar"><i></i>{{rarityLabel}}{{#if stockText}} · {{stockText}}{{/if}}</span>
+            </div>
+            <p class="sk-blurb">{{blurb}}</p>
+            <footer>
+              <span class="sk-cost"><i class="fa-solid fa-coins"></i> {{priceText}}</span>
+              {{#unless soldOut}}
+                <button type="button" class="sk-add" data-action="addCart" data-id="{{id}}" data-tooltip="SHOPKEEP.AddToCart">{{#if inCart}}<b>{{inCart}}</b>{{/if}}<i class="fa-solid fa-cart-plus"></i></button>
+              {{/unless}}
+            </footer>
+          </article>
+        {{/each}}
+        <p class="sk-empty sk-none" hidden>{{localize "SHOPKEEP.NothingFound"}}</p>
+        {{#unless items.length}}<p class="sk-empty">{{localize "SHOPKEEP.NothingForSale"}}</p>{{/unless}}
+      {{/if}}
+    </section>
+
+    <aside class="sk-cart">
+      <nav class="sk-carttabs">
+        <button type="button" class="{{#if (eq cartTab 'personal')}}active{{/if}}" data-action="cartTab" data-tab="personal"><i class="fa-solid fa-cart-shopping"></i> {{localize "SHOPKEEP.PersonalCart"}}{{#if cart.count}} <b>{{cart.count}}</b>{{/if}}</button>
+        <button type="button" class="{{#if (eq cartTab 'group')}}active{{/if}}" data-action="cartTab" data-tab="group"><i class="fa-solid fa-people-group"></i> {{localize "SHOPKEEP.GroupCart"}}{{#if group.count}} <b>{{group.count}}</b>{{/if}}</button>
+      </nav>
+
+      {{#if (eq cartTab "personal")}}
+        <div class="sk-buyer">
+          <div class="sk-buyerwho"><span class="sk-dim">{{localize "SHOPKEEP.BuyingAs"}}</span>
+            {{#if noActor}}<b>{{localize "SHOPKEEP.NoActor"}}</b>
+            {{else if actors.[1]}}<select name="actor">{{#each actors}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select>
+            {{else}}<b>{{actor.name}}</b>{{/if}}
+          </div>
+          <dl>
+            <div><dt>{{localize "SHOPKEEP.After"}}</dt><dd class="{{#if cart.short}}bad{{/if}}">{{cart.after}}</dd></div>
+            <div><dt>{{localize "SHOPKEEP.Available"}}</dt><dd>{{cart.available}}</dd></div>
+            <div><dt>{{localize "SHOPKEEP.DueNow"}}</dt><dd>{{cart.due}}</dd></div>
+          </dl>
+        </div>
+        <ul class="sk-lines">
+          {{#each cart.lines}}
+            <li class="r-{{rarity}}">
+              <img src="{{img}}" alt="">
+              <div class="sk-linename"><span>{{name}}</span><small class="sk-rar"><i></i>{{rarityLabel}} · {{lineText}}</small></div>
+              <div class="sk-linectl"><div class="sk-stepper"><button type="button" data-action="cartQty" data-scope="personal" data-id="{{id}}" data-step="-1">−</button><span>{{qty}}</span><button type="button" data-action="cartQty" data-scope="personal" data-id="{{id}}" data-step="1">+</button></div>
+              <button type="button" class="sk-icon" data-action="share" data-id="{{id}}" data-tooltip="SHOPKEEP.MoveToGroup"><i class="fa-solid fa-people-group"></i></button>
+              <button type="button" class="sk-icon" data-action="cartRemove" data-scope="personal" data-id="{{id}}"><i class="fa-solid fa-xmark"></i></button></div>
+            </li>
+          {{else}}
+            <li class="sk-empty">{{localize "SHOPKEEP.CartEmpty"}}</li>
+          {{/each}}
+        </ul>
+        <footer class="sk-checkout">
+          <div class="sk-total"><span>{{localize "SHOPKEEP.Total"}}</span><b><i class="fa-solid fa-coins"></i> {{cart.due}}</b></div>
+          <button type="button" class="sk-btn primary block" data-action="checkout" {{#if cart.empty}}disabled{{/if}} {{#if cart.short}}disabled{{/if}} {{#if noActor}}disabled{{/if}}><i class="fa-solid fa-bag-shopping"></i> {{localize "SHOPKEEP.Purchase"}}</button>
+        </footer>
+      {{else}}
+        <div class="sk-buyer">
+          <div class="sk-buyerwho"><span class="sk-dim">{{localize "SHOPKEEP.SplitBetween"}} ({{group.memberCount}})</span><b>{{#if group.members}}{{group.members}}{{else}}-{{/if}}</b></div>
+          <dl><div><dt>{{localize "SHOPKEEP.Each"}}</dt><dd>{{group.each}}</dd></div></dl>
+        </div>
+        <ul class="sk-lines">
+          {{#each group.lines}}
+            <li class="r-{{rarity}}">
+              <img src="{{img}}" alt="">
+              <div class="sk-linename"><span>{{name}}</span><small class="sk-rar"><i></i>{{rarityLabel}} · {{lineText}}</small></div>
+              <div class="sk-linectl">{{#if by}}<span class="sk-by">{{localize "SHOPKEEP.AddedBy"}} {{by}}</span>{{/if}}<div class="sk-stepper"><button type="button" data-action="cartQty" data-scope="group" data-id="{{id}}" data-step="-1">−</button><span>{{qty}}</span><button type="button" data-action="cartQty" data-scope="group" data-id="{{id}}" data-step="1">+</button></div>
+              <button type="button" class="sk-icon" data-action="cartRemove" data-scope="group" data-id="{{id}}"><i class="fa-solid fa-xmark"></i></button></div>
+            </li>
+          {{else}}
+            <li class="sk-empty">{{localize "SHOPKEEP.GroupEmpty"}}</li>
+          {{/each}}
+        </ul>
+        <footer class="sk-checkout">
+          <div class="sk-total"><span>{{localize "SHOPKEEP.Total"}}</span><b><i class="fa-solid fa-coins"></i> {{group.total}}</b></div>
+          <button type="button" class="sk-btn primary block" data-action="groupCheckout" {{#if group.empty}}disabled{{/if}} {{#unless group.canPay}}disabled{{/unless}}><i class="fa-solid fa-bag-shopping"></i> {{localize "SHOPKEEP.PurchaseGroup"}}</button>
+          {{#unless group.canPay}}<small class="sk-dim">{{localize "SHOPKEEP.NotInParty"}}</small>{{/unless}}
+        </footer>
+      {{/if}}
+    </aside>
+  </div>
+
+{{else}}
+  <section class="sk-hero sk-plain"><div class="sk-herotitle"><h1>{{localize "SHOPKEEP.Shops"}}</h1></div></section>
+  <section class="sk-scroll">
+    <ul class="sk-shops">
+      {{#each shops}}
+        <li><button type="button" class="sk-shopcard" data-action="openShop" data-id="{{id}}">
+          <div class="sk-portrait">{{#if img}}<img src="{{img}}" alt="">{{else}}<i class="fa-solid fa-store"></i>{{/if}}</div>
+          <div class="sk-bannertext"><h3>{{name}}</h3>{{#if tagline}}<div class="sk-dim">{{tagline}}</div>{{/if}}<div class="sk-dim">{{count}} {{localize "SHOPKEEP.Items"}}</div></div>
+          <i class="fa-solid fa-chevron-right sk-dim"></i>
+        </button></li>
+      {{else}}
+        <li class="sk-empty">{{#if isGM}}{{localize "SHOPKEEP.NoneOpenGM"}}{{else}}{{localize "SHOPKEEP.NoneOpen"}}{{/if}}</li>
+      {{/each}}
+    </ul>
+  </section>
+{{/if}}
+</div>
