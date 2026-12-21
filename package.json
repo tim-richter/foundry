@@ -1,0 +1,15 @@
+{
+  "name": "foundry-plugins",
+  "private": true,
+  "type": "module",
+  "workspaces": ["modules/*", "apps/*"],
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "link": "node scripts/link.mjs",
+    "unlink": "node scripts/link.mjs --remove",
+    "package": "node scripts/package.mjs",
+    "new": "node scripts/new-module.mjs",
+    "storybook": "npm run dev -w @foundry/storybook",
+    "check": "node scripts/check.mjs"
+  }
+}
